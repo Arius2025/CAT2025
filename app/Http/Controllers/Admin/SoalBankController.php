@@ -572,6 +572,7 @@ class SoalBankController extends Controller
             'pembahasan' => 'nullable|string',
             'bobot_tkp_json' => 'nullable|string',
             'standar_tahun' => 'nullable|in:2027,pra-2027',
+            'generated_chart_svg' => 'nullable|string',
         ]);
     }
 
@@ -639,6 +640,15 @@ class SoalBankController extends Controller
             $soal->audited_at = null;
             $soal->audited_by = null;
             $soal->last_audit_source = 'manual_edit';
+        }
+
+        $rawChartSvg = trim((string) ($validated['generated_chart_svg'] ?? ''));
+        if ($rawChartSvg !== '' && str_starts_with($rawChartSvg, '<svg') && str_contains($rawChartSvg, '</svg>')) {
+            // Strip any script tags for safety
+            $safeSvg = preg_replace('/<script\b[^>]*>(.*?)<\/script>/is', '', $rawChartSvg);
+            $chartPath = 'soal_gambar/chart_' . \Illuminate\Support\Str::random(12) . '.svg';
+            \Illuminate\Support\Facades\Storage::disk('public')->put($chartPath, $safeSvg);
+            $soal->gambar_path = $chartPath;
         }
 
         $soal->save();

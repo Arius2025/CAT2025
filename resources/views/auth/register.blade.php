@@ -3,21 +3,24 @@
 @section('content')
 @push('styles')
 <style>
-    .auth-card { border-radius: 22px; overflow: hidden; }
+    .auth-card { border-radius: 14px; overflow: hidden; }
     .auth-hero {
-        background:
-            radial-gradient(900px 300px at 20% 0%, rgba(34, 211, 238, 0.20), transparent 60%),
-            radial-gradient(700px 260px at 90% 20%, rgba(59, 130, 246, 0.22), transparent 60%),
-            linear-gradient(135deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.6));
+        background: #0F2942;
+        color: #FFFFFF;
         border-bottom: 1px solid var(--border-glass);
     }
     [data-bs-theme="light"] .auth-hero {
-        background:
-            radial-gradient(900px 300px at 20% 0%, rgba(8, 145, 178, 0.14), transparent 60%),
-            radial-gradient(700px 260px at 90% 20%, rgba(37, 99, 235, 0.18), transparent 60%),
-            linear-gradient(135deg, rgba(255,255,255,0.85), rgba(241, 245, 249, 0.85));
+        background: #0F2942;
+        color: #FFFFFF;
     }
-    .auth-input { padding: 14px 16px !important; }
+    .auth-hero .apple-title,
+    .auth-hero .apple-subtitle {
+        color: #FFFFFF !important;
+    }
+    .auth-hero .apple-subtitle {
+        opacity: 0.85;
+    }
+    .auth-input { padding: 12px 14px !important; font-size: 16px !important; min-height: 48px; }
     .preference-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -27,16 +30,15 @@
         display: flex;
         gap: 10px;
         align-items: flex-start;
-        padding: 14px 14px;
-        border-radius: 18px;
-        border: 1px solid var(--border-glass);
-        background: rgba(255,255,255,0.03);
+        padding: 14px;
+        border-radius: 10px;
+        border: 1.5px solid var(--border-glass);
+        background: var(--card-bg);
         cursor: pointer;
     }
     .preference-card.is-active {
-        border-color: rgba(56,189,248,0.28);
-        background: linear-gradient(135deg, rgba(34,211,238,0.12), rgba(59,130,246,0.08));
-        box-shadow: 0 16px 28px rgba(15,23,42,0.10);
+        border-color: #1D4ED8;
+        background: rgba(29, 78, 216, 0.06);
     }
     .preference-card input {
         margin-top: 3px;

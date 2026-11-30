@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ExamMode;
 use App\Models\Soal;
+use App\Services\FiguralGeneratorService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
@@ -70,12 +71,12 @@ class FiguralController extends Controller
         $fields = ['gambar', 'gambar_a', 'gambar_b', 'gambar_c', 'gambar_d', 'gambar_e'];
         $rules = [];
         foreach ($fields as $f) {
-            $rules[$f] = 'nullable|image|mimes:jpeg,png,jpg|max:2048';
+            $rules[$f] = 'nullable|file|mimes:jpeg,png,jpg,svg,webp|max:2048';
         }
         
         $request->validate($rules, [
-            'image' => 'File harus berupa gambar terkecuali dibiarkan kosong.',
-            'mimes' => 'Format gambar harus jpeg, png, atau jpg.',
+            'file'  => 'File tidak valid.',
+            'mimes' => 'Format gambar harus jpeg, png, jpg, svg, atau webp.',
             'max'   => 'Ukuran gambar maksimal 2MB per file.',
         ]);
 
@@ -130,5 +131,25 @@ class FiguralController extends Controller
         ]);
 
         return back()->with('success', 'Semua gambar berhasil dihapus dari soal ini.');
+    }
+
+    /**
+     * Generate soal figural TIU SVG otomatis secara deterministik (100% gratis, tanpa AI berbayar)
+     */
+    public function generateBatch(Request $request, FiguralGeneratorService $generator)
+    {
+        $validated = $request->validate([
+            'pattern_type' => 'required|in:mixed,serial_rotasi,ketidaksamaan,analogi_figural,pencerminan',
+            'count'        => 'required|integer|min:1|max:30',
+            'exam_mode_id' => 'nullable|integer|exists:exam_modes,id',
+        ]);
+
+        $created = $generator->generateBatch(
+            $validated['pattern_type'],
+            (int) $validated['count'],
+            $validated['exam_mode_id'] ?? null
+        );
+
+        return back()->with('success', count($created) . ' soal TIU Figural SVG berhasil dibuat otomatis beserta opsi gambar A–E, kunci jawaban, dan pembahasan.');
     }
 }

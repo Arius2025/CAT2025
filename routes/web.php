@@ -65,6 +65,7 @@ Route::post('/admin/soal-bank/fix-kategori-ai/step', [SoalBankController::class,
 
 // Route Manajemen Soal Figural (Upload Gambar)
 Route::get('/admin/soal-figural', [FiguralController::class, 'index'])->name('admin.soal-figural.index')->middleware('auth');
+Route::post('/admin/soal-figural/generate-batch', [FiguralController::class, 'generateBatch'])->name('admin.soal-figural.generate')->middleware('auth');
 Route::post('/admin/soal-figural/{id}/upload', [FiguralController::class, 'upload'])->name('admin.soal-figural.upload')->middleware('auth');
 Route::delete('/admin/soal-figural/{id}/hapus-gambar', [FiguralController::class, 'destroyGambar'])->name('admin.soal-figural.destroy')->middleware('auth');
 Route::get('/admin/exam-structure', [ExamStructureController::class, 'index'])->name('admin.exam-structure.index')->middleware('auth');
@@ -72,6 +73,7 @@ Route::get('/admin/api-tokens', [ApiTokenController::class, 'index'])->name('adm
 Route::post('/admin/api-tokens', [ApiTokenController::class, 'store'])->name('admin.api-tokens.store')->middleware('auth');
 Route::delete('/admin/api-tokens/{id}', [ApiTokenController::class, 'destroy'])->name('admin.api-tokens.destroy')->middleware('auth');
 Route::get('/admin/user-access', [UserAccessController::class, 'index'])->name('admin.user-access.index')->middleware('auth');
+Route::get('/admin/user-access/{id}/activity', [UserAccessController::class, 'activity'])->name('admin.user-access.activity')->middleware('auth');
 Route::post('/admin/user-access/bulk', [UserAccessController::class, 'bulkUpdate'])->name('admin.user-access.bulk-update')->middleware('auth');
 Route::put('/admin/user-access/{id}', [UserAccessController::class, 'update'])->name('admin.user-access.update')->middleware('auth');
 Route::post('/admin/exam-structure/modes', [ExamStructureController::class, 'storeMode'])->name('admin.exam-structure.modes.store')->middleware('auth');

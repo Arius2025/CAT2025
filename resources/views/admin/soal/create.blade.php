@@ -251,7 +251,8 @@
                     </div>
 
                     <div>
-                        <textarea name="teks_soal" rows="7" class="form-control admin-form-control" placeholder="Tuliskan stimulus atau teks pertanyaan di sini..." required style="min-height: 180px; font-size: 0.95rem; line-height: 1.6;">{{ old('teks_soal') }}</textarea>
+                        @include('admin.soal._visual_builders', ['soal' => null])
+                        <textarea id="teksSoalTextarea" name="teks_soal" rows="7" class="form-control admin-form-control" placeholder="Tuliskan stimulus atau teks pertanyaan di sini..." required style="min-height: 180px; font-size: 0.95rem; line-height: 1.6;">{{ old('teks_soal') }}</textarea>
                     </div>
                 </div>
 

@@ -2,10 +2,14 @@
 
 namespace App\Providers;
 
+use App\Services\UserActivityService;
 use App\Support\ExamDashboardSupport;
 use App\Support\ThemeManifest;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Logout;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
 
@@ -25,6 +29,16 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::defaultView('vendor.pagination.apple');
+
+        Event::listen(Login::class, function (Login $event) {
+            UserActivityService::log($event->user, 'login', 'Berhasil login ke sistem CAT');
+        });
+
+        Event::listen(Logout::class, function (Logout $event) {
+            if ($event->user) {
+                UserActivityService::log($event->user, 'logout', 'Keluar (logout) dari sistem');
+            }
+        });
 
         View::composer(['layouts.app', 'auth.profile'], function ($view) {
             $user = Auth::user();

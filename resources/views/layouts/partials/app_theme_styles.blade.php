@@ -3261,6 +3261,26 @@ h1, h2, h3, h4, .apple-title, .exec-hero-title {
     font-weight: 700;
 }
 
+/* 7. Global Mobile-First Ergonomics */
+@media (max-width: 767.98px) {
+    html, body {
+        overflow-x: clip;
+    }
+    input.form-control,
+    select.form-select,
+    textarea.form-control,
+    .apple-glass-input,
+    .admin-form-control {
+        font-size: 16px !important;
+    }
+    .btn, .apple-glass-btn {
+        min-height: 40px;
+    }
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
     </style>
     @livewireStyles
     @stack('styles')

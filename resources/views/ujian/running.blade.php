@@ -13,45 +13,48 @@
     }
 
     :root {
-        --cat-navy: #0B2545;
-        --cat-navy-mid: #133E87;
+        --cat-navy: #0F2942;
+        --cat-navy-mid: #1E3A5F;
         --cat-navy-light: #1D4ED8;
-        --cat-gold: #C59B27;
-        --cat-gold-hover: #b0881e;
+        --cat-gold: #B45309;
+        --cat-gold-hover: #92400E;
         --cat-amber: #D97706;
-        --cat-emerald: #10B981;
-        --cat-rose: #EF4444;
+        --cat-emerald: #059669;
+        --cat-rose: #DC2626;
         
-        --exam-bg-main: #0B2545;
+        --exam-bg-main: #F1F5F9;
         --exam-surface: #FFFFFF;
         --exam-surface-soft: #F8FAFC;
         --exam-surface-elevated: #FFFFFF;
-        --exam-border: rgba(11, 37, 69, 0.12);
-        --exam-border-gold: rgba(197, 155, 39, 0.35);
+        --exam-border: #CBD5E1;
+        --exam-border-subtle: #E2E8F0;
+        --exam-border-gold: #CBD5E1;
         --exam-text-primary: #0F172A;
         --exam-text-secondary: #475569;
-        --exam-sidebar-w: 330px;
-        --exam-shadow: 0 10px 30px -5px rgba(11, 37, 69, 0.08);
-        --exam-shadow-lg: 0 20px 40px -10px rgba(11, 37, 69, 0.15);
+        --exam-sidebar-w: 312px;
+        --exam-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+        --exam-shadow-lg: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
 
     [data-bs-theme="dark"] {
-        --exam-bg-main: #081220;
-        --exam-surface: #0F172A;
+        --exam-bg-main: #090D16;
+        --exam-surface: #111827;
         --exam-surface-soft: #1E293B;
         --exam-surface-elevated: #1E293B;
-        --exam-border: rgba(255, 255, 255, 0.12);
-        --exam-border-gold: rgba(197, 155, 39, 0.45);
+        --exam-border: #334155;
+        --exam-border-subtle: #1F2937;
+        --exam-border-gold: #334155;
         --exam-text-primary: #F8FAFC;
-        --exam-text-secondary: #CBD5E1;
-        --exam-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
-        --exam-shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+        --exam-text-secondary: #94A3B8;
+        --exam-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        --exam-shadow-lg: 0 6px 18px rgba(0, 0, 0, 0.4);
     }
 
     .cat-wrapper {
         display: flex;
         flex-direction: column;
         height: 100vh;
+        height: 100dvh;
         width: 100vw;
         position: fixed;
         top: 0;
@@ -62,9 +65,7 @@
     }
 
     /* Global Text Contrast Enforcer (Anti-Unreadable Text) */
-    .cat-wrapper .text-secondary {
-        color: var(--exam-text-secondary) !important;
-    }
+    .cat-wrapper .text-secondary,
     .cat-wrapper .text-muted {
         color: var(--exam-text-secondary) !important;
     }
@@ -77,11 +78,11 @@
         color: var(--exam-text-primary) !important;
     }
 
-    /* TOP COMMAND HEADER - ROBUST ANTI-COLLISION ARCHITECTURE */
+    /* TOP COMMAND HEADER - OFFICIAL CAT WORKSTATION */
     .cat-header {
-        height: 72px;
-        background: #0B2545;
-        border-bottom: 1.5px solid rgba(197, 155, 39, 0.35);
+        height: 64px;
+        background: #0F2942;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -89,7 +90,6 @@
         z-index: 1100;
         flex-shrink: 0;
         color: #FFFFFF;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
         gap: 12px;
     }
 
@@ -102,24 +102,22 @@
     }
 
     .cat-brand-logo-shell {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(197, 155, 39, 0.40);
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.10);
+        border: 1px solid rgba(255, 255, 255, 0.18);
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
         padding: 4px;
-        transition: transform 0.2s ease;
     }
 
     .cat-brand-logo-img {
         width: 100%;
         height: 100%;
         object-fit: contain;
-        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
     }
 
     .cat-brand-info {
@@ -269,14 +267,31 @@
 
     .cat-timer-pill.critical {
         border-color: #EF4444;
-        background: rgba(239, 68, 68, 0.22);
-        color: #FCA5A5;
-        animation: timerBreathe 2s infinite ease-in-out;
+        background: rgba(239, 68, 68, 0.24);
+        color: #FECACA;
     }
 
-    @keyframes timerBreathe {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
-        50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.0); }
+    /* Mobile Progress Strip */
+    .cat-mobile-progress-strip {
+        background: var(--exam-surface);
+        border-bottom: 1px solid var(--exam-border);
+        padding: 8px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+    .cat-mobile-progress-track {
+        height: 4px;
+        width: 100%;
+        background: var(--exam-border-subtle);
+        border-radius: 999px;
+        overflow: hidden;
+    }
+    .cat-mobile-progress-fill {
+        height: 100%;
+        background: var(--cat-emerald);
+        transition: width 0.25s ease;
     }
 
     /* Main Container & Sidebar */
@@ -449,29 +464,28 @@
         scroll-behavior: smooth;
     }
 
-    /* Question Card */
+    /* Question Card - Official CAT Workstation */
     .exam-question-card {
         background: var(--exam-surface);
         border: 1px solid var(--exam-border);
-        border-radius: 22px;
-        box-shadow: var(--exam-shadow-lg);
+        border-radius: 12px;
+        box-shadow: var(--exam-shadow);
         overflow: hidden;
-        transition: transform 0.25s ease;
     }
 
     .exam-question-header {
-        padding: 20px 28px;
-        background: linear-gradient(135deg, rgba(11, 37, 69, 0.03) 0%, rgba(197, 155, 39, 0.05) 100%);
-        border-bottom: 1px solid var(--exam-border-gold);
+        padding: 16px 24px;
+        background: var(--exam-surface-soft);
+        border-bottom: 1px solid var(--exam-border);
         display: flex;
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 14px;
+        gap: 12px;
     }
 
     .exam-question-body {
-        padding: 28px;
+        padding: 24px;
     }
 
     /* Font Size Scaler Group */
@@ -529,85 +543,93 @@
         color: var(--exam-text-primary);
     }
 
-    /* Interactive Options A-E (Tactile & Fluid) */
+    /* Interactive Options A-E (Official CAT Clarity & Tactile Target) */
     .option-card-row {
         display: flex;
         flex-direction: column;
-        gap: 14px;
-        margin-top: 24px;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .option-card-row.is-figural-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
     }
 
     .option-pill-card {
-        padding: 16px 20px;
-        background: var(--exam-surface-soft);
+        padding: 14px 16px;
+        background: var(--exam-surface);
         border: 1.5px solid var(--exam-border);
-        border-radius: 16px;
+        border-radius: 10px;
         cursor: pointer;
-        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                    border-color 0.2s ease,
-                    background-color 0.2s ease;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
         display: flex;
         align-items: flex-start;
-        gap: 14px;
+        gap: 12px;
         color: var(--exam-text-primary);
         user-select: none;
         position: relative;
+        min-height: 52px;
+    }
+    .option-card-row.is-figural-grid .option-pill-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 12px;
     }
     .option-pill-card:hover {
-        border-color: rgba(197, 155, 39, 0.55);
-        background: var(--exam-surface);
-        transform: translateY(-2px);
-        box-shadow: 0 6px 18px rgba(11, 37, 69, 0.07);
+        border-color: var(--cat-navy-light);
+        background: var(--exam-surface-soft);
     }
     .option-pill-card:active {
-        transform: translateY(0) scale(0.995);
+        background: var(--exam-border-subtle);
     }
     .option-pill-card.selected {
-        background: rgba(197, 155, 39, 0.08) !important;
-        border: 2px solid #C59B27 !important;
-        box-shadow: 0 6px 22px rgba(197, 155, 39, 0.20), inset 0 0 0 1px rgba(197, 155, 39, 0.30) !important;
-        transform: translateY(-2px);
+        background: rgba(29, 78, 216, 0.06) !important;
+        border: 2px solid #1D4ED8 !important;
     }
     [data-bs-theme="dark"] .option-pill-card.selected {
-        background: rgba(197, 155, 39, 0.16) !important;
-        border-color: #FBBF24 !important;
-        box-shadow: 0 6px 22px rgba(197, 155, 39, 0.30), inset 0 0 0 1px rgba(251, 191, 36, 0.40) !important;
+        background: rgba(59, 130, 246, 0.14) !important;
+        border-color: #60A5FA !important;
     }
 
     .option-letter-badge {
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: var(--exam-surface);
-        border: 1.5px solid var(--exam-border);
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: var(--exam-surface-soft);
+        border: 1px solid var(--exam-border);
         display: flex;
         align-items: center;
         justify-content: center;
         font-weight: 800;
-        font-size: 1.02rem;
+        font-size: 0.95rem;
         color: var(--cat-navy);
         flex-shrink: 0;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     [data-bs-theme="dark"] .option-letter-badge {
         color: #F8FAFC;
     }
     .option-pill-card.selected .option-letter-badge {
-        background: linear-gradient(135deg, #0B2545 0%, #133E87 100%) !important;
-        border-color: #C59B27 !important;
-        color: #FBBF24 !important;
-        box-shadow: 0 4px 12px rgba(11, 37, 69, 0.40) !important;
-        transform: scale(1.05);
+        background: #1D4ED8 !important;
+        border-color: #1D4ED8 !important;
+        color: #FFFFFF !important;
+    }
+    [data-bs-theme="dark"] .option-pill-card.selected .option-letter-badge {
+        background: #3B82F6 !important;
+        border-color: #3B82F6 !important;
+        color: #FFFFFF !important;
     }
 
     .option-text-body {
         flex: 1;
-        font-size: calc(1.05rem * var(--exam-content-scale, 1));
-        line-height: 1.65;
-        padding-top: 4px;
+        font-size: calc(1rem * var(--exam-content-scale, 1));
+        line-height: 1.6;
+        padding-top: 3px;
         color: var(--exam-text-primary);
-        transition: font-size 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        word-break: break-word;
     }
     .option-text-body p {
         margin-bottom: 0;
@@ -617,9 +639,14 @@
     .option-check-wrap {
         flex-shrink: 0;
     }
+    .option-card-row.is-figural-grid .option-check-wrap {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
     .option-radio-dot {
-        width: 24px;
-        height: 24px;
+        width: 22px;
+        height: 22px;
         border-radius: 50%;
         border: 2px solid var(--exam-border);
         background: transparent;
@@ -628,13 +655,11 @@
         justify-content: center;
         font-size: 0.65rem;
         color: #FFFFFF;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     .option-radio-dot.is-selected {
-        border-color: #C59B27;
-        background: linear-gradient(135deg, #C59B27 0%, #D97706 100%);
-        box-shadow: 0 2px 8px rgba(197, 155, 39, 0.45);
-        transform: scale(1.08);
+        border-color: #1D4ED8;
+        background: #1D4ED8;
     }
 
     /* Mobile Scrim & Drawer Handle */
@@ -720,49 +745,54 @@
         border-color: var(--cat-navy-mid);
     }
     .btn-exam-next {
-        background: linear-gradient(135deg, #0B2545 0%, #133E87 100%);
+        background: #0F2942;
         color: #FFFFFF !important;
-        border: 1px solid rgba(197, 155, 39, 0.40);
-        box-shadow: 0 4px 14px rgba(11, 37, 69, 0.25);
+        border: 1px solid #0F2942;
     }
     .btn-exam-next:hover {
-        background: linear-gradient(135deg, #133E87 0%, #1D4ED8 100%);
-        transform: translateX(2px);
+        background: #1E3A5F;
+    }
+    [data-bs-theme="dark"] .btn-exam-next {
+        background: #2563EB;
+        border-color: #2563EB;
     }
     .btn-exam-finish {
-        background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+        background: #DC2626;
         color: #FFFFFF !important;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+        border: 1px solid #DC2626;
     }
     .btn-exam-finish:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
+        background: #B91C1C;
     }
 
-    /* MOBILE DEDICATED LAYOUT (ZERO COLLISION) */
+    /* Sticky Mobile Bottom Bar */
+    .cat-mobile-bottom-bar {
+        display: none;
+    }
+
+    /* MOBILE DEDICATED LAYOUT (100% THUMB-FRIENDLY, ZERO COLLISION) */
     @media (max-width: 767px) {
         .cat-header {
-            height: calc(62px + env(safe-area-inset-top));
+            height: calc(56px + env(safe-area-inset-top));
             padding: env(safe-area-inset-top) 12px 0 12px;
             gap: 8px;
         }
         .cat-brand-logo-shell {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
             padding: 3px;
         }
         .cat-brand-title {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
         }
         .cat-brand-pkt-badge {
-            font-size: 0.64rem;
+            font-size: 0.62rem;
             padding: 1px 6px;
         }
         .cat-brand-sub {
             font-size: 0.68rem;
-            max-width: 140px;
+            max-width: 175px;
         }
         .cat-header-actions {
             gap: 6px;
@@ -780,13 +810,13 @@
             height: 34px;
             padding: 0 10px;
             border-radius: 8px;
-            gap: 6px;
+            gap: 5px;
         }
         .cat-timer-pill .cat-timer-number {
-            font-size: 1.05rem;
+            font-size: 0.98rem;
         }
         .cat-timer-pill i {
-            font-size: 0.82rem;
+            font-size: 0.80rem;
         }
 
         .cat-sidebar {
@@ -794,13 +824,14 @@
             bottom: 0 !important;
             left: 0 !important;
             width: 100% !important;
-            height: 75vh !important;
+            height: 78vh !important;
+            height: 78dvh !important;
             margin-left: 0 !important;
             transform: translateY(100%);
-            border-radius: 24px 24px 0 0 !important;
-            box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.5) !important;
-            z-index: 1060 !important;
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            border-radius: 18px 18px 0 0 !important;
+            box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.35) !important;
+            z-index: 1070 !important;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
         }
         .cat-sidebar.mobile-open {
             transform: translateY(0) !important;
@@ -811,36 +842,97 @@
         .btn-desktop-toggle { display: none !important; }
         
         .cat-main {
-            padding: 14px 12px 100px 12px;
+            padding: 10px 10px calc(76px + env(safe-area-inset-bottom)) 10px;
+        }
+        .exam-question-card {
+            border-radius: 10px;
         }
         .exam-question-header {
-            padding: 14px 18px;
+            padding: 12px 14px;
+            gap: 8px;
         }
         .exam-question-body {
-            padding: 18px 16px;
+            padding: 14px 14px 18px 14px;
+        }
+        .option-card-row.is-figural-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .option-pill-card {
+            padding: 12px;
+            gap: 10px;
+        }
+        .option-letter-badge {
+            width: 30px;
+            height: 30px;
+            font-size: 0.85rem;
         }
         .grid-nomor {
             grid-template-columns: repeat(5, 1fr);
             gap: 8px;
         }
+        .no-pill {
+            min-height: 44px;
+        }
+        .exam-action-dock {
+            display: none !important;
+        }
 
-        .btn-floating-mobile-dock {
+        .cat-mobile-bottom-bar {
+            display: grid;
+            grid-template-columns: auto auto 1fr auto;
+            align-items: center;
+            gap: 8px;
             position: fixed;
-            bottom: calc(18px + env(safe-area-inset-bottom));
-            right: 18px;
+            bottom: 0;
+            left: 0;
+            right: 0;
             z-index: 1060;
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #0B2545 0%, #133E87 100%);
-            border: 2px solid #C59B27;
-            color: #FFFFFF;
-            display: flex;
+            background: var(--exam-surface);
+            border-top: 1px solid var(--exam-border);
+            padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) 12px;
+            box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+        }
+        .btn-mob-bar {
+            height: 44px;
+            border-radius: 8px;
+            border: 1px solid var(--exam-border);
+            background: var(--exam-surface-soft);
+            color: var(--exam-text-primary);
+            font-weight: 700;
+            font-size: 0.82rem;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.20rem;
-            box-shadow: 0 10px 25px rgba(11, 37, 69, 0.45);
+            gap: 6px;
+            padding: 0 12px;
             cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-mob-bar:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .btn-mob-bar.is-doubt-active {
+            background: #D97706;
+            border-color: #D97706;
+            color: #FFFFFF;
+        }
+        .btn-mob-bar.is-primary {
+            background: #0F2942;
+            border-color: #0F2942;
+            color: #FFFFFF;
+            padding: 0 14px;
+        }
+        [data-bs-theme="dark"] .btn-mob-bar.is-primary {
+            background: #2563EB;
+            border-color: #2563EB;
+        }
+        .btn-mob-bar.is-finish {
+            background: #DC2626;
+            border-color: #DC2626;
+            color: #FFFFFF;
+            padding: 0 14px;
         }
     }
 
@@ -917,15 +1009,21 @@
         </div>
     </header>
 
+    <!-- MOBILE PROGRESS STRIP (VISIBLE ONLY ON MOBILE < 768px) -->
+    <div class="cat-mobile-progress-strip d-md-none">
+        <div class="d-flex align-items-center justify-content-between" style="font-size: 0.72rem; font-weight: 700; color: var(--exam-text-secondary);">
+            <span class="text-truncate" style="max-width: 55%;">{{ strtoupper($ujian->nama_peserta) }}</span>
+            <span>Terjawab: <strong class="text-success" x-text="countAnswered()"></strong>/<span x-text="total"></span></span>
+        </div>
+        <div class="cat-mobile-progress-track">
+            <div class="cat-mobile-progress-fill" :style="'width: ' + (total > 0 ? Math.round((countAnswered() / total) * 100) : 0) + '%'"></div>
+        </div>
+    </div>
+
     <div class="cat-body">
         <!-- DESKTOP SIDEBAR OPEN BUTTON (IF COLLAPSED) -->
         <button x-show="!sidebarOpen" @click="sidebarOpen = true" class="btn-desktop-toggle d-none d-md-block" title="Buka Navigasi Soal">
             <i class="fas fa-table-cells fa-lg"></i>
-        </button>
-
-        <!-- MOBILE FLOATING ACTION BUTTON (NAV TOGGLE) -->
-        <button @click="sidebarOpen = !sidebarOpen" class="btn-floating-mobile-dock d-md-none" title="Daftar Soal">
-            <i class="fas" :class="sidebarOpen ? 'fa-xmark' : 'fa-list-ol'"></i>
         </button>
 
         <!-- MOBILE BACKDROP SCRIM (TAP OUTSIDE TO DISMISS) -->
@@ -998,7 +1096,7 @@
 
             <!-- Legend Status Footer -->
             <div class="p-3" style="border-top: 1px solid var(--exam-border); background: var(--exam-surface-soft);">
-                <div class="row g-2 text-secondary" style="font-size: 0.72rem; font-weight: 600;">
+                <div class="row g-2 text-secondary mb-2 mb-md-0" style="font-size: 0.72rem; font-weight: 600;">
                     <div class="col-6 d-flex align-items-center gap-2">
                         <span class="rounded-circle" style="width: 10px; height: 10px; background: #10B981;"></span>
                         Terjawab (<span x-text="countAnswered()"></span>)
@@ -1016,6 +1114,9 @@
                         Belum Dibuka
                     </div>
                 </div>
+                <button type="button" @click="sidebarOpen = false; openFinishModal()" class="btn btn-danger w-100 fw-bold mt-2 d-md-none" style="min-height: 42px; border-radius: 8px; font-size: 0.85rem;">
+                    <i class="fas fa-check-double me-1"></i> Akhiri &amp; Kumpulkan Ujian
+                </button>
             </div>
         </aside>
 
@@ -1029,30 +1130,30 @@
                         <div class="exam-question-card fade-exam-enter" :key="index">
                             <!-- Card Header -->
                             <div class="exam-question-header">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="d-flex align-items-center justify-content-center text-white rounded-3 fw-bold" style="width: 44px; height: 44px; font-size: 1.15rem; background: linear-gradient(135deg, #0B2545 0%, #133E87 100%) !important; border: 1.5px solid #C59B27; box-shadow: 0 4px 10px rgba(11, 37, 69, 0.25);">
+                                <div class="d-flex align-items-center gap-2 gap-md-3">
+                                    <div class="d-flex align-items-center justify-content-center text-white rounded-2 fw-bold" style="width: 38px; height: 38px; font-size: 1.02rem; background: #0F2942;">
                                         <span x-text="index + 1"></span>
                                     </div>
                                     <div>
-                                        <div class="fw-bold" style="color: var(--exam-text-primary); font-size: 0.95rem;">
-                                            SOAL NOMOR <span x-text="index + 1"></span>
+                                        <div class="fw-bold" style="color: var(--exam-text-primary); font-size: 0.90rem;">
+                                            Soal No. <span x-text="index + 1"></span>
                                         </div>
-                                        <div class="small text-secondary">
-                                            Dari total <span x-text="total"></span> butir soal ujian
+                                        <div class="small text-secondary" style="font-size: 0.74rem;">
+                                            Dari <span x-text="total"></span> soal
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="d-flex align-items-center gap-3">
-                                    <!-- Font Size Adjuster -->
-                                    <div class="font-scaler-group d-none d-sm-inline-flex" title="Sesuaikan Ukuran Font">
+                                <div class="d-flex align-items-center gap-2">
+                                    <!-- Font Size Adjuster (Available on Mobile & Desktop) -->
+                                    <div class="font-scaler-group d-inline-flex" title="Sesuaikan Ukuran Font">
                                         <button class="btn-font-scale" :class="fontSize === 'sm' ? 'active' : ''" @click="fontSize = 'sm'">A-</button>
                                         <button class="btn-font-scale" :class="fontSize === 'md' ? 'active' : ''" @click="fontSize = 'md'">A</button>
                                         <button class="btn-font-scale" :class="fontSize === 'lg' ? 'active' : ''" @click="fontSize = 'lg'">A+</button>
                                     </div>
 
                                     <!-- Kategori Badge -->
-                                    <span class="badge px-3 py-2 rounded-pill font-monospace" style="background: rgba(19, 62, 135, 0.12); color: #133E87; border: 1px solid rgba(19, 62, 135, 0.25); font-size: 0.80rem;" x-text="currentSoal.kategori"></span>
+                                    <span class="badge px-2 px-md-3 py-2 rounded-2 font-monospace" style="background: rgba(15, 41, 66, 0.08); color: var(--exam-text-primary); border: 1px solid var(--exam-border); font-size: 0.76rem;" x-text="currentSoal.kategori"></span>
                                 </div>
                             </div>
 
@@ -1087,7 +1188,7 @@
                                 </template>
 
                                 <!-- ANSWER OPTIONS A - E -->
-                                <div class="option-card-row">
+                                <div class="option-card-row" :class="{ 'is-figural-grid': currentSoal.gambar_a || currentSoal.gambar_b }">
                                     <template x-for="pilih in ['A','B','C','D','E']">
                                         <div class="option-pill-card"
                                              :class="jawabanUser[currentSoal.id] === pilih ? 'selected' : ''"
@@ -1163,6 +1264,37 @@
                 </div>
             </div>
         </main>
+
+        <!-- STICKY MOBILE BOTTOM NAVIGATION BAR (THUMB-FRIENDLY, ZERO COLLISION) -->
+        <nav class="cat-mobile-bottom-bar d-md-none" aria-label="Navigasi Ujian Mobile">
+            <button type="button" class="btn-mob-bar" @click="prev()" :disabled="index === 0" title="Soal Sebelumnya">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <button type="button"
+                    class="btn-mob-bar"
+                    :class="raguSoals.includes(currentSoal.id) ? 'is-doubt-active' : ''"
+                    @click="toggleRagu(currentSoal.id)"
+                    title="Tandai Ragu-ragu">
+                <i class="fas fa-flag"></i>
+                <span>Ragu</span>
+            </button>
+
+            <button type="button" class="btn-mob-bar" @click="sidebarOpen = !sidebarOpen" title="Daftar Nomor Soal">
+                <i class="fas fa-grip"></i>
+                <span><span x-text="index + 1"></span>/<span x-text="total"></span></span>
+            </button>
+
+            <button type="button" class="btn-mob-bar is-primary" @click="next()" x-show="index < total - 1">
+                <span>Lanjut</span>
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <button type="button" class="btn-mob-bar is-finish" @click="openFinishModal()" x-show="index === total - 1">
+                <span>Selesai</span>
+                <i class="fas fa-check"></i>
+            </button>
+        </nav>
     </div>
 
     <!-- MODAL KONFIRMASI AKHIRI UJIAN ELEGAN -->

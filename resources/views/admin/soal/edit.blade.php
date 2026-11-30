@@ -283,7 +283,8 @@
                     </div>
 
                     <div>
-                        <textarea name="teks_soal" rows="8" class="form-control admin-form-control" required style="min-height: 200px; font-size: 0.95rem; line-height: 1.6;">{{ old('teks_soal', $soal->teks_soal) }}</textarea>
+                        @include('admin.soal._visual_builders', ['soal' => $soal])
+                        <textarea id="teksSoalTextarea" name="teks_soal" rows="8" class="form-control admin-form-control" required style="min-height: 200px; font-size: 0.95rem; line-height: 1.6;">{{ old('teks_soal', $soal->teks_soal) }}</textarea>
                     </div>
                 </div>
 

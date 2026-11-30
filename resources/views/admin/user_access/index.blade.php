@@ -196,9 +196,21 @@
                                 @endif
                             </div>
                             <div class="small text-secondary font-monospace">{{ $managedUser->email }}</div>
+                            @php($lastLogin = ($lastLogins ?? collect())->get($managedUser->id))
+                            <div class="small text-secondary mt-1" style="font-size: 0.75rem;">
+                                <i class="fas fa-clock-rotate-left me-1"></i>
+                                Login terakhir:
+                                <strong>{{ $lastLogin?->created_at ? $lastLogin->created_at->format('d M Y, H:i') : 'Belum tercatat' }}</strong>
+                                @if($lastLogin?->ip_address)
+                                    <span class="font-monospace">({{ $lastLogin->ip_address }})</span>
+                                @endif
+                            </div>
                         </div>
                     </div>
-                    <div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <a href="{{ route('admin.user-access.activity', $managedUser->id) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-bold" style="font-size: 0.78rem;">
+                            <i class="fas fa-list-check me-1"></i> Riwayat &amp; Aktivitas
+                        </a>
                         @php($status = $managedUser->activationStatus())
                         @if($status === 'active')
                             <span class="badge bg-success bg-opacity-10 text-success border border-success px-3 py-2 rounded-pill font-monospace">

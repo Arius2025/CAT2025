@@ -120,6 +120,53 @@
         </div>
     </div>
 
+    {{-- Generator Figural SVG Otomatis (Gratis / Zero-API) --}}
+    <div class="admin-card mb-4">
+        <div class="admin-section-header">
+            <i class="fas fa-wand-magic-sparkles text-primary"></i>
+            <div>
+                <div class="fw-bold" style="color: var(--text-primary);">Generator Soal Figural SVG Otomatis (Gratis, Tanpa AI Berbayar)</div>
+                <small class="text-secondary">Menghasilkan gambar stimulus &amp; opsi A–E vektor SVG yang presisi secara geometris beserta kunci jawaban dan pembahasan.</small>
+            </div>
+        </div>
+        <form action="{{ route('admin.soal-figural.generate') }}" method="POST" class="row g-3 align-items-end">
+            @csrf
+            <div class="col-12 col-md-4">
+                <label class="form-label small fw-bold text-secondary mb-1">Jenis Pola Figural</label>
+                <select name="pattern_type" class="form-select admin-form-control">
+                    <option value="mixed">Campuran (Serial, Ketidaksamaan, Analogi, Cermin)</option>
+                    <option value="serial_rotasi">Serial Gambar (Rotasi &amp; Penambahan Elemen)</option>
+                    <option value="ketidaksamaan">Ketidaksamaan Gambar (Kiralitas / Beda Bentuk)</option>
+                    <option value="analogi_figural">Analogi Gambar (A : B = C : ?)</option>
+                    <option value="pencerminan">Pencerminan / Refleksi Spasial</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-3">
+                <label class="form-label small fw-bold text-secondary mb-1">Jumlah Soal</label>
+                <select name="count" class="form-select admin-form-control">
+                    <option value="5">5 Soal</option>
+                    <option value="10" selected>10 Soal</option>
+                    <option value="20">20 Soal</option>
+                    <option value="30">30 Soal</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-3">
+                <label class="form-label small fw-bold text-secondary mb-1">Mode Ujian (Opsional)</label>
+                <select name="exam_mode_id" class="form-select admin-form-control">
+                    <option value="">Semua / Default SKD</option>
+                    @foreach(($figuralModes ?? collect()) as $mode)
+                        <option value="{{ $mode->id }}">{{ $mode->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-12 col-md-2">
+                <button type="submit" class="btn btn-primary w-100 fw-bold" style="min-height: 40px; border-radius: 10px;">
+                    <i class="fas fa-bolt me-1"></i> Generate
+                </button>
+            </div>
+        </form>
+    </div>
+
     {{-- Filter Bar --}}
     <div class="admin-card mb-4 p-3">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">

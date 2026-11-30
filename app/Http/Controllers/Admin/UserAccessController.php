@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SubCategory;
+use App\Models\Ujian;
 use App\Models\User;
+use App\Models\UserActivityLog;
 use App\Support\ExamStructureSupport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -97,6 +99,15 @@ class UserAccessController extends Controller
                 : 0,
         ];
 
+        $lastLogins = Schema::hasTable('user_activity_logs')
+            ? UserActivityLog::query()
+                ->where('event_type', 'login')
+                ->orderByDesc('created_at')
+                ->get(['user_id', 'created_at', 'ip_address'])
+                ->unique('user_id')
+                ->keyBy('user_id')
+            : collect();
+
         return view('admin.user_access.index', [
             'users' => $users,
             'examModes' => ExamStructureSupport::modes(),
@@ -105,6 +116,7 @@ class UserAccessController extends Controller
             'statusFilter' => $statusFilter,
             'statusStats' => $statusStats,
             'search' => $search,
+            'lastLogins' => $lastLogins,
         ]);
     }
 
@@ -258,5 +270,52 @@ class UserAccessController extends Controller
         $user->save();
 
         return back()->with('success', 'Akses user berhasil diperbarui.');
+    }
+
+    public function activity(Request $request, int $id)
+    {
+        $this->authorizeMaster();
+
+        $targetUser = User::findOrFail($id);
+        $filterType = trim((string) $request->query('type', 'all'));
+
+        $logs = Schema::hasTable('user_activity_logs')
+            ? UserActivityLog::query()
+                ->where('user_id', $targetUser->id)
+                ->when($filterType !== 'all' && $filterType !== '', function ($q) use ($filterType) {
+                    if ($filterType === 'auth') {
+                        $q->whereIn('event_type', ['login', 'logout']);
+                    } elseif ($filterType === 'exam') {
+                        $q->whereIn('event_type', ['exam_start', 'exam_finish']);
+                    } else {
+                        $q->where('event_type', $filterType);
+                    }
+                })
+                ->orderByDesc('created_at')
+                ->paginate(30)
+                ->withQueryString()
+            : collect();
+
+        $examHistory = Schema::hasTable('ujians')
+            ? Ujian::query()
+                ->where('user_id', $targetUser->id)
+                ->orderByDesc('created_at')
+                ->limit(15)
+                ->get()
+            : collect();
+
+        $stats = [
+            'total_logins' => Schema::hasTable('user_activity_logs')
+                ? UserActivityLog::where('user_id', $targetUser->id)->where('event_type', 'login')->count()
+                : 0,
+            'last_login' => Schema::hasTable('user_activity_logs')
+                ? UserActivityLog::where('user_id', $targetUser->id)->where('event_type', 'login')->orderByDesc('created_at')->first()
+                : null,
+            'total_exams' => Schema::hasTable('ujians')
+                ? Ujian::where('user_id', $targetUser->id)->count()
+                : 0,
+        ];
+
+        return view('admin.user_access.activity', compact('targetUser', 'logs', 'examHistory', 'stats', 'filterType'));
     }
 }

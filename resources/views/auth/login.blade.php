@@ -13,41 +13,35 @@
 
     .auth-container {
         width: 100%;
-        max-width: 980px;
-        border-radius: 28px;
+        max-width: 960px;
+        border-radius: 16px;
         overflow: hidden;
         border: 1px solid var(--border-glass);
         background: var(--card-bg);
-        box-shadow: var(--shadow-premium);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
         display: grid;
-        grid-template-columns: 1.05fr 1.25fr;
+        grid-template-columns: 1fr 1.25fr;
     }
 
     [data-bs-theme="light"] .auth-container {
-        border-color: rgba(197, 155, 39, 0.22);
-        box-shadow: 0 20px 60px rgba(11, 37, 69, 0.08), 0 1px 3px rgba(11, 37, 69, 0.04);
+        border-color: #CBD5E1;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
-    /* Left Branding Banner */
+    /* Left Branding Banner (Quiet Institutional Navy) */
     .auth-brand-side {
         position: relative;
-        padding: 44px 36px;
+        padding: 40px 32px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        background:
-            radial-gradient(circle at 15% 15%, rgba(197, 155, 39, 0.16), transparent 45%),
-            radial-gradient(circle at 85% 85%, rgba(19, 62, 135, 0.35), transparent 50%),
-            linear-gradient(145deg, #0b2545 0%, #081a32 100%);
+        background: #0F2942;
         color: #ffffff;
         overflow: hidden;
     }
 
     [data-bs-theme="light"] .auth-brand-side {
-        background:
-            radial-gradient(circle at 10% 10%, rgba(197, 155, 39, 0.22), transparent 40%),
-            radial-gradient(circle at 90% 90%, rgba(19, 62, 135, 0.14), transparent 50%),
-            linear-gradient(145deg, #0b2545 0%, #133e87 100%);
+        background: #0F2942;
     }
 
     .auth-brand-header {
@@ -224,18 +218,16 @@
     }
 
     .auth-submit-btn {
-        min-height: 50px;
-        font-size: 0.98rem;
-        font-weight: 800;
-        letter-spacing: 0.02em;
-        border-radius: 14px;
+        min-height: 48px;
+        font-size: 0.96rem;
+        font-weight: 700;
+        border-radius: 10px;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 8px;
-        box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 26%, transparent);
         margin-top: 8px;
-        margin-bottom: 20px;
+        margin-bottom: 18px;
     }
 
     .auth-divider {
@@ -279,35 +271,63 @@
         text-decoration: underline;
     }
 
-    /* Responsive Breakpoint */
+    /* Responsive Breakpoint (Mobile Above-The-Fold Optimization) */
     @media (max-width: 991px) {
+        .auth-wrapper {
+            padding: 16px 12px;
+            align-items: flex-start;
+        }
+
         .auth-container {
             grid-template-columns: 1fr;
-            max-width: 480px;
+            max-width: 460px;
+            border-radius: 14px;
         }
 
         .auth-brand-side {
-            padding: 32px 24px;
-            text-align: center;
-            align-items: center;
+            padding: 18px 20px;
+            text-align: left;
+            align-items: flex-start;
         }
 
         .auth-brand-header {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             align-items: center;
+            gap: 14px;
         }
 
-        .auth-feature-list {
-            display: none;
+        .auth-brand-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            margin-bottom: 0;
+            flex-shrink: 0;
         }
 
+        .auth-brand-badge img {
+            width: 34px;
+            height: 34px;
+        }
+
+        .auth-brand-title {
+            font-size: 1.15rem;
+            margin-bottom: 2px;
+        }
+
+        .auth-brand-desc,
+        .auth-feature-list,
         .auth-brand-footer {
             display: none;
         }
 
         .auth-form-side {
-            padding: 32px 24px;
+            padding: 22px 20px;
+        }
+
+        .auth-input {
+            font-size: 16px !important;
+            min-height: 48px;
         }
     }
 </style>
