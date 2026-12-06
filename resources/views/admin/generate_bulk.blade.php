@@ -3,418 +3,382 @@
 @section('content')
 @push('styles')
 <style>
-    .admin-shell { padding-top: 1rem; padding-bottom: 2.5rem; }
+    .bulk-shell { padding-top: 1rem; padding-bottom: 2.5rem; max-width: 1180px; margin: 0 auto; }
 
-    /* Luxury Admin Hero */
-    .admin-page-hero {
-        border-radius: 26px;
-        border: 1px solid var(--border-glass);
-        background:
-            radial-gradient(circle at 10% 10%, rgba(197, 155, 39, 0.16), transparent 45%),
-            radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.18), transparent 45%),
-            linear-gradient(135deg, rgba(15, 23, 42, 0.90), rgba(11, 37, 69, 0.94));
-        box-shadow: var(--shadow-premium);
-        padding: 32px 28px;
-        margin-bottom: 24px;
-        position: relative;
-        overflow: hidden;
-    }
-
-    [data-bs-theme="light"] .admin-page-hero {
-        border-color: rgba(197, 155, 39, 0.25);
-        background:
-            radial-gradient(circle at 10% 10%, rgba(197, 155, 39, 0.14), transparent 45%),
-            radial-gradient(circle at 90% 10%, rgba(19, 62, 135, 0.08), transparent 45%),
-            linear-gradient(135deg, #ffffff 0%, #f8f9fc 100%);
-        box-shadow: 0 16px 40px rgba(11, 37, 69, 0.06);
-    }
-
-    .admin-hero-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 5px 12px;
-        border-radius: 999px;
-        background: rgba(197, 155, 39, 0.14);
-        border: 1px solid rgba(197, 155, 39, 0.32);
-        color: #d97706;
-        font-size: 0.74rem;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        margin-bottom: 10px;
-    }
-    [data-bs-theme="dark"] .admin-hero-kicker { color: #fbbf24; }
-
-    .admin-card {
-        border-radius: 22px;
+    .bulk-card {
+        border-radius: 12px;
         border: 1px solid var(--card-border);
         background: var(--card-bg);
-        box-shadow: var(--shadow-soft);
-        backdrop-filter: blur(16px);
-        padding: 24px;
-        margin-bottom: 20px;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+        padding: 20px;
+        margin-bottom: 16px;
     }
 
-    .admin-section-header {
+    .bulk-stepper {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+    .bulk-step-pill {
         display: flex;
         align-items: center;
-        gap: 12px;
-        margin-bottom: 18px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid rgba(197, 155, 39, 0.15);
-    }
-
-    .admin-step-num {
-        width: 32px;
-        height: 32px;
+        gap: 10px;
+        padding: 12px 14px;
         border-radius: 10px;
-        background: rgba(197, 155, 39, 0.15);
-        border: 1px solid rgba(197, 155, 39, 0.35);
-        color: #d97706;
+        border: 1px solid var(--card-border);
+        background: var(--card-bg);
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+    .bulk-step-pill.is-active {
+        border-color: #1D4ED8;
+        background: rgba(29, 78, 216, 0.06);
+        color: var(--text-primary);
+    }
+    .bulk-step-pill.is-done {
+        border-color: #059669;
+        background: rgba(5, 150, 105, 0.06);
+        color: var(--text-primary);
+    }
+    .bulk-step-badge {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        background: var(--border, #E2E8F0);
+        color: var(--text-primary);
+        font-size: 0.78rem;
         font-weight: 800;
-        display: flex;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.85rem;
+        flex-shrink: 0;
     }
-    [data-bs-theme="dark"] .admin-step-num { color: #fbbf24; }
+    .bulk-step-pill.is-active .bulk-step-badge { background: #1D4ED8; color: #FFFFFF; }
+    .bulk-step-pill.is-done .bulk-step-badge { background: #059669; color: #FFFFFF; }
 
     .admin-input-label {
-        font-size: 0.76rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
         text-transform: uppercase;
         color: var(--text-secondary);
-        margin-bottom: 6px;
+        margin-bottom: 5px;
         display: block;
     }
 
     .admin-form-control {
-        border-radius: 12px;
+        border-radius: 8px;
         border: 1px solid var(--border-glass);
         background: var(--input-bg, rgba(255, 255, 255, 0.06));
         color: var(--text-primary);
-        font-family: inherit;
-        padding: 10px 14px;
-        transition: all 0.2s ease;
+        padding: 9px 12px;
+        font-size: 0.90rem;
     }
     .admin-form-control:focus {
-        border-color: #C59B27;
-        box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.20);
+        border-color: #1D4ED8;
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
         outline: none;
+    }
+
+    @media (max-width: 767.98px) {
+        .bulk-stepper {
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+        .bulk-card {
+            padding: 16px;
+        }
     }
 </style>
 @endpush
 
-<div class="admin-shell">
+@php
+    $hasPrompt = is_array($promptPreview) && !empty($promptPreview['prompt']);
+    $hasRows = is_array($importPreview) && !empty($importPreview['rows']);
+    $activeStage = $hasRows ? 3 : ($hasPrompt ? 2 : 1);
+@endphp
+
+<div class="container-fluid px-3 px-md-4 bulk-shell">
     @include('admin.partials._ai_hub_tabs')
-    {{-- Page Hero --}}
-    <div class="admin-page-hero">
-        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-            <div>
-                <div class="admin-hero-kicker">
-                    <i class="fas fa-microchip"></i> Workflow Massal AI (ChatGPT / Gemini / Claude)
-                </div>
-                <h1 class="apple-title fs-2 fw-800 mb-1" style="color: var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif;">
-                    Generate & Import Soal Massal
-                </h1>
-                <div class="apple-subtitle" style="max-width: 720px;">
-                    Rancang prompt naskah bank soal terstandar regulasi &amp; kisi-kisi resmi <strong>CASN 2027 (KemenPAN-RB &amp; BKN)</strong>, salin ke AI eksternal (ChatGPT, Gemini, Claude), lalu paste format JSON hasilnya untuk divalidasi otomatis dan diimpor langsung ke bank soal.
-                </div>
-                <div class="d-flex flex-wrap gap-2 mt-3">
-                    <span class="apple-pill success small" style="background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3); font-weight: 700;">
-                        <i class="fas fa-shield-halved me-1"></i>Protokol Zero-Defect (Anti-Kesalahan) Aktif
-                    </span>
-                    <span class="apple-pill info small" style="background: rgba(59,130,246,0.15); color: #3b82f6; border: 1px solid rgba(59,130,246,0.3); font-weight: 700;">
-                        <i class="fas fa-calculator me-1"></i>Metode Reverse-Solving Proofing
-                    </span>
-                </div>
-            </div>
-            <div class="d-flex flex-wrap gap-2">
-                <a href="{{ route('admin.soal.index') }}" class="apple-glass-btn apple-btn-outline px-3 py-2">
-                    <i class="fas fa-wand-magic-sparkles me-1"></i> Generate Langsung (Groq)
-                </a>
-                <a href="{{ route('admin.soal.pdf') }}" class="apple-glass-btn apple-btn-outline px-3 py-2">
-                    <i class="fas fa-file-pdf me-1"></i> Dari Berkas PDF
-                </a>
-                <a href="{{ route('admin.audit-soal.index') }}" class="apple-glass-btn apple-btn-gold px-3 py-2">
-                    <i class="fas fa-shield-halved me-1"></i> Audit Soal AI
-                </a>
-            </div>
+
+    {{-- Compact Header --}}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+            <h1 class="h4 fw-bold mb-0" style="color: var(--text-primary);">Generate &amp; Import Soal Massal (Gratis)</h1>
+            <div class="small text-secondary">Buat prompt standar BKN 2027, jalankan di ChatGPT/Gemini gratis, lalu tempel JSON hasilnya untuk disimpan ke Bank Soal.</div>
         </div>
+        @if($activeStage === 1)
+            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" onclick="document.getElementById('step2Card')?.scrollIntoView({behavior:'smooth'})">
+                <i class="fas fa-paste me-1"></i> Sudah Punya JSON? Langsung Tempel
+            </button>
+        @endif
     </div>
 
     @if(session('success'))
-        <div class="alert apple-alert border-0 mb-3" style="background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.25) !important;">
-            <i class="fas fa-circle-check text-success me-2"></i> <strong>Berhasil:</strong> {{ session('success') }}
+        <div class="alert alert-success border-0 rounded-3 py-2 px-3 mb-3 small">
+            <i class="fas fa-circle-check me-1"></i> <strong>Berhasil:</strong> {{ session('success') }}
         </div>
     @endif
-
     @if(session('error'))
-        <div class="alert apple-alert border-0 mb-3" style="background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.25) !important;">
-            <i class="fas fa-circle-exclamation text-danger me-2"></i> <strong>Gagal:</strong> {{ session('error') }}
+        <div class="alert alert-danger border-0 rounded-3 py-2 px-3 mb-3 small">
+            <i class="fas fa-circle-exclamation me-1"></i> <strong>Gagal:</strong> {{ session('error') }}
         </div>
     @endif
 
-    {{-- Baris Pertama: Input Parameter & Output Prompt --}}
-    <div class="row g-4">
-        {{-- Section A: Input Parameter --}}
-        <div class="col-xl-5">
-            <div class="admin-card h-100">
-                <div class="admin-section-header">
-                    <div class="admin-step-num">A</div>
-                    <div>
-                        <h2 class="h6 fw-800 mb-0" style="color: var(--text-primary);">Langkah 1: Parameter Prompt</h2>
-                        <small class="text-secondary">Atur spesifikasi kisi-kisi dan jumlah soal</small>
+    {{-- 3-Step Visual Indicator --}}
+    <div class="bulk-stepper">
+        <a href="#step1Card" class="bulk-step-pill {{ $activeStage === 1 ? 'is-active' : 'is-done' }}">
+            <span class="bulk-step-badge">{!! $activeStage > 1 ? '<i class="fas fa-check"></i>' : '1' !!}</span>
+            <span>Atur Parameter &amp; Buat Prompt</span>
+        </a>
+        <a href="#step2Card" class="bulk-step-pill {{ $activeStage === 2 ? 'is-active' : ($activeStage > 2 ? 'is-done' : '') }}">
+            <span class="bulk-step-badge">{!! $activeStage > 2 ? '<i class="fas fa-check"></i>' : '2' !!}</span>
+            <span>Salin Prompt &amp; Tempel JSON</span>
+        </a>
+        <a href="#step3Card" class="bulk-step-pill {{ $activeStage === 3 ? 'is-active' : '' }}">
+            <span class="bulk-step-badge">3</span>
+            <span>Review &amp; Simpan ke Bank Soal</span>
+        </a>
+    </div>
+
+    {{-- LANGKAH 1: PARAMETER PROMPT (Collapsible when prompt is already generated) --}}
+    <div class="bulk-card" id="step1Card">
+        <div class="d-flex align-items-center justify-content-between gap-2 {{ $hasPrompt ? 'mb-0' : 'mb-3 pb-2 border-bottom' }}">
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-primary rounded-2">Langkah 1</span>
+                <h2 class="h6 fw-bold mb-0" style="color: var(--text-primary);">Parameter Kisi-Kisi Soal</h2>
+            </div>
+            @if($hasPrompt)
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" data-bs-toggle="collapse" data-bs-target="#step1FormWrap">
+                    <i class="fas fa-sliders me-1"></i> Ubah Parameter
+                </button>
+            @endif
+        </div>
+
+        <div class="collapse {{ $hasPrompt ? '' : 'show' }} {{ $hasPrompt ? 'mt-3 pt-3 border-top' : '' }}" id="step1FormWrap">
+            <form action="{{ route('admin.soal.bulk.generate') }}" method="POST">
+                @csrf
+                <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                        <label class="admin-input-label">Mode Ujian</label>
+                        <select name="exam_mode_id" id="bulkExamMode" class="form-select admin-form-control">
+                            @foreach(($examModes ?? collect()) as $mode)
+                                <option value="{{ $mode->id }}" {{ (string) old('exam_mode_id', $defaultExamMode?->id) === (string) $mode->id ? 'selected' : '' }}>
+                                    {{ $mode->name }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
-                </div>
+                    <div class="col-6 col-md-3">
+                        <label class="admin-input-label">Kategori Soal</label>
+                        <select name="kategori" id="bulkCategory" class="form-select admin-form-control">
+                            @foreach(($categoryOptions ?? collect()) as $category)
+                                <option value="{{ $category->value }}" {{ (string) old('kategori') === (string) $category->value ? 'selected' : '' }}>
+                                    {{ $category->label }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="admin-input-label">Jumlah Soal</label>
+                        <select name="total_questions" class="form-select admin-form-control">
+                            @foreach([10,20,50,100] as $total)
+                                <option value="{{ $total }}" {{ (string) old('total_questions', '20') === (string) $total ? 'selected' : '' }}>{{ $total }} Soal</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="admin-input-label">Kesulitan</label>
+                        <select name="difficulty" class="form-select admin-form-control">
+                            <option value="easy" {{ old('difficulty') === 'easy' ? 'selected' : '' }}>Mudah</option>
+                            <option value="medium" {{ old('difficulty', 'medium') === 'medium' ? 'selected' : '' }}>Sedang</option>
+                            <option value="hard" {{ old('difficulty') === 'hard' ? 'selected' : '' }}>HOTS / Sukar</option>
+                            <option value="mix" {{ old('difficulty') === 'mix' ? 'selected' : '' }}>Campuran</option>
+                        </select>
+                    </div>
 
-                <form action="{{ route('admin.soal.bulk.generate') }}" method="POST">
-                    @csrf
-                    <div class="row g-3">
-                        <div class="col-sm-6">
-                            <label class="admin-input-label">Mode Ujian</label>
-                            <select name="exam_mode_id" id="bulkExamMode" class="form-select admin-form-control">
-                                @foreach(($examModes ?? collect()) as $mode)
-                                    <option value="{{ $mode->id }}" {{ (string) old('exam_mode_id', $defaultExamMode?->id) === (string) $mode->id ? 'selected' : '' }}>
-                                        {{ $mode->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-sm-6">
-                            <label class="admin-input-label">Kategori Soal</label>
-                            <select name="kategori" id="bulkCategory" class="form-select admin-form-control">
-                                @foreach(($categoryOptions ?? collect()) as $category)
-                                    <option value="{{ $category->value }}" {{ (string) old('kategori') === (string) $category->value ? 'selected' : '' }}>
-                                        {{ $category->label }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
+                    <div class="col-12 col-md-5">
+                        <label class="admin-input-label">Formasi / Subkategori (Opsional)</label>
+                        <select name="sub_category_id" id="bulkSubCategory" class="form-select admin-form-control">
+                            <option value="">Umum (Tanpa Subkategori)</option>
+                            @foreach(($subCategories ?? collect()) as $sub)
+                                <option value="{{ $sub->id }}" {{ (string) old('sub_category_id') === (string) $sub->id ? 'selected' : '' }}>
+                                    {{ $sub->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
 
-                        <div class="col-12">
-                            <div id="bulkTkpNotice" class="p-3 rounded-3 d-none" style="background: rgba(197, 155, 39, 0.08); border: 1px solid rgba(197, 155, 39, 0.25);">
-                                <div class="fw-bold small text-warning"><i class="fas fa-info-circle me-1"></i> Mode TKP Aktif:</div>
-                                <div class="small text-secondary mt-1">Soal TKP memakai pembobotan 1-5 poin per opsi. Prompt dan parser JSON akan otomatis disesuaikan.</div>
-                            </div>
-                        </div>
+                    <div class="col-12 col-md-7">
+                        <label class="admin-input-label d-flex justify-content-between align-items-center">
+                            <span>Fokus Topik Spesifik (Opsional)</span>
+                            <span class="badge bg-secondary bg-opacity-10 text-secondary" id="tiuBadgeHelper" style="font-size: 0.68rem;">Standar 2027</span>
+                        </label>
+                        <input type="text" name="fokus_topik" id="bulkFokusTopik" value="{{ old('fokus_topik') }}" class="form-control admin-form-control" placeholder="Cth: Penalaran Induktif, Analitis, Tabel Data, Silogisme...">
+                    </div>
 
-                        <div class="col-12">
-                            <label class="admin-input-label">Formasi / Subkategori</label>
-                            <select name="sub_category_id" id="bulkSubCategory" class="form-select admin-form-control">
-                                <option value="">Tanpa subkategori spesifik (Umum)</option>
-                                @foreach(($subCategories ?? collect()) as $sub)
-                                    <option value="{{ $sub->id }}" {{ (string) old('sub_category_id') === (string) $sub->id ? 'selected' : '' }}>
-                                        {{ $sub->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-sm-6">
-                            <label class="admin-input-label">Target Jumlah Soal</label>
-                            <select name="total_questions" class="form-select admin-form-control">
-                                @foreach([10,20,50,100] as $total)
-                                    <option value="{{ $total }}" {{ (string) old('total_questions', '20') === (string) $total ? 'selected' : '' }}>{{ $total }} Butir Soal</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-sm-6">
-                            <label class="admin-input-label">Tingkat Kesulitan</label>
-                            <select name="difficulty" class="form-select admin-form-control">
-                                <option value="easy" {{ old('difficulty') === 'easy' ? 'selected' : '' }}>Mudah (Easy)</option>
-                                <option value="medium" {{ old('difficulty', 'medium') === 'medium' ? 'selected' : '' }}>Sedang (Medium)</option>
-                                <option value="hard" {{ old('difficulty') === 'hard' ? 'selected' : '' }}>HOTS / Sukar (Hard)</option>
-                                <option value="mix" {{ old('difficulty') === 'mix' ? 'selected' : '' }}>Campuran (Mix)</option>
-                            </select>
-                        </div>
-                        <div class="col-12">
-                            <label class="admin-input-label d-flex justify-content-between align-items-center">
-                                <span>Fokus Topik Spesifik (Opsional)</span>
-                                <span class="badge bg-secondary bg-opacity-10 text-secondary" id="tiuBadgeHelper" style="font-size: 0.68rem; font-weight: 700;">Format TIU 2027</span>
-                            </label>
-                            <input type="text" name="fokus_topik" id="bulkFokusTopik" value="{{ old('fokus_topik') }}" class="form-control admin-form-control" placeholder="Cth: Penalaran Induktif, Analitis, Tabel Data, Silogisme, Integritas...">
-                            
-                            {{-- Quick Chips for TIU 2027 Formats (KepmenPAN-RB 674/2026) --}}
-                            <div id="tiuQuickChips" class="d-flex flex-wrap gap-1 mt-2">
-                                <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2 text-start rounded-pill chip-tiu" data-topic="Penalaran Induktif Berbasis Fakta &amp; Tren Data (KepmenPAN-RB 674/2026)">
-                                    <i class="fas fa-lightbulb text-warning me-1"></i> Penalaran Induktif
-                                </button>
-                                <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2 text-start rounded-pill chip-tiu" data-topic="Penalaran Analitis Kondisi Bersyarat (Gunakan daftar bernomor 1) 2) 3) untuk syarat posisi/jadwal)">
-                                    <i class="fas fa-diagram-project text-primary me-1"></i> Penalaran Analitis
-                                </button>
-                                <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2 text-start rounded-pill chip-tiu" data-topic="Silogisme Logis 2-3 Premis (Universal &amp; Partikular)">
-                                    <i class="fas fa-brain text-info me-1"></i> Silogisme
-                                </button>
-                                <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2 text-start rounded-pill chip-tiu" data-topic="Analisis Data Tabel (Format Tabel Markdown | Kolom |)">
-                                    <i class="fas fa-table-list text-success me-1"></i> Tabel Data
-                                </button>
-                                <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2 text-start rounded-pill chip-tiu" data-topic="Perbandingan Kuantitatif Hubungan Nilai P dan Q (atau X dan Y)">
-                                    <i class="fas fa-scale-balanced text-primary me-1"></i> Perbandingan (P vs Q)
-                                </button>
-                                <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2 text-start rounded-pill chip-tiu" data-topic="Deret Angka Pola 2 Larik, Bertingkat, &amp; Angka Hilang di Tengah">
-                                    <i class="fas fa-arrow-trend-up text-danger me-1"></i> Deret Angka
-                                </button>
-                            </div>
-                        </div>
-                        <div class="col-12 pt-2">
-                            <button type="submit" class="apple-glass-btn apple-btn-primary w-100 py-3 fw-bold">
-                                <i class="fas fa-wand-magic-sparkles me-2"></i> Buat Prompt Terstruktur
+                    <div class="col-12" id="tiuQuickChipsWrap">
+                        <div id="tiuQuickChips" class="d-flex flex-wrap gap-1">
+                            <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2 rounded-pill chip-tiu" data-topic="Penalaran Induktif Berbasis Fakta &amp; Tren Data (KepmenPAN-RB 674/2026)">
+                                <i class="fas fa-lightbulb text-warning me-1"></i> Penalaran Induktif
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2 rounded-pill chip-tiu" data-topic="Penalaran Analitis Kondisi Bersyarat (Gunakan daftar bernomor 1) 2) 3) untuk syarat posisi/jadwal)">
+                                <i class="fas fa-diagram-project text-primary me-1"></i> Penalaran Analitis
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2 rounded-pill chip-tiu" data-topic="Silogisme Logis 2-3 Premis (Universal &amp; Partikular)">
+                                <i class="fas fa-brain text-info me-1"></i> Silogisme
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2 rounded-pill chip-tiu" data-topic="Analisis Data Tabel (Format Tabel Markdown | Kolom |)">
+                                <i class="fas fa-table-list text-success me-1"></i> Tabel Data
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2 rounded-pill chip-tiu" data-topic="Perbandingan Kuantitatif Hubungan Nilai P dan Q (atau X dan Y)">
+                                <i class="fas fa-scale-balanced text-primary me-1"></i> Perbandingan (P vs Q)
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2 rounded-pill chip-tiu" data-topic="Deret Angka Pola 2 Larik, Bertingkat, &amp; Angka Hilang di Tengah">
+                                <i class="fas fa-arrow-trend-up text-danger me-1"></i> Deret Angka
                             </button>
                         </div>
                     </div>
-                </form>
-            </div>
-        </div>
 
-        {{-- Section B: Output Prompt AI --}}
-        <div class="col-xl-7" id="prompt-output">
-            <div class="admin-card h-100">
-                <div class="admin-section-header">
-                    <div class="admin-step-num">B</div>
-                    <div class="flex-grow-1">
-                        <h2 class="h6 fw-800 mb-0" style="color: var(--text-primary);">Langkah 2: Salin Prompt ke AI</h2>
-                        <small class="text-secondary">Copy dan tempelkan ke ChatGPT, Gemini, Claude, dsb.</small>
+                    <div class="col-12 d-none" id="bulkTkpNotice">
+                        <div class="p-2 px-3 rounded-2 small" style="background: rgba(217, 119, 6, 0.08); border: 1px solid rgba(217, 119, 6, 0.25); color: var(--text-primary);">
+                            <i class="fas fa-circle-info text-warning me-1"></i> <strong>Mode TKP:</strong> Prompt &amp; parser JSON otomatis disesuaikan untuk bobot poin 1–5 per opsi.
+                        </div>
                     </div>
-                    <span class="badge {{ $promptPreview ? 'bg-success bg-opacity-10 text-success border border-success' : 'bg-secondary bg-opacity-10 text-secondary' }} px-3 py-2 rounded-pill">
-                        {{ $promptPreview ? 'Prompt Siap Disalin' : 'Menunggu Parameter' }}
-                    </span>
+
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary fw-bold px-4 py-2" style="min-height: 44px; border-radius: 8px;">
+                            <i class="fas fa-wand-magic-sparkles me-1"></i> Buat Prompt Terstruktur
+                        </button>
+                    </div>
                 </div>
-
-                @if(is_array($promptPreview))
-                    <div class="p-2 px-3 mb-3 rounded-3 small d-flex align-items-center gap-2" style="background: rgba(16,185,129,0.08); border-left: 3px solid #10b981; color: var(--text-primary);">
-                        <i class="fas fa-check-double text-success"></i>
-                        <span><strong>Prompt Diperkuat:</strong> Protokol <em>Reverse-Solving</em> aktif (kunci dihitung dahulu sebelum narasi), eliminasi ambiguitas 4 distraktor, dan permutasi skor TKP 1–5 terkunci presisi.</span>
-                    </div>
-                    <textarea id="bulkGeminiPrompt" class="form-control admin-form-control font-monospace" rows="14" readonly style="font-size: 0.85rem; line-height: 1.5; background: rgba(0,0,0,0.04);">{{ $promptPreview['prompt'] ?? '' }}</textarea>
-                    <div class="d-flex flex-wrap gap-2 mt-3">
-                        <button type="button" class="apple-glass-btn apple-btn-primary px-4" onclick="copyBulkGeminiPrompt()">
-                            <i class="fas fa-copy me-2"></i> Salin Prompt (Clipboard)
-                        </button>
-                        <button type="button" class="apple-glass-btn apple-btn-outline px-3" onclick="downloadBulkPromptTxt()">
-                            <i class="fas fa-file-arrow-down me-2"></i> Unduh Berkas .TXT
-                        </button>
-                    </div>
-                @else
-                    <div class="p-5 text-center text-secondary rounded-3" style="background: rgba(0,0,0,0.02); border: 2px dashed rgba(197, 155, 39, 0.2);">
-                        <i class="fas fa-file-lines fa-3x mb-3 text-secondary opacity-50"></i>
-                        <div class="fw-bold fs-6">Prompt Belum Dihasilkan</div>
-                        <div class="small mt-1">Pilih parameter di sebelah kiri lalu klik tombol "Buat Prompt Terstruktur" untuk menghasilkan teks instruksi lengkap.</div>
-                    </div>
-                @endif
-            </div>
+            </form>
         </div>
     </div>
 
-    {{-- Baris Kedua: Import JSON & Review Data --}}
-    <div class="row g-4 mt-2">
-        {{-- Section C: Input JSON --}}
-        <div class="col-xl-5">
-            <div class="admin-card h-100">
-                <div class="admin-section-header">
-                    <div class="admin-step-num">C</div>
-                    <div>
-                        <h2 class="h6 fw-800 mb-0" style="color: var(--text-primary);">Langkah 3: Tempelkan JSON Hasil AI</h2>
-                        <small class="text-secondary">Paste respon JSON mentah dari AI di bawah ini</small>
-                    </div>
-                </div>
+    {{-- LANGKAH 2: SALIN PROMPT & TEMPEL JSON (Side-by-side clean workspace) --}}
+    <div class="bulk-card" id="step2Card">
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-primary rounded-2">Langkah 2</span>
+                <h2 class="h6 fw-bold mb-0" style="color: var(--text-primary);">Salin Prompt ke AI &amp; Tempel JSON Hasilnya</h2>
+            </div>
+            @if($hasPrompt)
+                <span class="badge bg-success bg-opacity-10 text-success border border-success rounded-pill">Prompt Siap</span>
+            @endif
+        </div>
 
+        <div class="row g-3">
+            {{-- Kiri: Prompt Siap Salin --}}
+            <div class="col-lg-6">
+                <label class="admin-input-label">2A. Salin Prompt Ini ke ChatGPT / Gemini / Claude</label>
+                @if($hasPrompt)
+                    <textarea id="bulkGeminiPrompt" class="form-control admin-form-control font-monospace mb-2" rows="11" readonly style="font-size: 0.80rem; line-height: 1.5;">{{ $promptPreview['prompt'] ?? '' }}</textarea>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" id="btnCopyBulkPrompt" class="btn btn-primary fw-bold px-3" onclick="copyBulkGeminiPrompt()">
+                            <i class="fas fa-copy me-1"></i> Salin Prompt
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary fw-bold px-3" onclick="downloadBulkPromptTxt()">
+                            <i class="fas fa-file-arrow-down me-1"></i> Unduh .TXT
+                        </button>
+                    </div>
+                @else
+                    <div class="p-4 text-center text-secondary rounded-3 border" style="border-style: dashed !important;">
+                        <div class="small fw-semibold">Prompt akan muncul di sini setelah Anda menekan <strong>"Buat Prompt Terstruktur"</strong> pada Langkah 1.</div>
+                    </div>
+                @endif
+            </div>
+
+            {{-- Kanan: Paste JSON Result --}}
+            <div class="col-lg-6">
                 <form action="{{ route('admin.soal.bulk.import.preview') }}" method="POST">
                     @csrf
                     <input type="hidden" name="prompt_token" value="{{ $promptToken }}">
-                    <textarea name="import_payload" rows="12" id="bulkImportPayload" class="form-control admin-form-control font-monospace" placeholder='[{"soal":"...","A":"...","B":"...","C":"...","D":"...","E":"...","jawaban":"A","pembahasan":"..."}]' style="font-size: 0.85rem; line-height: 1.5;">{{ old('import_payload') }}</textarea>
-                    <div class="d-flex flex-wrap gap-2 mt-3">
-                        <button type="submit" class="apple-glass-btn apple-btn-primary flex-grow-1 py-2">
-                            <i class="fas fa-magnifying-glass-arrow-right me-2"></i> Validasi JSON & Parsing
-                        </button>
-                    </div>
+                    <label class="admin-input-label">2B. Tempelkan Respon JSON dari AI</label>
+                    <textarea name="import_payload" rows="11" id="bulkImportPayload" class="form-control admin-form-control font-monospace mb-2" placeholder='[{"soal":"...","A":"...","B":"...","C":"...","D":"...","E":"...","jawaban":"A","pembahasan":"..."}]' style="font-size: 0.80rem; line-height: 1.5;">{{ old('import_payload') }}</textarea>
+                    <button type="submit" class="btn btn-success w-100 fw-bold py-2" style="min-height: 44px; border-radius: 8px;">
+                        <i class="fas fa-check-circle me-1"></i> Validasi JSON &amp; Tampilkan Pratinjau
+                    </button>
                 </form>
             </div>
         </div>
-
-        {{-- Section D: Preview Data Sebelum Simpan --}}
-        <div class="col-xl-7">
-            <div class="admin-card h-100">
-                <div class="admin-section-header">
-                    <div class="admin-step-num">D</div>
-                    <div class="flex-grow-1">
-                        <h2 class="h6 fw-800 mb-0" style="color: var(--text-primary);">Langkah 4: Review & Komit Database</h2>
-                        <small class="text-secondary">Pastikan butir soal valid sebelum masuk ke bank soal</small>
-                    </div>
-                    <span class="badge {{ !empty($importPreview['rows']) ? 'bg-primary bg-opacity-10 text-primary border border-primary' : 'bg-secondary bg-opacity-10 text-secondary' }} px-3 py-2 rounded-pill">
-                        {{ !empty($importPreview['rows']) ? count($importPreview['rows']) . ' Butir Soal Terdeteksi' : 'Belum Ada Data' }}
-                    </span>
-                </div>
-
-                @if(is_array($importPreview) && !empty($importPreview['rows']))
-                    <form action="{{ route('admin.soal.bulk.import.store') }}" method="POST">
-                        @csrf
-                        <input type="hidden" name="import_token" value="{{ $importToken }}">
-                        <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
-                            <table class="table align-middle apple-glass-table mb-0">
-                                <thead>
-                                    <tr>
-                                        <th style="width: 40px;">Pilih</th>
-                                        <th>Stem Pertanyaan</th>
-                                        <th style="width: 130px;">Kunci / Skor</th>
-                                        <th>Ulasan Pembahasan</th>
-                                        <th style="width: 90px;">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach($importPreview['rows'] as $index => $row)
-                                        <tr>
-                                            <td>
-                                                @if(!empty($row['valid']))
-                                                    <input type="checkbox" name="apply_rows[{{ $index }}]" value="1" checked class="form-check-input">
-                                                @else
-                                                    <i class="fas fa-times text-danger"></i>
-                                                @endif
-                                            </td>
-                                            <td>
-                                                <div class="fw-semibold small">{{ \Illuminate\Support\Str::limit((string) ($row['soal'] ?? ''), 120) ?: '-' }}</div>
-                                            </td>
-                                            <td>
-                                                @if(($row['question_type'] ?? 'objective') === 'tkp' && !empty($row['score_map']))
-                                                    <div class="d-flex flex-wrap gap-1">
-                                                        @foreach(($row['score_map'] ?? []) as $opt => $score)
-                                                            <span class="badge bg-light text-dark border">{{ $opt }}:{{ $score }}</span>
-                                                        @endforeach
-                                                    </div>
-                                                @else
-                                                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary fw-bold">Opsi {{ $row['jawaban'] ?: '-' }}</span>
-                                                @endif
-                                            </td>
-                                            <td class="small text-secondary">{{ \Illuminate\Support\Str::limit((string) ($row['pembahasan'] ?? ''), 90) ?: '-' }}</td>
-                                            <td>
-                                                @if(!empty($row['valid']))
-                                                    <span class="badge bg-success bg-opacity-10 text-success border border-success">Valid</span>
-                                                @else
-                                                    <span class="badge bg-danger bg-opacity-10 text-danger border border-danger">Error</span>
-                                                @endif
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top">
-                            <button type="submit" class="apple-glass-btn apple-btn-primary px-4 py-2">
-                                <i class="fas fa-database me-2"></i> Simpan ke Bank Soal
-                            </button>
-                        </div>
-                    </form>
-                @else
-                    <div class="p-5 text-center text-secondary rounded-3" style="background: rgba(0,0,0,0.02); border: 2px dashed rgba(197, 155, 39, 0.2);">
-                        <i class="fas fa-table-list fa-3x mb-3 text-secondary opacity-50"></i>
-                        <div class="fw-bold fs-6">Tabel Validasi Kosong</div>
-                        <div class="small mt-1">Setelah menempelkan respon JSON dari AI pada Langkah 3, klik "Validasi JSON" untuk meninjau data di sini.</div>
-                    </div>
-                @endif
-            </div>
-        </div>
     </div>
+
+    {{-- LANGKAH 3: REVIEW & SIMPAN (Only emphasized when rows exist) --}}
+    @if($hasRows)
+        <div class="bulk-card" id="step3Card">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-2 border-bottom">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-success rounded-2">Langkah 3</span>
+                    <h2 class="h6 fw-bold mb-0" style="color: var(--text-primary);">Pratinjau &amp; Simpan ke Bank Soal</h2>
+                </div>
+                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary rounded-pill">
+                    {{ count($importPreview['rows']) }} Butir Terdeteksi
+                </span>
+            </div>
+
+            <form action="{{ route('admin.soal.bulk.import.store') }}" method="POST">
+                @csrf
+                <input type="hidden" name="import_token" value="{{ $importToken }}">
+                <div class="table-responsive" style="max-height: 440px; overflow-y: auto;">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 44px;">
+                                    <input type="checkbox" class="form-check-input" checked onclick="document.querySelectorAll('.bulk-row-cb').forEach(cb => cb.checked = this.checked)">
+                                </th>
+                                <th>Pertanyaan</th>
+                                <th style="width: 140px;">Kunci / Skor</th>
+                                <th>Pembahasan</th>
+                                <th style="width: 90px;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($importPreview['rows'] as $index => $row)
+                                <tr>
+                                    <td>
+                                        @if(!empty($row['valid']))
+                                            <input type="checkbox" name="apply_rows[{{ $index }}]" value="1" checked class="form-check-input bulk-row-cb">
+                                        @else
+                                            <i class="fas fa-xmark text-danger"></i>
+                                        @endif
+                                    </td>
+                                    <td class="small fw-semibold">{{ \Illuminate\Support\Str::limit((string) ($row['soal'] ?? ''), 140) ?: '-' }}</td>
+                                    <td>
+                                        @if(($row['question_type'] ?? 'objective') === 'tkp' && !empty($row['score_map']))
+                                            <div class="d-flex flex-wrap gap-1">
+                                                @foreach(($row['score_map'] ?? []) as $opt => $score)
+                                                    <span class="badge bg-light text-dark border">{{ $opt }}:{{ $score }}</span>
+                                                @endforeach
+                                            </div>
+                                        @else
+                                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary">Opsi {{ $row['jawaban'] ?: '-' }}</span>
+                                        @endif
+                                    </td>
+                                    <td class="small text-secondary">{{ \Illuminate\Support\Str::limit((string) ($row['pembahasan'] ?? ''), 100) ?: '-' }}</td>
+                                    <td>
+                                        @if(!empty($row['valid']))
+                                            <span class="badge bg-success">Valid</span>
+                                        @else
+                                            <span class="badge bg-danger">Error</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-3 pt-3 border-top d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary fw-bold px-4 py-2" style="min-height: 44px; border-radius: 8px;">
+                        <i class="fas fa-database me-1"></i> Simpan Soal Terpilih ke Bank Soal
+                    </button>
+                </div>
+            </form>
+        </div>
+    @endif
 </div>
 
 @push('scripts')
@@ -422,10 +386,27 @@
 window.bulkCategoryOptions = @json($categoryOptionMap ?? []);
 function copyBulkGeminiPrompt() {
     const el = document.getElementById('bulkGeminiPrompt');
+    const btn = document.getElementById('btnCopyBulkPrompt');
     if (!el) return;
-    navigator.clipboard.writeText(el.value).then(() => {
-        alert('Prompt berhasil disalin ke clipboard!');
-    });
+
+    const markCopied = () => {
+        if (!btn) return;
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check me-1"></i> Tersalin!';
+        btn.classList.replace('btn-primary', 'btn-success');
+        setTimeout(() => {
+            btn.innerHTML = orig;
+            btn.classList.replace('btn-success', 'btn-primary');
+        }, 2000);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(el.value).then(markCopied);
+    } else {
+        el.select();
+        document.execCommand('copy');
+        markCopied();
+    }
 }
 function downloadBulkPromptTxt() {
     const el = document.getElementById('bulkGeminiPrompt');
@@ -434,7 +415,7 @@ function downloadBulkPromptTxt() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'generate-soal-massal-ai.txt';
+    a.download = 'prompt-soal-cpns-2027.txt';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -453,8 +434,8 @@ function downloadBulkPromptTxt() {
         const isTkp = cat === 'TKP';
         const isTiu = cat === 'TIU';
         if (tkpNotice) tkpNotice.classList.toggle('d-none', !isTkp);
-        
-        const chips = document.getElementById('tiuQuickChips');
+
+        const chips = document.getElementById('tiuQuickChipsWrap');
         const badgeHelper = document.getElementById('tiuBadgeHelper');
         if (chips) chips.classList.toggle('d-none', !isTiu);
         if (badgeHelper) badgeHelper.classList.toggle('d-none', !isTiu);
@@ -500,7 +481,7 @@ function downloadBulkPromptTxt() {
             const data = await res.json();
             const rows = Array.isArray(data?.data) ? data.data : [];
             const current = subCategorySelect.value;
-            subCategorySelect.innerHTML = '<option value="">Tanpa subkategori spesifik (Umum)</option>';
+            subCategorySelect.innerHTML = '<option value="">Umum (Tanpa Subkategori)</option>';
             rows.forEach((item) => {
                 const option = document.createElement('option');
                 option.value = item.id;
