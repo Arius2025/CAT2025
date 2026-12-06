@@ -136,6 +136,7 @@
 @endpush
 
 <div class="container page-shell admin-shell">
+    @include('admin.partials._soal_hub_tabs')
     <!-- Header Hero -->
     <div class="admin-page-hero">
         <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center justify-content-between gap-3">
@@ -269,8 +270,9 @@
                 <label class="apple-label mb-1">Standar Soal</label>
                 <select name="standar_tahun" class="form-select apple-glass-input">
                     <option value="">Semua Standar</option>
-                    <option value="2027" @selected(($standarTahun ?? '') === '2027')>⭐ Standar 2027 (Aktif)</option>
-                    <option value="pra-2027" @selected(($standarTahun ?? '') === 'pra-2027')>Pra-2027 (Nonaktif Ujian)</option>
+                    <option value="2027" @selected(($standarTahun ?? '') === '2027')>Standar 2027 (Aktif)</option>
+                    <option value="pra-2027" @selected(($standarTahun ?? '') === 'pra-2027')>Pra-2027 (Cadangan / Lama)</option>
+                    <option value="obsolete" @selected(($standarTahun ?? '') === 'obsolete')>Materi Usang (Analogi Kata / Ketidaksamaan)</option>
                 </select>
             </div>
             <div class="col-lg-2 col-md-4 d-flex gap-2">

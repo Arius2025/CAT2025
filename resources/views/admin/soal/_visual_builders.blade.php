@@ -16,6 +16,18 @@
         <button type="button" class="btn btn-sm btn-outline-secondary rounded-2 fw-bold" onclick="insertStemTemplate('analogi')">
             <i class="fas fa-link me-1"></i> Analogi
         </button>
+        <button type="button" class="btn btn-sm btn-dark rounded-2 fw-bold ms-auto" onclick="toggleLiveSoalPreview()">
+            <i class="fas fa-eye me-1"></i> Pratinjau Tampilan Peserta
+        </button>
+    </div>
+
+    {{-- Live Preview Box --}}
+    <div id="liveSoalPreviewWrap" class="d-none mb-3 p-3 rounded-3 bg-white border" style="color: #0F172A !important;">
+        <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+            <span class="small fw-bold text-primary"><i class="fas fa-desktop me-1"></i> Pratinjau di Layar Ujian Peserta</span>
+            <button type="button" class="btn-close btn-sm" onclick="toggleLiveSoalPreview()" aria-label="Tutup"></button>
+        </div>
+        <div id="liveSoalPreviewContent" style="font-size: 0.96rem; line-height: 1.65; color: #0F172A;"></div>
     </div>
 
     {{-- 1. Visual Table Builder (Paste Excel / TSV / CSV) --}}
@@ -267,6 +279,69 @@
         const badge = document.getElementById('newChartAttachedBadge');
         if (hidden) hidden.value = '';
         if (badge) badge.classList.add('d-none');
+    }
+
+    function toggleLiveSoalPreview() {
+        const wrap = document.getElementById('liveSoalPreviewWrap');
+        const out = document.getElementById('liveSoalPreviewContent');
+        const ta = document.getElementById('teksSoalTextarea');
+        const hiddenSvg = document.getElementById('generatedChartSvg')?.value || '';
+        if (!wrap || !out || !ta) return;
+
+        if (!wrap.classList.contains('d-none')) {
+            wrap.classList.add('d-none');
+            return;
+        }
+
+        const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        let text = ta.value.trim();
+        let html = '';
+
+        // Quick table preview
+        const lines = text.split(/\r?\n/);
+        const tableLines = lines.filter(l => (l.match(/\|/g) || []).length >= 2);
+        if (tableLines.length >= 2) {
+            const parsed = [];
+            tableLines.forEach(raw => {
+                const l = raw.trim();
+                if (/^\|?[\s\-:|]+\|?$/.test(l) && l.includes('-')) return;
+                parsed.push(l.replace(/^\|+|\|+$/g, '').split('|').map(c => c.trim()));
+            });
+            if (parsed.length >= 2) {
+                html += '<div class="table-responsive my-2"><table class="table table-bordered table-sm mb-0"><thead class="table-light"><tr>';
+                parsed[0].forEach(h => { html += `<th>${esc(h)}</th>`; });
+                html += '</tr></thead><tbody>';
+                parsed.slice(1).forEach(r => {
+                    html += '<tr>';
+                    parsed[0].forEach((_, i) => { html += `<td>${esc(r[i] || '')}</td>`; });
+                    html += '</tr>';
+                });
+                html += '</tbody></table></div>';
+            }
+        }
+
+        if (!html) {
+            // Check bulleted/numbered conditions
+            const listItems = lines.filter(l => /^(?:[-*•]|(?:\(?\d+\s*[).]))\s+/.test(l.trim()));
+            if (listItems.length >= 2) {
+                html = lines.map(l => {
+                    const t = l.trim();
+                    if (/^(?:[-*•]|(?:\(?\d+\s*[).]))\s+/.test(t)) {
+                        return `<div class="d-flex gap-2 my-1"><span class="badge bg-dark">•</span><span>${esc(t.replace(/^(?:[-*•]|(?:\(?\d+\s*[).]))\s+/, ''))}</span></div>`;
+                    }
+                    return `<div>${esc(l)}</div>`;
+                }).join('');
+            } else {
+                html = esc(text).replace(/\n/g, '<br>');
+            }
+        }
+
+        if (hiddenSvg) {
+            html += `<div class="mt-3 text-center">${hiddenSvg}</div>`;
+        }
+
+        out.innerHTML = html || '<span class="text-muted">Tulis teks soal terlebih dahulu...</span>';
+        wrap.classList.remove('d-none');
     }
 
     document.addEventListener('DOMContentLoaded', renderChartSvgPreview);

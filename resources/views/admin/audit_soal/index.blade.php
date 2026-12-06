@@ -101,6 +101,7 @@
 @endpush
 
 <div class="container page-shell audit-shell">
+    @include('admin.partials._soal_hub_tabs')
     <div class="admin-page-hero">
         <div class="d-flex flex-column flex-xl-row justify-content-between align-items-xl-center gap-3">
             <div>

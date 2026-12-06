@@ -121,6 +121,7 @@
 @endpush
 
 <div class="admin-shell" id="pdfJobsPage">
+    @include('admin.partials._ai_hub_tabs')
     {{-- Page Hero --}}
     <div class="admin-page-hero">
         <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">

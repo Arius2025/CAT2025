@@ -78,6 +78,15 @@ class SoalBankController extends Controller
                 $query->where(function ($q) {
                     $q->whereNull('standar_tahun')->orWhere('standar_tahun', '!=', '2027');
                 });
+            } elseif ($standarTahun === 'obsolete') {
+                $query->where(function ($q) {
+                    $q->where('sub_topik', 'LIKE', '%Analogi Kata%')
+                      ->orWhere('sub_topik', 'LIKE', '%Ketidaksamaan%')
+                      ->orWhere(function ($sub) {
+                          $sub->where('kategori', 'TIU')
+                              ->where('teks_soal', 'LIKE', '%:%=%:%');
+                      });
+                });
             }
         }
 

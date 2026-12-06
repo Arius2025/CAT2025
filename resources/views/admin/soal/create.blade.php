@@ -47,13 +47,12 @@
     [data-bs-theme="dark"] .admin-hero-kicker { color: #fbbf24; }
 
     .admin-card {
-        border-radius: 22px;
+        border-radius: 12px;
         border: 1px solid var(--card-border);
         background: var(--card-bg);
-        box-shadow: var(--shadow-soft);
-        backdrop-filter: blur(16px);
-        padding: 24px;
-        margin-bottom: 20px;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+        padding: 20px;
+        margin-bottom: 16px;
     }
 
     .admin-section-header {
@@ -127,29 +126,17 @@
 @endpush
 
 <div class="admin-shell">
-    {{-- Page Hero --}}
-    <div class="admin-page-hero">
-        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-            <div>
-                <div class="admin-hero-kicker">
-                    <i class="fas fa-plus-circle"></i> Manajemen Bank Soal
-                </div>
-                <h1 class="apple-title fs-2 fw-800 mb-1" style="color: var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif;">
-                    Input Soal Baru
-                </h1>
-                <div class="apple-subtitle" style="max-width: 650px;">
-                    Tambahkan butir soal terstandar BKN dengan klasifikasi mode ujian, formasi teknis, dan skema penskoran resmi.
-                </div>
-            </div>
-            <div class="d-flex flex-wrap gap-2">
-                <a href="{{ route('admin.soal-bank.index') }}" class="apple-glass-btn apple-btn-outline px-3 py-2">
-                    <i class="fas fa-arrow-left me-1"></i> Kembali ke Bank Soal
-                </a>
-                <a href="{{ route('admin.soal.index') }}" class="apple-glass-btn apple-btn-gold px-3 py-2">
-                    <i class="fas fa-wand-magic-sparkles me-1"></i> Generate AI
-                </a>
-            </div>
+    @include('admin.partials._soal_hub_tabs')
+
+    {{-- Compact Header --}}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+            <h1 class="h4 fw-bold mb-0" style="color: var(--text-primary);">Input Soal Baru</h1>
+            <div class="small text-secondary">Tambahkan soal terstandar BKN 2027 beserta tabel, grafik SVG, atau template logika.</div>
         </div>
+        <a href="{{ route('admin.soal-bank.index') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+            <i class="fas fa-arrow-left me-1"></i> Kembali ke Bank Soal
+        </a>
     </div>
 
     @if(session('success'))

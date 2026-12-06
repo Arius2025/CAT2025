@@ -92,44 +92,28 @@
 
         $adminMenuLinks = collect([
             [
-                'key' => 'admin_audit_hub',
-                'label' => 'Audit Soal AI',
-                'icon' => 'fa-shield-halved',
-                'href' => route('admin.audit-soal.index'),
-                'active' => request()->routeIs('admin.audit-soal.*') || request()->routeIs('admin.question-quality.*'),
-                'visible' => (bool) $layoutUser && ($layoutUser->menuAllowed('admin_audit') || $layoutUser->menuAllowed('admin_qc')),
-            ],
-            [
-                'key' => 'admin_generate',
-                'label' => 'Generate Soal',
-                'icon' => 'fa-wand-magic-sparkles',
-                'href' => route('admin.soal.index'),
-                'active' => request()->routeIs('admin.soal.index'),
-                'visible' => (bool) $layoutUser && $layoutUser->menuAllowed('admin_generate'),
-            ],
-            [
-                'key' => 'admin_generate_bulk',
-                'label' => 'Generate Massal',
-                'icon' => 'fa-layer-group',
-                'href' => route('admin.soal.bulk.index'),
-                'active' => request()->routeIs('admin.soal.bulk.*'),
-                'visible' => (bool) $layoutUser && $layoutUser->menuAllowed('admin_generate'),
-            ],
-            [
                 'key' => 'admin_bank',
                 'label' => 'Bank Soal',
                 'icon' => 'fa-book',
                 'href' => route('admin.soal-bank.index'),
-                'active' => request()->routeIs('admin.soal-bank.*'),
-                'visible' => (bool) $layoutUser && $layoutUser->menuAllowed('admin_bank'),
+                'active' => request()->routeIs('admin.soal-bank.*')
+                    || request()->routeIs('admin.soal.create')
+                    || request()->routeIs('admin.soal.edit')
+                    || request()->routeIs('admin.soal-figural.*')
+                    || request()->routeIs('admin.audit-soal.*')
+                    || request()->routeIs('admin.question-quality.*'),
+                'visible' => (bool) $layoutUser && ($layoutUser->menuAllowed('admin_bank') || $layoutUser->menuAllowed('admin_figural') || $layoutUser->menuAllowed('admin_audit') || $layoutUser->menuAllowed('admin_qc')),
             ],
             [
-                'key' => 'admin_figural',
-                'label' => 'Soal Figural',
-                'icon' => 'fa-image',
-                'href' => route('admin.soal-figural.index'),
-                'active' => request()->routeIs('admin.soal-figural.*'),
-                'visible' => (bool) $layoutUser && $layoutUser->menuAllowed('admin_figural'),
+                'key' => 'admin_generate',
+                'label' => 'Generate AI',
+                'icon' => 'fa-wand-magic-sparkles',
+                'href' => route('admin.soal.index'),
+                'active' => request()->routeIs('admin.soal.index')
+                    || request()->routeIs('admin.generate_soal')
+                    || request()->routeIs('admin.soal.bulk*')
+                    || request()->routeIs('admin.soal.pdf*'),
+                'visible' => (bool) $layoutUser && $layoutUser->menuAllowed('admin_generate'),
             ],
             [
                 'key' => 'admin_structure',
@@ -140,19 +124,11 @@
                 'visible' => (bool) $layoutUser && $layoutUser->menuAllowed('admin_structure'),
             ],
             [
-                'key' => 'admin_api_tokens',
-                'label' => 'API Token',
-                'icon' => 'fa-key',
-                'href' => route('admin.api-tokens.index'),
-                'active' => request()->routeIs('admin.api-tokens.*'),
-                'visible' => (bool) $layoutUser && $layoutUser->menuAllowed('admin_api_tokens'),
-            ],
-            [
                 'key' => 'admin_user_access',
-                'label' => 'Akses User',
+                'label' => 'Pengguna',
                 'icon' => 'fa-users-gear',
                 'href' => route('admin.user-access.index'),
-                'active' => request()->routeIs('admin.user-access.*'),
+                'active' => request()->routeIs('admin.user-access.*') || request()->routeIs('admin.api-tokens.*'),
                 'visible' => $isMasterAdmin,
                 'badge' => $layoutPendingUserCount,
             ],

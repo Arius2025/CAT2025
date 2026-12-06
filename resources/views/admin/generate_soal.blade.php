@@ -7,6 +7,7 @@
 @endphp
 
 <div class="container page-shell generate-dashboard-shell" id="generateDashboardShell">
+    @include('admin.partials._ai_hub_tabs')
     @if(session('success'))
         <div class="generate-toast" id="generateSuccessToast">
             <div class="generate-toast__title"><i class="fas fa-check-circle me-2"></i>Soal berhasil dibuat</div>

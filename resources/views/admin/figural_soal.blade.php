@@ -92,6 +92,7 @@
 @endpush
 
 <div class="admin-shell">
+    @include('admin.partials._soal_hub_tabs')
     {{-- Page Hero --}}
     <div class="admin-page-hero">
         <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
@@ -123,10 +124,10 @@
     {{-- Generator Figural SVG Otomatis (Gratis / Zero-API) --}}
     <div class="admin-card mb-4">
         <div class="admin-section-header">
-            <i class="fas fa-wand-magic-sparkles text-primary"></i>
+            <i class="fas fa-border-all text-primary" aria-hidden="true"></i>
             <div>
-                <div class="fw-bold" style="color: var(--text-primary);">Generator Soal Figural SVG Otomatis (Gratis, Tanpa AI Berbayar)</div>
-                <small class="text-secondary">Menghasilkan gambar stimulus &amp; opsi A–E vektor SVG yang presisi secara geometris beserta kunci jawaban dan pembahasan.</small>
+                <div class="fw-bold" style="color: var(--text-primary);">Generator Soal Figural SVG Otomatis (Standar KepmenPAN-RB 674/2026)</div>
+                <small class="text-secondary">Menghasilkan gambar stimulus dan opsi A sampai E vektor SVG presisi (termasuk Penalaran Matriks 3x3 terbaru) beserta kunci jawaban dan pembahasan.</small>
             </div>
         </div>
         <form action="{{ route('admin.soal-figural.generate') }}" method="POST" class="row g-3 align-items-end">
@@ -134,11 +135,12 @@
             <div class="col-12 col-md-4">
                 <label class="form-label small fw-bold text-secondary mb-1">Jenis Pola Figural</label>
                 <select name="pattern_type" class="form-select admin-form-control">
-                    <option value="mixed">Campuran (Serial, Ketidaksamaan, Analogi, Cermin)</option>
+                    <option value="mixed">Campuran Resmi 2027 (Matriks 3x3, Serial, Analogi)</option>
+                    <option value="penalaran_matriks">Penalaran Matriks 3x3 (Format Baru 2027)</option>
                     <option value="serial_rotasi">Serial Gambar (Rotasi &amp; Penambahan Elemen)</option>
-                    <option value="ketidaksamaan">Ketidaksamaan Gambar (Kiralitas / Beda Bentuk)</option>
                     <option value="analogi_figural">Analogi Gambar (A : B = C : ?)</option>
-                    <option value="pencerminan">Pencerminan / Refleksi Spasial</option>
+                    <option value="ketidaksamaan">Latihan Tambahan: Ketidaksamaan Gambar</option>
+                    <option value="pencerminan">Latihan Tambahan: Pencerminan Spasial</option>
                 </select>
             </div>
             <div class="col-6 col-md-3">
@@ -160,8 +162,8 @@
                 </select>
             </div>
             <div class="col-12 col-md-2">
-                <button type="submit" class="btn btn-primary w-100 fw-bold" style="min-height: 40px; border-radius: 10px;">
-                    <i class="fas fa-bolt me-1"></i> Generate
+                <button type="submit" class="btn btn-primary w-100 fw-bold" style="min-height: 44px; border-radius: 10px;">
+                    <i class="fas fa-plus me-1" aria-hidden="true"></i> Buat Soal
                 </button>
             </div>
         </form>

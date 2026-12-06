@@ -47,13 +47,12 @@
     [data-bs-theme="dark"] .admin-hero-kicker { color: #fbbf24; }
 
     .admin-card {
-        border-radius: 22px;
+        border-radius: 12px;
         border: 1px solid var(--card-border);
         background: var(--card-bg);
-        box-shadow: var(--shadow-soft);
-        backdrop-filter: blur(16px);
-        padding: 24px;
-        margin-bottom: 20px;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+        padding: 20px;
+        margin-bottom: 16px;
     }
 
     .admin-section-header {
@@ -127,34 +126,19 @@
 @endpush
 
 <div class="admin-shell">
-    {{-- Page Hero --}}
-    <div class="admin-page-hero">
-        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-            <div>
-                <div class="admin-hero-kicker">
-                    <i class="fas fa-pen-to-square"></i> Bank Soal Editor
-                </div>
-                <div class="d-flex align-items-center gap-3">
-                    <h1 class="apple-title fs-2 fw-800 mb-0" style="color: var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif;">
-                        Edit Butir Soal
-                    </h1>
-                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-2 rounded-pill fs-7 fw-bold font-monospace">
-                        #ID: {{ $soal->id }}
-                    </span>
-                </div>
-                <div class="apple-subtitle mt-1" style="max-width: 650px;">
-                    Perbarui redaksional soal, pilihan ganda, kunci jawaban, dan taksonomi materi secara terintegrasi.
-                </div>
-            </div>
-            <div class="d-flex flex-wrap gap-2">
-                <a href="{{ route('admin.audit-soal.index') }}" class="apple-glass-btn apple-btn-outline px-3 py-2">
-                    <i class="fas fa-shield-halved me-1"></i> Ke Panel Audit
-                </a>
-                <a href="{{ route('admin.soal-bank.index') }}" class="apple-glass-btn apple-btn-gold px-3 py-2">
-                    <i class="fas fa-database me-1"></i> Daftar Bank Soal
-                </a>
-            </div>
+    @include('admin.partials._soal_hub_tabs')
+
+    {{-- Compact Header --}}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div class="d-flex align-items-center gap-2">
+            <h1 class="h4 fw-bold mb-0" style="color: var(--text-primary);">Edit Butir Soal</h1>
+            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill font-monospace">
+                #{{ $soal->id }}
+            </span>
         </div>
+        <a href="{{ route('admin.soal-bank.index') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+            <i class="fas fa-arrow-left me-1"></i> Kembali ke Bank Soal
+        </a>
     </div>
 
     @if(session('success'))
