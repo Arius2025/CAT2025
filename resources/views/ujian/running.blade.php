@@ -243,6 +243,7 @@
         gap: 8px;
         color: #FBBF24;
         flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
@@ -1182,8 +1183,11 @@
 
                                 <!-- QUESTION IMAGE (IF ATTACHED) -->
                                 <template x-if="currentSoal.gambar_path">
-                                    <div class="mb-4 text-center p-3 rounded-4" style="background: var(--exam-surface-soft); border: 1px solid var(--exam-border);">
-                                        <img :src="'/storage/' + currentSoal.gambar_path" class="img-fluid rounded-3" style="max-height: 380px; box-shadow: var(--exam-shadow);" alt="Ilustrasi Soal">
+                                    <div class="mb-4 text-center p-3 rounded-3 position-relative" style="background: #FFFFFF; border: 1px solid var(--exam-border); cursor: zoom-in;" @click="zoomedImageSrc = '/storage/' + currentSoal.gambar_path" title="Ketuk untuk memperbesar gambar">
+                                        <img :src="'/storage/' + currentSoal.gambar_path" class="img-fluid rounded-2" style="max-height: 360px;" alt="Ilustrasi Soal">
+                                        <div class="mt-2 small text-muted" style="font-size: 0.74rem; color: #64748B !important;">
+                                            <i class="fas fa-magnifying-glass-plus me-1"></i> Ketuk gambar untuk memperbesar
+                                        </div>
                                     </div>
                                 </template>
 
@@ -1199,8 +1203,15 @@
                                             <div class="option-text-body">
                                                 <!-- Opsi Image (Jika Opsi Berupa Gambar Figural) -->
                                                 <template x-if="currentSoal['gambar_' + pilih.toLowerCase()]">
-                                                    <div class="mb-2">
-                                                        <img :src="'/storage/' + currentSoal['gambar_' + pilih.toLowerCase()]" class="img-fluid rounded-2" style="max-height: 160px; border: 1px solid var(--exam-border);" alt="Opsi Gambar">
+                                                    <div class="mb-2 p-2 rounded-2 position-relative d-inline-block" style="background: #FFFFFF; border: 1px solid #CBD5E1;">
+                                                        <img :src="'/storage/' + currentSoal['gambar_' + pilih.toLowerCase()]" class="img-fluid rounded-1" style="max-height: 150px;" alt="Opsi Gambar">
+                                                        <button type="button"
+                                                                class="btn btn-sm btn-light border position-absolute bottom-0 end-0 m-1 p-1 lh-1"
+                                                                style="font-size: 0.70rem;"
+                                                                title="Perbesar opsi gambar"
+                                                                @click.stop="zoomedImageSrc = '/storage/' + currentSoal['gambar_' + pilih.toLowerCase()]">
+                                                            <i class="fas fa-magnifying-glass-plus"></i>
+                                                        </button>
                                                     </div>
                                                 </template>
                                                 <!-- Opsi Teks -->
@@ -1295,6 +1306,23 @@
                 <i class="fas fa-check"></i>
             </button>
         </nav>
+
+        <!-- TAP-TO-ZOOM IMAGE LIGHTBOX (FIGURAL / GRAFIK / MATRIKS) -->
+        <div x-show="zoomedImageSrc"
+             @click="zoomedImageSrc = null"
+             style="display: none; position: fixed; inset: 0; z-index: 100050; background: rgba(15, 23, 42, 0.85); padding: 16px; align-items: center; justify-content: center;"
+             :style="zoomedImageSrc ? 'display: flex;' : 'display: none;'">
+            <div class="position-relative bg-white rounded-3 p-3 text-center shadow-lg" style="max-width: 96vw; max-height: 90vh; overflow: auto;" @click.stop>
+                <button type="button"
+                        class="btn btn-sm btn-dark position-absolute top-0 end-0 m-2 rounded-circle"
+                        style="width: 34px; height: 34px;"
+                        @click="zoomedImageSrc = null"
+                        title="Tutup Perbesaran">
+                    <i class="fas fa-xmark"></i>
+                </button>
+                <img :src="zoomedImageSrc" alt="Perbesaran Gambar Soal" class="img-fluid" style="max-height: 82vh; width: auto;">
+            </div>
+        </div>
     </div>
 
     <!-- MODAL KONFIRMASI AKHIRI UJIAN ELEGAN -->
@@ -1405,6 +1433,7 @@ function catExam() {
         timeLeft: {{ $ujian->sisa_waktu }},
         fontSize: 'md',
         activeCategoryFilter: 'ALL',
+        zoomedImageSrc: null,
 
         get currentSoal() { 
             return this.soals[this.index] || {}; 
@@ -1697,6 +1726,48 @@ function catExam() {
                     return html;
                 }
             }
+
+            // 6b. Try PENALARAN ANALITIS (multi-line numbered / bulleted conditions)
+            {
+                const aLines = text.split(/\r?\n/);
+                if (aLines.length >= 3) {
+                    const intro = [], items = [], outro = [];
+                    let inList = false;
+                    for (const raw of aLines) {
+                        const l = raw.trim();
+                        if (!l) continue;
+                        const m = l.match(/^(?:[-*•]|(?:\(?(\d+|[a-z])\s*[).]))\s+(.+)$/i);
+                        if (m) {
+                            inList = true;
+                            items.push({
+                                marker: m[1] ? m[1].toUpperCase() : String(items.length + 1),
+                                text: m[2].trim()
+                            });
+                        } else if (!inList) {
+                            intro.push(l);
+                        } else {
+                            outro.push(l);
+                        }
+                    }
+                    if (items.length >= 2) {
+                        let html = '<div class="soal-plain-content">';
+                        if (intro.length) html += '<div class="mb-2">' + nl2br(intro.join('\n')) + '</div>';
+                        html += '<div class="soal-analitis-list">';
+                        items.forEach(it => {
+                            html += `<div class="soal-analitis-item"><span class="soal-analitis-bullet">${esc(it.marker)}</span><div>${esc(it.text)}</div></div>`;
+                        });
+                        html += '</div>';
+                        if (outro.length) {
+                            html += '<div class="soal-pertanyaan-box mt-3">';
+                            html += '<div class="soal-pertanyaan-kicker"><i class="fas fa-circle-question me-1"></i> Pertanyaan:</div>';
+                            html += '<div class="soal-pertanyaan-text">' + nl2br(outro.join('\n')) + '</div>';
+                            html += '</div>';
+                        }
+                        html += '</div>';
+                        return html;
+                    }
+                }
+            }
             
             // 7. Try SOAL CERITA / STUDI KASUS (Narrative + Core Question Stem)
             if (text.length >= 80 || ['TKP', 'TWK'].includes(kategori)) {
@@ -1945,10 +2016,18 @@ function catExam() {
         },
 
         handleKeyboard(e) {
+            if (e.key === 'Escape' && this.zoomedImageSrc) {
+                this.zoomedImageSrc = null;
+                return;
+            }
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
             const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-            if (tag === 'input' || tag === 'textarea') return;
+            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
-            const key = e.key.toUpperCase();
+            const numMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', '5': 'E' };
+            const rawKey = e.key.toUpperCase();
+            const key = numMap[rawKey] || rawKey;
+
             if (['A', 'B', 'C', 'D', 'E'].includes(key)) {
                 if (this.currentSoal && this.currentSoal.id) {
                     this.saveAnswer(this.currentSoal.id, key);
@@ -2002,6 +2081,7 @@ function catExam() {
             const next = current === 'dark' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-bs-theme', next);
             document.body.setAttribute('data-bs-theme', next);
+            document.body.setAttribute('data-theme', next);
             try { localStorage.setItem('cat_theme', next); } catch(e) {}
         },
 

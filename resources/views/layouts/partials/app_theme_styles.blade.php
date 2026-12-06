@@ -2602,36 +2602,83 @@
             color: var(--text-primary);
         }
         .soal-deret-track-wrapper {
-            overflow-x: auto;
-            padding: 8px 4px 12px 4px;
+            padding: 8px 2px 10px 2px;
             margin: 6px 0;
-            scrollbar-width: thin;
-            -webkit-overflow-scrolling: touch;
         }
         .soal-deret-track {
-            display: inline-flex;
+            display: flex;
+            flex-wrap: wrap;
             align-items: center;
             gap: 8px;
-            min-width: min-content;
         }
         .soal-deret-token {
-            min-width: 56px;
-            padding: 10px 14px;
-            border-radius: 14px;
+            min-width: 52px;
+            padding: 8px 12px;
+            border-radius: 10px;
             background: var(--surface, #ffffff);
-            border: 1.5px solid rgba(11, 37, 69, 0.14);
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            border: 1.5px solid var(--border, #CBD5E1);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            transition: transform 0.2s ease, border-color 0.2s ease;
         }
         [data-bs-theme="dark"] .soal-deret-token {
             background: #132238;
-            border-color: rgba(255, 255, 255, 0.12);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            border-color: #334155;
+        }
+        @media (max-width: 575.98px) {
+            .soal-deret-track {
+                gap: 6px;
+            }
+            .soal-deret-token {
+                min-width: 44px;
+                padding: 7px 9px;
+            }
+            .soal-deret-val {
+                font-size: 1.08rem !important;
+            }
+            .soal-deret-connector {
+                font-size: 0.72rem;
+            }
+        }
+        .soal-analitis-list {
+            margin: 12px 0;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(15, 41, 66, 0.04);
+            border: 1px solid var(--border, #CBD5E1);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        [data-bs-theme="dark"] .soal-analitis-list {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: #334155;
+        }
+        .soal-analitis-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.96em;
+            line-height: 1.55;
+        }
+        .soal-analitis-bullet {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #0F2942;
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        [data-bs-theme="dark"] .soal-analitis-bullet {
+            background: #2563EB;
         }
         .soal-deret-val {
             font-family: 'JetBrains Mono', monospace;
@@ -3274,10 +3321,50 @@ h1, h2, h3, h4, .apple-title, .exec-hero-title {
         font-size: 16px !important;
     }
     .btn, .apple-glass-btn {
-        min-height: 40px;
+        min-height: 44px;
     }
     .table-responsive {
         -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* 8. Accessible Semantics, Focus Visibility, & Reduced Motion */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]),
+[role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--accent-soft, #C59B27);
+    outline-offset: 2px;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
 

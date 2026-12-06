@@ -53,6 +53,12 @@ class QuestionDisplaySupport
             return $silogismeResult;
         }
 
+        // 6b. Try PENALARAN ANALITIS (multi-line numbered / bulleted conditions)
+        $analitisResult = self::tryParseAnalitis($text);
+        if ($analitisResult !== null) {
+            return $analitisResult;
+        }
+
         // 7. Try SOAL CERITA / STUDI KASUS (Narrative + Core Question Stem)
         $ceritaResult = self::tryParseCerita($text, $kategori, $subTopik);
         if ($ceritaResult !== null) {
@@ -532,5 +538,65 @@ class QuestionDisplaySupport
     protected static function renderStandardText(string $text): string
     {
         return '<div class="soal-plain-content">' . nl2br(htmlspecialchars($text)) . '</div>';
+    }
+
+    /**
+     * Parse Penalaran Analitis with bulleted/numbered conditions into clean list cards
+     */
+    protected static function tryParseAnalitis(string $text): ?string
+    {
+        $lines = preg_split('/\r?\n/', $text);
+        if (!$lines || count($lines) < 3) {
+            return null;
+        }
+
+        $intro = [];
+        $items = [];
+        $outro = [];
+        $inList = false;
+
+        foreach ($lines as $raw) {
+            $l = trim($raw);
+            if ($l === '') {
+                continue;
+            }
+            if (preg_match('/^(?:[-*•]|(?:\(?(\d+|[a-z])\s*[).]))\s+(.+)$/i', $l, $m)) {
+                $inList = true;
+                $items[] = [
+                    'marker' => $m[1] !== '' ? strtoupper($m[1]) : (string) (count($items) + 1),
+                    'text' => trim($m[2]),
+                ];
+            } elseif (!$inList) {
+                $intro[] = $l;
+            } else {
+                $outro[] = $l;
+            }
+        }
+
+        if (count($items) < 2) {
+            return null;
+        }
+
+        $html = '<div class="soal-plain-content">';
+        if (!empty($intro)) {
+            $html .= '<div class="mb-2">' . nl2br(htmlspecialchars(implode("\n", $intro))) . '</div>';
+        }
+        $html .= '<div class="soal-analitis-list">';
+        foreach ($items as $it) {
+            $html .= '<div class="soal-analitis-item">';
+            $html .= '<span class="soal-analitis-bullet">' . htmlspecialchars($it['marker']) . '</span>';
+            $html .= '<div>' . htmlspecialchars($it['text']) . '</div>';
+            $html .= '</div>';
+        }
+        $html .= '</div>';
+        if (!empty($outro)) {
+            $html .= '<div class="soal-pertanyaan-box mt-3">';
+            $html .= '<div class="soal-pertanyaan-kicker"><i class="fas fa-circle-question me-1"></i> Pertanyaan:</div>';
+            $html .= '<div class="soal-pertanyaan-text">' . nl2br(htmlspecialchars(implode("\n", $outro))) . '</div>';
+            $html .= '</div>';
+        }
+        $html .= '</div>';
+
+        return $html;
     }
 }
