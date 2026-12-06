@@ -96,17 +96,7 @@ class IndexPage extends Component
         if (trim($this->kategori) !== '') {
             $kat = strtoupper(trim($this->kategori));
             if ($kat === 'FIGURAL') {
-                $query->where('kategori', 'TIU')
-                    ->where(function ($q) {
-                        if (Schema::hasColumn('soals', 'prompt_gambar_soal')) {
-                            $q->whereNotNull('prompt_gambar_soal');
-                        }
-                        $q->orWhere('sub_topik', 'LIKE', '%Figural%')
-                            ->orWhere('sub_topik', 'LIKE', '%Spasial%')
-                            ->orWhere('sub_topik', 'LIKE', '%Visual%')
-                            ->orWhere('sub_topik', 'LIKE', '%Gambar%')
-                            ->orWhere('sub_topik', 'LIKE', '%Pola%');
-                    });
+                $query->onlyFigural();
             } else {
                 $query->where('kategori', $kat);
             }

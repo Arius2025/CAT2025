@@ -3,14 +3,14 @@
 @section('content')
 @push('styles')
 <style>
-    .auth-card { border-radius: 14px; overflow: hidden; }
+    .auth-card { border-radius: 22px; overflow: hidden; }
     .auth-hero {
-        background: #0F2942;
+        background: linear-gradient(145deg, #0F2942 0%, #1E3A8A 65%, #1D4ED8 100%);
         color: #FFFFFF;
         border-bottom: 1px solid var(--border-glass);
     }
     [data-bs-theme="light"] .auth-hero {
-        background: #0F2942;
+        background: linear-gradient(145deg, #0F2942 0%, #1E3A8A 65%, #1D4ED8 100%);
         color: #FFFFFF;
     }
     .auth-hero .apple-title,

@@ -10,7 +10,7 @@
     }
     
     .profile-header {
-        background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+        background: linear-gradient(145deg, #0F2942 0%, #1E3A8A 65%, #1D4ED8 100%);
         padding: 40px 20px 60px 20px;
         position: relative;
         text-align: center;
@@ -27,7 +27,7 @@
         width: 100px;
         height: 100px;
         border-radius: 24px;
-        background: linear-gradient(135deg, #6366f1, #a855f7);
+        background: linear-gradient(135deg, #1D4ED8, #0EA5E9);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -39,7 +39,7 @@
         bottom: -50px;
         left: 50%;
         transform: translateX(-50%);
-        box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        box-shadow: 0 12px 28px rgba(15, 41, 66, 0.25);
         z-index: 5;
     }
 

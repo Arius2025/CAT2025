@@ -10,7 +10,7 @@
         [
             'label' => 'Formasi',
             'icon' => 'fa-briefcase',
-            'href' => '#jalur-sscasn',
+            'href' => route('sscasn.formasi.index'),
         ],
         [
             'label' => 'Mulai',

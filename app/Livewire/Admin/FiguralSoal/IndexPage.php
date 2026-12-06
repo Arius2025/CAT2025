@@ -13,7 +13,7 @@ class IndexPage extends Component
     public function render()
     {
         $request = request();
-        $baseQuery = Soal::query()->where('kategori', 'TIU');
+        $baseQuery = Soal::query()->onlyFigural();
 
         if (Schema::hasColumn('soals', 'exam_mode_id') && Schema::hasTable('exam_modes')) {
             $baseQuery->where(function ($q) {
@@ -23,15 +23,6 @@ class IndexPage extends Component
                     });
             });
         }
-
-        $baseQuery->where(function ($q) {
-            $q->where('sub_topik', 'LIKE', '%Figural%')
-                ->orWhere('sub_topik', 'LIKE', '%Spasial%')
-                ->orWhere('sub_topik', 'LIKE', '%Gambar%')
-                ->orWhere('sub_topik', 'LIKE', '%Visual%')
-                ->orWhere('sub_topik', 'LIKE', '%Pola%')
-                ->orWhereNotNull('gambar_path');
-        });
 
         $totalTiu = (clone $baseQuery)->count();
         $totalGambar = (clone $baseQuery)->whereNotNull('gambar_path')->count();

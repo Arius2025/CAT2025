@@ -9,6 +9,13 @@
             'active' => request()->routeIs('ujian.index'),
         ],
         [
+            'key' => 'formasi',
+            'label' => 'Formasi 2027',
+            'icon' => 'fa-briefcase',
+            'href' => route('sscasn.formasi.index'),
+            'active' => request()->routeIs('sscasn.formasi.*'),
+        ],
+        [
             'key' => 'ranking',
             'label' => 'Ranking',
             'icon' => 'fa-ranking-star',
@@ -227,6 +234,13 @@
                         </div>
                     </a>
                     @auth
+                        <a href="{{ route('sscasn.formasi.index') }}" class="quick-link-card" data-command-item data-command-text="formasi sscasn 2027 cpns pppk persyaratan lokasi update">
+                            <i class="fas fa-briefcase"></i>
+                            <div>
+                                <div class="fw-700">Portal Formasi SSCASN 2027</div>
+                                <div class="apple-hint">Persyaratan, lokasi, jadwal &amp; saran</div>
+                            </div>
+                        </a>
                         <a href="{{ route('analysis.index') }}" class="quick-link-card" data-command-item data-command-text="analisis belajar progress insight">
                             <i class="fas fa-chart-pie"></i>
                             <div>

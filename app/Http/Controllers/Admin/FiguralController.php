@@ -17,8 +17,8 @@ class FiguralController extends Controller
      */
     public function index(Request $request)
     {
-        // Filter hanya soal berjenis Figural / Visual
-        $baseQuery = Soal::where('kategori', 'TIU');
+        // Filter murni soal berjenis Figural / Visual (Deret Angka Pola dikecualikan via scopeOnlyFigural)
+        $baseQuery = Soal::query()->onlyFigural();
 
         if (Schema::hasColumn('soals', 'exam_mode_id') && Schema::hasTable('exam_modes')) {
             $baseQuery->where(function ($q) {
@@ -28,15 +28,6 @@ class FiguralController extends Controller
                   });
             });
         }
-
-        $baseQuery->where(function ($q) {
-                $q->where('sub_topik', 'LIKE', '%Figural%')
-                  ->orWhere('sub_topik', 'LIKE', '%Spasial%')
-                  ->orWhere('sub_topik', 'LIKE', '%Gambar%')
-                  ->orWhere('sub_topik', 'LIKE', '%Visual%')
-                  ->orWhere('sub_topik', 'LIKE', '%Pola%')
-                  ->orWhereNotNull('gambar_path');
-            });
 
         // Statistik
         $totalTiu = (clone $baseQuery)->count();
@@ -151,5 +142,64 @@ class FiguralController extends Controller
         );
 
         return back()->with('success', count($created) . ' soal TIU Figural SVG berhasil dibuat otomatis beserta opsi gambar A–E, kunci jawaban, dan pembahasan.');
+    }
+
+    /**
+     * Hapus soal figural lama yang tidak memiliki aset gambar SVG lengkap (belum memakai fitur SVG).
+     */
+    public function purgeLegacy(Request $request)
+    {
+        $deleted = self::deleteLegacyNonSvgFiguralQuestions();
+
+        return back()->with(
+            'success',
+            $deleted > 0
+                ? "{$deleted} butir soal figural lama yang belum memakai gambar SVG berhasil dihapus bersih."
+                : 'Tidak ditemukan soal figural lama tanpa gambar SVG yang perlu dihapus.'
+        );
+    }
+
+    /**
+     * Shared cleanup helper used by both FiguralController::purgeLegacy and CleanLegacyNonSvgFiguralSeeder.
+     */
+    public static function deleteLegacyNonSvgFiguralQuestions(): int
+    {
+        $ids = Soal::query()
+            ->onlyFigural()
+            ->where(function ($q) {
+                $q->whereNull('gambar_path')
+                  ->orWhere('gambar_path', '')
+                  ->orWhere(function ($nonSvg) {
+                      $nonSvg->where('gambar_path', 'NOT LIKE', '%.svg')
+                             ->whereNull('gambar_a');
+                  });
+            })
+            ->pluck('id')
+            ->all();
+
+        if (empty($ids)) {
+            return 0;
+        }
+
+        \Illuminate\Support\Facades\DB::transaction(function () use ($ids) {
+            if (Schema::hasTable('soal_audits')) {
+                \Illuminate\Support\Facades\DB::table('soal_audits')->whereIn('soal_id', $ids)->delete();
+            }
+            if (Schema::hasTable('question_audits')) {
+                \Illuminate\Support\Facades\DB::table('question_audits')->whereIn('question_id', $ids)->delete();
+            }
+            if (Schema::hasTable('question_update_logs')) {
+                \Illuminate\Support\Facades\DB::table('question_update_logs')->whereIn('question_id', $ids)->delete();
+            }
+            if (Schema::hasTable('bookmarks')) {
+                \Illuminate\Support\Facades\DB::table('bookmarks')->whereIn('question_id', $ids)->delete();
+            }
+            if (Schema::hasTable('user_soal_histories')) {
+                \Illuminate\Support\Facades\DB::table('user_soal_histories')->whereIn('soal_id', $ids)->delete();
+            }
+            Soal::whereIn('id', $ids)->delete();
+        });
+
+        return count($ids);
     }
 }

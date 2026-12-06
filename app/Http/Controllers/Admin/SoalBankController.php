@@ -43,17 +43,7 @@ class SoalBankController extends Controller
         }
         if ($kategori !== '') {
             if ($kategori === 'FIGURAL') {
-                $query->where('kategori', 'TIU')
-                    ->where(function ($q) {
-                        if (Schema::hasColumn('soals', 'prompt_gambar_soal')) {
-                            $q->whereNotNull('prompt_gambar_soal');
-                        }
-                        $q->orWhere('sub_topik', 'LIKE', '%Figural%')
-                            ->orWhere('sub_topik', 'LIKE', '%Spasial%')
-                            ->orWhere('sub_topik', 'LIKE', '%Visual%')
-                            ->orWhere('sub_topik', 'LIKE', '%Gambar%')
-                            ->orWhere('sub_topik', 'LIKE', '%Pola%');
-                    });
+                $query->onlyFigural();
             } else {
                 $query->where('kategori', $kategori);
             }

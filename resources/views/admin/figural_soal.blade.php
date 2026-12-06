@@ -3,31 +3,7 @@
 @section('content')
 @push('styles')
 <style>
-    .admin-shell { padding-top: 1rem; padding-bottom: 2.5rem; }
-
-    /* Luxury Admin Hero */
-    .admin-page-hero {
-        border-radius: 26px;
-        border: 1px solid var(--border-glass);
-        background:
-            radial-gradient(circle at 10% 10%, rgba(197, 155, 39, 0.16), transparent 45%),
-            radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.18), transparent 45%),
-            linear-gradient(135deg, rgba(15, 23, 42, 0.90), rgba(11, 37, 69, 0.94));
-        box-shadow: var(--shadow-premium);
-        padding: 32px 28px;
-        margin-bottom: 24px;
-        position: relative;
-        overflow: hidden;
-    }
-
-    [data-bs-theme="light"] .admin-page-hero {
-        border-color: rgba(197, 155, 39, 0.25);
-        background:
-            radial-gradient(circle at 10% 10%, rgba(197, 155, 39, 0.14), transparent 45%),
-            radial-gradient(circle at 90% 10%, rgba(19, 62, 135, 0.08), transparent 45%),
-            linear-gradient(135deg, #ffffff 0%, #f8f9fc 100%);
-        box-shadow: 0 16px 40px rgba(11, 37, 69, 0.06);
-    }
+    .admin-shell { padding-top: 1.15rem; padding-bottom: 2.75rem; max-width: 1220px; }
 
     .admin-hero-kicker {
         display: inline-flex;
@@ -35,23 +11,20 @@
         gap: 8px;
         padding: 5px 12px;
         border-radius: 999px;
-        background: rgba(197, 155, 39, 0.14);
-        border: 1px solid rgba(197, 155, 39, 0.32);
-        color: #d97706;
+        background: var(--cat-primary-soft);
+        color: var(--cat-primary);
         font-size: 0.74rem;
         font-weight: 800;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
         margin-bottom: 10px;
     }
-    [data-bs-theme="dark"] .admin-hero-kicker { color: #fbbf24; }
 
     .admin-card {
-        border-radius: 22px;
-        border: 1px solid var(--card-border);
+        border-radius: 18px;
+        border: 1px solid var(--cat-border);
         background: var(--card-bg);
-        box-shadow: var(--shadow-soft);
-        backdrop-filter: blur(16px);
+        box-shadow: var(--card-shadow);
         padding: 24px;
         margin-bottom: 20px;
     }
@@ -62,12 +35,12 @@
         gap: 12px;
         margin-bottom: 18px;
         padding-bottom: 12px;
-        border-bottom: 1px solid rgba(197, 155, 39, 0.15);
+        border-bottom: 1px solid var(--cat-border);
     }
 
     .admin-form-control {
         border-radius: 12px;
-        border: 1px solid var(--border-glass);
+        border: 1px solid var(--cat-border-strong);
         background: var(--input-bg, rgba(255, 255, 255, 0.06));
         color: var(--text-primary);
         font-family: inherit;
@@ -76,9 +49,9 @@
     }
 
     .figural-upload-tile {
-        border-radius: 16px;
-        background: rgba(0, 0, 0, 0.03);
-        border: 1px solid var(--border-glass);
+        border-radius: 14px;
+        background: var(--cat-surface-2, rgba(0, 0, 0, 0.03));
+        border: 1px solid var(--cat-border);
         padding: 14px;
         transition: all 0.2s ease;
     }
@@ -86,37 +59,43 @@
         background: rgba(255, 255, 255, 0.04);
     }
     .figural-upload-tile:hover {
-        border-color: rgba(197, 155, 39, 0.4);
+        border-color: var(--cat-primary);
     }
 </style>
 @endpush
 
-<div class="admin-shell">
+<div class="container admin-shell">
     @include('admin.partials._soal_hub_tabs')
     {{-- Page Hero --}}
-    <div class="admin-page-hero">
+    <div class="admin-page-hero mb-4">
         <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
             <div>
                 <div class="admin-hero-kicker">
-                    <i class="fas fa-shapes"></i> TIU Visual & Spasial
+                    <i class="fas fa-shapes"></i> TIU Visual &amp; Spasial (Standar SVG 2027)
                 </div>
                 <h1 class="apple-title fs-2 fw-800 mb-1" style="color: var(--text-primary); font-family: 'Plus Jakarta Sans', sans-serif;">
-                    Manajemen Soal Figural
+                    Manajemen Soal Figural SVG
                 </h1>
-                <div class="apple-subtitle" style="max-width: 700px;">
-                    Kelola aset gambar stimulus dan opsi pilihan ganda spasial (A–E) untuk bank soal TIU figural berstandar CAT BKN.
+                <div class="apple-subtitle" style="max-width: 720px;">
+                    Khusus soal visual spasial (Matriks 3×3, Serial Gambar, &amp; Analogi Figural). Soal Numerik seperti <em>Deret Angka Pola 2 Larik</em> otomatis dipisahkan ke TIU Numerik teks tanpa gambar.
                 </div>
             </div>
-            <div class="d-flex flex-wrap gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
                 <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-3 py-2 rounded-pill fs-7 fw-bold">
-                    Total: {{ $totalTiu }} Soal
+                    Total Figural: {{ $totalTiu }} Soal
                 </span>
                 <span class="badge bg-success bg-opacity-10 text-success border border-success px-3 py-2 rounded-pill fs-7 fw-bold">
-                    Siap: {{ $totalGambar }} Bergambar
+                    Siap SVG: {{ $totalGambar }}
                 </span>
-                <span class="badge bg-warning bg-opacity-10 text-warning border border-warning px-3 py-2 rounded-pill fs-7 fw-bold">
-                    Perlu Aset: {{ $totalTanpaGambar }}
-                </span>
+                @if($totalTanpaGambar > 0)
+                    <form action="{{ route('admin.soal-figural.purge-legacy') }}" method="POST" class="m-0" onsubmit="return confirm('Hapus semua {{ $totalTanpaGambar }} soal figural lama yang tidak memiliki gambar SVG?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-sm btn-danger rounded-pill px-3 py-2 fw-bold">
+                            <i class="fas fa-trash-can me-1"></i> Hapus {{ $totalTanpaGambar }} Figural Lama Tanpa SVG
+                        </button>
+                    </form>
+                @endif
             </div>
         </div>
     </div>
@@ -254,7 +233,7 @@
                                         <div class="small mt-1" style="font-size: 0.72rem;">Belum ada gambar</div>
                                     </div>
                                 @endif
-                                <input type="file" name="{{ $field['key'] }}" class="form-control admin-form-control" accept=".jpg,.jpeg,.png,.webp">
+                                <input type="file" name="{{ $field['key'] }}" class="form-control admin-form-control" accept=".jpg,.jpeg,.png,.svg,.webp">
                             </div>
                         </div>
                     @endforeach

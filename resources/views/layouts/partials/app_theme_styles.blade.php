@@ -1564,14 +1564,14 @@
         .user-avatar {
             width: 32px;
             height: 32px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #6366f1, #a855f7);
+            border-radius: 10px;
+            background: var(--cat-primary, #1D4ED8);
             display: flex;
             align-items: center;
             justify-content: center;
             margin-left: 10px;
             color: white;
-            font-weight: bold;
+            font-weight: 800;
         }
 
         .theme-toggle {
@@ -3058,9 +3058,36 @@
 
 
 /* ==========================================================================
-   GLOBAL DESIGN SYSTEM UPGRADE (CAT ASN & KORPRI LUXURY DESIGN STANDARD)
-   Anti-Slop Certified: Quiet Chrome, High Contrast, Tactile Depth
+   GLOBAL UNIFIED DESIGN SYSTEM — CAT SSCASN 2027 (Fluid, Accessible & Anti-Slop)
+   Applies consistently across EVERY participant, portal, and admin page.
    ========================================================================== */
+
+:root {
+    --cat-primary: #1D4ED8;
+    --cat-primary-hover: #1E40AF;
+    --cat-primary-soft: rgba(29, 78, 216, 0.10);
+    --cat-navy: #0F2942;
+    --cat-gold: #D97706;
+    --cat-gold-soft: rgba(217, 119, 6, 0.10);
+    --cat-surface: #FFFFFF;
+    --cat-surface-2: #F8FAFC;
+    --cat-border: #DCE5F2;
+    --cat-border-strong: #CBD5E1;
+}
+
+body[data-bs-theme="dark"],
+body[data-theme="dark"] {
+    --cat-primary: #3B82F6;
+    --cat-primary-hover: #2563EB;
+    --cat-primary-soft: rgba(59, 130, 246, 0.16);
+    --cat-navy: #0F172A;
+    --cat-gold: #FBBF24;
+    --cat-gold-soft: rgba(251, 191, 36, 0.14);
+    --cat-surface: #111827;
+    --cat-surface-2: #1A2436;
+    --cat-border: rgba(148, 163, 184, 0.16);
+    --cat-border-strong: rgba(148, 163, 184, 0.28);
+}
 
 /* 1. Global Typography & Smoothing */
 *, *::before, *::after {
@@ -3077,90 +3104,172 @@ h1, h2, h3, h4, .apple-title, .exec-hero-title {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* 2. Premium Elevate Cards */
-.apple-glass-card, .human-card, .admin-card, .bento-card {
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
-    border: 1px solid var(--border-glass, rgba(255, 255, 255, 0.12));
+/* 2. Unified Airy Page Heroes (Light & Dark Adaptive — No Kaku Dark Slabs) */
+.cat-hero-surface,
+.page-hero,
+.rank-hero,
+.leader-hero,
+.guide-banner,
+.admin-page-hero {
+    border-radius: 22px !important;
+    padding: clamp(1.25rem, 2.5vw, 2rem) !important;
+    transition: box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+[data-bs-theme="light"] .cat-hero-surface,
+[data-bs-theme="light"] .page-hero,
+[data-bs-theme="light"] .rank-hero,
+[data-bs-theme="light"] .leader-hero,
+[data-bs-theme="light"] .guide-banner,
+[data-bs-theme="light"] .admin-page-hero {
+    background: linear-gradient(145deg, #FFFFFF 0%, #F4F8FF 58%, #EBF2FF 100%) !important;
+    border: 1px solid #D5E2F6 !important;
+    box-shadow: 0 10px 30px -6px rgba(15, 41, 66, 0.08), 0 2px 8px rgba(15, 41, 66, 0.03) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .cat-hero-surface,
+[data-bs-theme="dark"] .page-hero,
+[data-bs-theme="dark"] .rank-hero,
+[data-bs-theme="dark"] .leader-hero,
+[data-bs-theme="dark"] .guide-banner,
+[data-bs-theme="dark"] .admin-page-hero {
+    background: linear-gradient(145deg, #162238 0%, #0F172A 100%) !important;
+    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    box-shadow: 0 14px 36px rgba(2, 6, 23, 0.42) !important;
+    color: #F8FAFC !important;
+}
+
+/* 3. Unified Fluid Cards & Panels */
+.apple-glass-card,
+.human-card,
+.admin-card,
+.bento-card,
+.cat-panel,
+.sscasn-track-card,
+.guide-card,
+.coach-card,
+.coach-panel {
+    border-radius: 18px !important;
+    border: 1px solid var(--cat-border) !important;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease !important;
 }
 
 [data-bs-theme="light"] .apple-glass-card,
 [data-bs-theme="light"] .human-card,
-[data-bs-theme="light"] .admin-card {
-    background: #ffffff !important;
-    border-color: rgba(11, 37, 69, 0.10) !important;
-    box-shadow: 0 4px 20px -2px rgba(11, 37, 69, 0.05), 0 2px 6px -1px rgba(11, 37, 69, 0.02) !important;
+[data-bs-theme="light"] .admin-card,
+[data-bs-theme="light"] .cat-panel,
+[data-bs-theme="light"] .sscasn-track-card,
+[data-bs-theme="light"] .guide-card,
+[data-bs-theme="light"] .coach-card,
+[data-bs-theme="light"] .coach-panel {
+    background: #FFFFFF !important;
+    border-color: #DCE5F2 !important;
+    box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.05), 0 1px 4px rgba(15, 23, 42, 0.02) !important;
 }
 
 [data-bs-theme="light"] .apple-glass-card:hover,
-[data-bs-theme="light"] .human-card:hover {
-    border-color: rgba(197, 155, 39, 0.32) !important;
-    box-shadow: 0 12px 30px -4px rgba(11, 37, 69, 0.09), 0 4px 10px -2px rgba(11, 37, 69, 0.03) !important;
+[data-bs-theme="light"] .human-card:hover,
+[data-bs-theme="light"] .coach-card:hover {
+    border-color: rgba(29, 78, 216, 0.28) !important;
+    box-shadow: 0 12px 28px -6px rgba(15, 41, 66, 0.09) !important;
 }
 
 [data-bs-theme="dark"] .apple-glass-card,
 [data-bs-theme="dark"] .human-card,
-[data-bs-theme="dark"] .admin-card {
+[data-bs-theme="dark"] .admin-card,
+[data-bs-theme="dark"] .cat-panel,
+[data-bs-theme="dark"] .sscasn-track-card,
+[data-bs-theme="dark"] .guide-card,
+[data-bs-theme="dark"] .coach-card,
+[data-bs-theme="dark"] .coach-panel {
     background: #111827 !important;
-    border-color: rgba(255, 255, 255, 0.10) !important;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45) !important;
+    border-color: rgba(148, 163, 184, 0.16) !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.36) !important;
 }
 
-/* 3. Primary & Action Buttons with Tactile Depth */
-.apple-btn-primary, .btn-exec-primary {
-    background: linear-gradient(135deg, #C59B27 0%, #D97706 100%) !important;
-    color: #ffffff !important;
-    border: 1px solid rgba(255, 255, 255, 0.35) !important;
-    box-shadow: 0 4px 14px rgba(197, 155, 39, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
-    font-weight: 800 !important;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+/* 4. Unified Calm Institutional Primary & Outline Buttons */
+.apple-btn-primary,
+.btn-cat-primary,
+.btn-exec-primary {
+    background: var(--cat-primary) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 12px !important;
+    min-height: 44px;
+    padding: 0.55rem 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 700 !important;
+    font-size: 0.90rem;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24) !important;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease !important;
 }
 
-.apple-btn-primary:hover, .btn-exec-primary:hover {
-    transform: translateY(-2px) !important;
-    box-shadow: 0 8px 24px rgba(197, 155, 39, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
-    filter: brightness(1.05);
+.apple-btn-primary:hover,
+.btn-cat-primary:hover,
+.btn-exec-primary:hover {
+    background: var(--cat-primary-hover) !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1.5px) !important;
+    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.32) !important;
 }
 
-.apple-btn-primary:active, .btn-exec-primary:active {
+.apple-btn-primary:active,
+.btn-cat-primary:active,
+.btn-exec-primary:active {
     transform: translateY(0) !important;
-    box-shadow: 0 2px 8px rgba(197, 155, 39, 0.30) !important;
+    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.22) !important;
 }
 
-.apple-btn-outline {
-    border: 1.5px solid rgba(197, 155, 39, 0.35) !important;
-    background: rgba(197, 155, 39, 0.05) !important;
+.apple-btn-outline,
+.btn-cat-ghost {
+    border: 1.5px solid var(--cat-border-strong) !important;
+    background: var(--cat-surface) !important;
     color: var(--text-primary) !important;
-    transition: all 0.2s ease !important;
+    border-radius: 12px !important;
+    min-height: 44px;
+    padding: 0.55rem 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: all 0.18s ease !important;
 }
 
-.apple-btn-outline:hover {
-    background: rgba(197, 155, 39, 0.15) !important;
-    border-color: #C59B27 !important;
-    color: #d97706 !important;
-    transform: translateY(-1.5px);
+.apple-btn-outline:hover,
+.btn-cat-ghost:hover {
+    background: var(--cat-primary-soft) !important;
+    border-color: var(--cat-primary) !important;
+    color: var(--cat-primary) !important;
+    transform: translateY(-1px);
 }
 
-[data-bs-theme="dark"] .apple-btn-outline:hover {
-    color: #FBBF24 !important;
-}
-
-/* 4. Luxury Inputs & Selects */
+/* 5. Fluid Inputs & Selects */
 .apple-glass-input, .admin-form-control, .form-select.apple-glass-input {
-    border: 1.5px solid var(--border-glass, rgba(11, 37, 69, 0.15)) !important;
-    border-radius: 14px !important;
-    padding: 10px 16px !important;
+    border: 1.5px solid var(--cat-border-strong) !important;
+    border-radius: 12px !important;
+    padding: 10px 14px !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
-    background: var(--input-bg, rgba(255, 255, 255, 0.05)) !important;
+    background: var(--input-bg, #FFFFFF) !important;
     color: var(--text-primary) !important;
 }
 
 .apple-glass-input:focus, .admin-form-control:focus {
-    border-color: #C59B27 !important;
-    box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.18) !important;
+    border-color: var(--cat-primary) !important;
+    box-shadow: 0 0 0 3.5px var(--cat-primary-soft) !important;
     outline: none !important;
 }
 
-/* 5. Refined Custom Scrollbars */
+/* 6. Refined Custom Scrollbars */
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -3169,20 +3278,20 @@ h1, h2, h3, h4, .apple-title, .exec-hero-title {
     background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-    background: rgba(197, 155, 39, 0.28);
+    background: rgba(100, 116, 139, 0.28);
     border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(197, 155, 39, 0.50);
+    background: rgba(100, 116, 139, 0.48);
 }
 
-/* 6. High-Contrast Accessible Badges */
+/* 7. High-Contrast Accessible Badges */
 .apple-pill, .badge-mode {
     letter-spacing: 0.02em;
     font-weight: 700;
 }
 
-/* 7. Global Mobile-First Ergonomics */
+/* 8. Global Mobile-First Ergonomics & Strict Zero-Overflow Protection */
 @media (max-width: 767.98px) {
     html, body {
         overflow-x: clip;
@@ -3202,7 +3311,7 @@ h1, h2, h3, h4, .apple-title, .exec-hero-title {
     }
 }
 
-/* 8. Accessible Semantics, Focus Visibility, & Reduced Motion */
+/* 9. Accessible Semantics, Focus Visibility, & Reduced Motion */
 a[href],
 button:not(:disabled),
 summary,
@@ -3225,7 +3334,7 @@ textarea:disabled,
 }
 
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-    outline: 3px solid var(--accent-soft, #C59B27);
+    outline: 3px solid var(--cat-primary, #1D4ED8);
     outline-offset: 2px;
 }
 
@@ -3242,10 +3351,10 @@ textarea:disabled,
     }
 }
 
-/* Global Mobile-First Ergonomics & Strict Zero-Overflow Protection */
+/* Global Mobile Bottom Dock Offset & Card Containment */
 @media (max-width: 991.98px) {
     body:not(.exam-fullscreen) {
-        padding-bottom: calc(72px + env(safe-area-inset-bottom)) !important;
+        padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important;
     }
 }
 @media (max-width: 767.98px) {
@@ -3253,7 +3362,7 @@ textarea:disabled,
         overflow-x: clip;
         max-width: 100vw;
     }
-    .card, .apple-glass-card, .admin-card, .cat-panel, .rank-card, .page-hero {
+    .card, .apple-glass-card, .admin-card, .cat-panel, .rank-card, .page-hero, .sscasn-portal-card {
         max-width: 100%;
         overflow-wrap: break-word;
     }
@@ -3273,7 +3382,7 @@ textarea:disabled,
         font-size: 16px !important;
     }
     .btn, .apple-glass-btn {
-        min-height: 42px;
+        min-height: 44px;
     }
     .table-responsive {
         -webkit-overflow-scrolling: touch;
@@ -3283,5 +3392,5 @@ textarea:disabled,
     </style>
     @livewireStyles
     @stack('styles')
-    <link rel="stylesheet" href="{{ ($themeEngineCss ?? asset('themes/engine.css')) }}?v=1.0.0">
+    <link rel="stylesheet" href="{{ ($themeEngineCss ?? asset('themes/engine.css')) }}?v=20261206-3">
     <link rel="stylesheet" id="activeThemeCss" href="{{ (($themeRegistry[$activeThemeSlug]['assets']['css'] ?? asset('themes/dark-pro/theme.css'))) . '?v=' . urlencode($themeRegistry[$activeThemeSlug]['version'] ?? '1.0') }}">

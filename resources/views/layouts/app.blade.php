@@ -32,6 +32,14 @@
                 'visible' => true,
             ],
             [
+                'key' => 'formasi',
+                'label' => 'Formasi 2027',
+                'icon' => 'fa-briefcase',
+                'href' => route('sscasn.formasi.index'),
+                'active' => request()->routeIs('sscasn.formasi.*'),
+                'visible' => (bool) $layoutUser,
+            ],
+            [
                 'key' => 'analysis',
                 'label' => 'Analisis Belajar',
                 'icon' => 'fa-chart-pie',

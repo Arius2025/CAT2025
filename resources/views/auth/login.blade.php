@@ -14,34 +14,30 @@
     .auth-container {
         width: 100%;
         max-width: 960px;
-        border-radius: 16px;
+        border-radius: 22px;
         overflow: hidden;
-        border: 1px solid var(--border-glass);
+        border: 1px solid var(--cat-border);
         background: var(--card-bg);
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
         display: grid;
         grid-template-columns: 1fr 1.25fr;
     }
 
     [data-bs-theme="light"] .auth-container {
-        border-color: #CBD5E1;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        border-color: #D5E2F6;
+        box-shadow: 0 14px 36px rgba(15, 41, 66, 0.08);
     }
 
-    /* Left Branding Banner (Quiet Institutional Navy) */
+    /* Branding Banner */
     .auth-brand-side {
         position: relative;
         padding: 40px 32px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        background: #0F2942;
+        background: linear-gradient(145deg, #0F2942 0%, #1E3A8A 65%, #1D4ED8 100%);
         color: #ffffff;
         overflow: hidden;
-    }
-
-    [data-bs-theme="light"] .auth-brand-side {
-        background: #0F2942;
     }
 
     .auth-brand-header {

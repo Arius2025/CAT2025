@@ -33,49 +33,48 @@
     }
 
     .cat-dash {
-        padding-top: 1rem;
-        padding-bottom: 2.5rem;
-        max-width: 1200px;
+        padding-top: 1.15rem;
+        padding-bottom: 2.75rem;
+        max-width: 1220px;
     }
 
-    /* 1. Command Header Banner (Matte Navy, No Radial Orbs) */
+    /* 1. Airy Adaptive Command Hero (Matches Light & Dark Themes — Fluid & Welcoming) */
     .cat-command-hero {
-        background: #0F2942;
-        color: #FFFFFF;
-        border-radius: 14px;
-        border: 1px solid rgba(255, 255, 255, 0.10);
-        padding: 1.5rem;
-        margin-bottom: 1.25rem;
+        margin-bottom: 1.35rem;
     }
 
     .cat-hero-heading {
-        font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+        font-size: clamp(1.38rem, 2.6vw, 1.95rem);
         font-weight: 800;
-        letter-spacing: -0.02em;
-        line-height: 1.25;
-        color: #FFFFFF;
-        margin: 0 0 0.5rem;
+        letter-spacing: -0.025em;
+        line-height: 1.24;
+        color: var(--text-primary);
+        margin: 0 0 0.45rem;
     }
 
     .cat-hero-lead {
-        font-size: 0.90rem;
-        line-height: 1.6;
-        color: #CBD5E1;
-        max-width: 60ch;
+        font-size: 0.92rem;
+        line-height: 1.65;
+        color: var(--text-secondary);
+        max-width: 62ch;
         margin: 0 0 1rem;
     }
 
     .cat-pg-strip {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.45rem 1rem;
-        padding: 0.65rem 0.9rem;
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.07);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        margin-bottom: 1.15rem;
-        font-size: 0.78rem;
-        color: #E2E8F0;
+        gap: 0.5rem 1.1rem;
+        padding: 0.7rem 1rem;
+        border-radius: 14px;
+        background: var(--cat-surface-2, #F8FAFC);
+        border: 1px solid var(--cat-border, #DCE5F2);
+        margin-bottom: 1.2rem;
+        font-size: 0.79rem;
+        color: var(--text-secondary);
+    }
+    [data-bs-theme="dark"] .cat-pg-strip {
+        background: rgba(15, 23, 42, 0.52);
+        border-color: rgba(148, 163, 184, 0.16);
     }
 
     .cat-pg-item {
@@ -87,86 +86,52 @@
     }
 
     .cat-pg-item strong {
-        color: #FDE047;
-        font-weight: 700;
-    }
-
-    .btn-cat-primary {
-        background-color: #1D4ED8;
-        color: #FFFFFF !important;
-        border: 1px solid #2563EB;
-        border-radius: 10px;
-        font-weight: 700;
-        font-size: 0.90rem;
-        min-height: 44px;
-        padding: 0.55rem 1.15rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        text-decoration: none;
-        cursor: pointer;
-        transition: background-color 0.15s ease;
-    }
-    .btn-cat-primary:hover {
-        background-color: #1E40AF;
-        color: #FFFFFF !important;
-    }
-
-    .btn-cat-ghost {
-        background-color: rgba(255, 255, 255, 0.10);
-        color: #FFFFFF !important;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        border-radius: 10px;
-        font-weight: 600;
-        font-size: 0.88rem;
-        min-height: 44px;
-        padding: 0.55rem 1rem;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.45rem;
-        text-decoration: none;
-        transition: background-color 0.15s ease;
-    }
-    .btn-cat-ghost:hover {
-        background-color: rgba(255, 255, 255, 0.18);
-        color: #FFFFFF !important;
+        color: var(--cat-primary, #1D4ED8);
+        font-weight: 800;
     }
 
     .cat-telemetry-box {
-        background: rgba(9, 20, 36, 0.55);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 12px;
+        background: var(--cat-surface, #FFFFFF);
+        border: 1px solid var(--cat-border, #DCE5F2);
+        border-radius: 16px;
         overflow: hidden;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    [data-bs-theme="dark"] .cat-telemetry-box {
+        background: rgba(15, 23, 42, 0.62);
+        border-color: rgba(148, 163, 184, 0.18);
     }
 
     .cat-telemetry-cell {
-        padding: 0.95rem 1rem;
-        border-right: 1px solid rgba(255, 255, 255, 0.10);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+        padding: 0.95rem 1.05rem;
+        border-right: 1px solid var(--cat-border, #DCE5F2);
+        border-bottom: 1px solid var(--cat-border, #DCE5F2);
         text-decoration: none;
         color: inherit;
         min-width: 0;
+        transition: background-color 0.18s ease;
+    }
+    .cat-telemetry-cell:hover {
+        background: var(--cat-primary-soft);
     }
     .cat-telemetry-cell:nth-child(2n) { border-right: none; }
     .cat-telemetry-cell:nth-last-child(-n+2) { border-bottom: none; }
 
     .cat-telemetry-label {
-        font-size: 0.72rem;
+        font-size: 0.74rem;
         font-weight: 600;
-        color: #CBD5E1;
+        color: var(--text-muted);
         margin-bottom: 0.25rem;
     }
 
     .cat-telemetry-val {
         font-family: 'JetBrains Mono', monospace;
         font-variant-numeric: tabular-nums;
-        font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+        font-size: clamp(1.25rem, 2.2vw, 1.65rem);
         font-weight: 800;
-        color: #FFFFFF;
+        color: var(--text-primary);
         line-height: 1.15;
     }
 
@@ -227,46 +192,65 @@
     }
 
     .sscasn-active-banner {
-        padding: 1rem;
-        border-radius: 12px;
-        background: var(--civic-surface-alt);
-        border: 1px solid var(--civic-border);
+        padding: 1.15rem;
+        border-radius: 16px;
+        background: var(--cat-surface-2, #F8FAFC);
+        border: 1px solid var(--cat-border, #DCE5F2);
+    }
+    [data-bs-theme="dark"] .sscasn-active-banner {
+        background: rgba(15, 23, 42, 0.55);
     }
 
     .sscasn-catalog-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 0.85rem;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 0.9rem;
     }
 
     .sscasn-item-card {
-        padding: 1rem;
-        border-radius: 12px;
-        background: var(--civic-surface-alt);
-        border: 1px solid var(--civic-border);
+        padding: 1.05rem;
+        border-radius: 16px;
+        background: var(--cat-surface-2, #F8FAFC);
+        border: 1px solid var(--cat-border, #DCE5F2);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         gap: 0.75rem;
         min-width: 0;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    [data-bs-theme="dark"] .sscasn-item-card {
+        background: rgba(15, 23, 42, 0.50);
+    }
+    .sscasn-item-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(29, 78, 216, 0.35);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
     }
     .sscasn-item-card.is-selected {
-        border: 2px solid var(--civic-blue);
-        background: rgba(29, 78, 216, 0.04);
+        border: 2px solid var(--cat-primary, #1D4ED8);
+        background: var(--cat-primary-soft);
     }
 
     /* Ledger Items (STRICT ZERO-OVERFLOW ARCHITECTURE) */
     .cat-ledger-item {
-        padding: 0.95rem 1rem;
-        border-radius: 12px;
-        background: var(--civic-surface-alt);
-        border: 1px solid var(--civic-border);
+        padding: 1rem 1.05rem;
+        border-radius: 14px;
+        background: var(--cat-surface-2, #F8FAFC);
+        border: 1px solid var(--cat-border, #DCE5F2);
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 0.85rem;
         max-width: 100%;
         overflow: hidden;
+        transition: border-color 0.2s ease;
+    }
+    [data-bs-theme="dark"] .cat-ledger-item {
+        background: rgba(15, 23, 42, 0.50);
+    }
+    .cat-ledger-item:hover {
+        border-color: rgba(29, 78, 216, 0.28);
     }
 
     .cat-ledger-info {
@@ -285,44 +269,49 @@
     .cat-feature-pair {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-        gap: 0.75rem;
-        margin-bottom: 0.85rem;
+        gap: 0.8rem;
+        margin-bottom: 0.9rem;
     }
 
     .cat-feature-card {
         display: flex;
         flex-direction: column;
-        gap: 0.6rem;
-        padding: 1rem;
-        border-radius: 12px;
-        background: var(--civic-surface-alt);
-        border: 1px solid var(--civic-border);
+        gap: 0.65rem;
+        padding: 1.05rem;
+        border-radius: 16px;
+        background: var(--cat-surface-2, #F8FAFC);
+        border: 1px solid var(--cat-border, #DCE5F2);
         text-decoration: none;
-        color: var(--civic-ink);
-        transition: border-color 0.15s ease;
+        color: var(--text-primary);
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
         min-width: 0;
     }
+    [data-bs-theme="dark"] .cat-feature-card {
+        background: rgba(15, 23, 42, 0.50);
+    }
     .cat-feature-card:hover {
-        border-color: var(--civic-blue);
-        color: var(--civic-ink);
+        transform: translateY(-2px);
+        border-color: var(--cat-primary, #1D4ED8);
+        box-shadow: 0 8px 20px rgba(29, 78, 216, 0.08);
+        color: var(--text-primary);
     }
 
     .cat-feature-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
-        background: var(--civic-navy);
-        color: #FFFFFF;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--cat-primary-soft);
+        color: var(--cat-primary, #1D4ED8);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.92rem;
+        font-size: 1rem;
     }
 
     .cat-utility-list {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.6rem;
+        gap: 0.65rem;
     }
 
     .cat-utility-link {
@@ -330,15 +319,16 @@
         align-items: center;
         gap: 0.6rem;
         min-height: 44px;
-        padding: 0.55rem 0.8rem;
-        border-radius: 10px;
-        border: 1px solid var(--civic-border);
-        background: var(--civic-surface);
-        color: var(--civic-ink);
+        padding: 0.6rem 0.85rem;
+        border-radius: 12px;
+        border: 1px solid var(--cat-border, #DCE5F2);
+        background: var(--cat-surface, #FFFFFF);
+        color: var(--text-primary);
         text-decoration: none;
         font-size: 0.84rem;
         font-weight: 700;
         min-width: 0;
+        transition: all 0.18s ease;
     }
     .cat-utility-link span {
         overflow: hidden;
@@ -469,14 +459,18 @@
     @endif
 
     {{-- 1. Command Header --}}
-    <section class="cat-command-hero" aria-label="Ringkasan kesiapan ujian">
+    <section class="cat-command-hero cat-hero-surface" aria-label="Ringkasan kesiapan ujian">
         <div class="row align-items-center g-3 g-lg-4">
             <div class="col-lg-7">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2" style="background: var(--cat-primary-soft); color: var(--cat-primary); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em;">
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                    <span>CAT SSCASN 2027 · KEPMENPAN-RB 674/2026</span>
+                </div>
                 <h1 class="cat-hero-heading">
-                    {{ Auth::user()->name }}
+                    Selamat Datang, {{ Auth::user()->name }}
                 </h1>
                 <p class="cat-hero-lead">
-                    Portal Simulasi Satu Jalur SSCASN 2027 (KepmenPAN-RB No. 674/2026): pilih formasi jabatan tujuan Anda, pantau target skor aman perankingan, dan jalankan simulasi SKD, SKB, maupun PPPK secara terarah.
+                    Simulasi terpadu Satu Jalur SSCASN 2026–2027: pilih formasi tujuan dengan syarat &amp; lokasi lengkap, pantau kesiapan perankingan, dan latih SKD, SKB, maupun PPPK dalam satu alur.
                 </p>
 
                 <div class="cat-pg-strip" aria-label="Ambang batas nilai SKD resmi">
@@ -491,9 +485,9 @@
                         <i class="fas fa-play" aria-hidden="true"></i>
                         <span>Mulai Simulasi CAT</span>
                     </button>
-                    <a href="#jalur-sscasn" class="btn-cat-ghost">
+                    <a href="{{ route('sscasn.formasi.index') }}" class="btn-cat-ghost">
                         <i class="fas fa-briefcase" aria-hidden="true"></i>
-                        <span>{{ $activeTarget ? 'Target Formasi Saya' : 'Pilih Formasi SSCASN 2027' }}</span>
+                        <span>Portal Formasi &amp; Update 2027</span>
                     </a>
                 </div>
             </div>
@@ -562,16 +556,21 @@
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
             <div>
                 <div class="d-flex align-items-center gap-2">
-                    <span class="badge bg-primary rounded-2">SSCASN 2027</span>
+                    <span class="badge bg-primary rounded-pill px-2 py-1">SSCASN 2026–2027</span>
                     <h2 class="cat-panel-title">Target Formasi &amp; Simulasi Satu Jalur</h2>
                 </div>
                 <div class="small mt-1" style="color: var(--civic-muted);">
-                    Pilih formasi incaran Anda agar simulasi SKD, SKB Bidang, dan evaluasi skor tersambung otomatis dalam satu jalur.
+                    Pilih formasi incaran Anda (lengkap dengan lokasi, syarat IPK/STR/TOEFL, &amp; saran strategis) agar SKD, SKB, dan evaluasi skor tersambung otomatis.
                 </div>
             </div>
-            <button class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#sscasnExplorerCollapse" aria-expanded="{{ $activeTarget ? 'false' : 'true' }}">
-                <i class="fas fa-magnifying-glass me-1"></i> {{ $activeTarget ? 'Ganti / Cari Formasi Lain' : 'Tutup / Buka Daftar Formasi' }}
-            </button>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('sscasn.formasi.index') }}" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold">
+                    <i class="fas fa-newspaper me-1"></i> Portal Info, Syarat &amp; Update 2027
+                </a>
+                <button class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#sscasnExplorerCollapse" aria-expanded="{{ $activeTarget ? 'false' : 'true' }}">
+                    <i class="fas fa-magnifying-glass me-1"></i> {{ $activeTarget ? 'Ganti Formasi Cepat' : 'Tutup / Buka Pilihan Cepat' }}
+                </button>
+            </div>
         </div>
 
         @if($activeTarget)
@@ -590,12 +589,28 @@
                             <span class="small font-monospace" style="color: var(--civic-muted);">Kuota: <strong>{{ $activeTarget['kuota'] ?? '-' }}</strong> · Est. Keketatan 1:{{ $rasioKeketatan }}</span>
                         </div>
                         <h3 class="h5 fw-bold mb-1" style="color: var(--civic-ink);">{{ $activeTarget['jabatan'] }}</h3>
-                        <div class="small fw-semibold mb-2" style="color: var(--civic-muted);">
+                        <div class="small fw-semibold mb-1" style="color: var(--civic-muted);">
                             <i class="fas fa-building me-1"></i> {{ $activeTarget['instansi'] }} · {{ $activeTarget['pendidikan'] }}
+                        </div>
+                        <div class="small mb-2" style="color: var(--civic-muted);">
+                            <i class="fas fa-location-dot me-1 text-primary"></i> <strong>Lokasi:</strong> {{ $activeTarget['lokasi'] ?? 'Nasional' }}
+                            @if(!empty($activeTarget['ipk_min']))
+                                · <strong>IPK Min:</strong> {{ $activeTarget['ipk_min'] }}
+                            @endif
+                            @if(!empty($activeTarget['usia_batas']))
+                                · <strong>Usia:</strong> {{ $activeTarget['usia_batas'] }}
+                            @endif
                         </div>
                         <div class="small mb-2" style="color: var(--civic-muted);">
                             Estimasi Penghasilan (THP): <strong style="color: var(--civic-ink);">Rp {{ number_format(($activeTarget['gaji_min'] ?? 0) / 1000000, 1, ',', '.') }} jt – Rp {{ number_format(($activeTarget['gaji_max'] ?? 0) / 1000000, 1, ',', '.') }} jt/bln</strong>
                         </div>
+                        @if(!empty($activeTarget['saran_strategis']['pesan_utama']))
+                            <div class="p-2 px-3 rounded-3 mt-2 small" style="background: var(--cat-primary-soft); border-left: 3px solid var(--cat-primary); color: var(--text-primary); line-height: 1.5;">
+                                <strong><i class="fas fa-lightbulb me-1 text-primary"></i> Saran Mentor:</strong>
+                                {{ \Illuminate\Support\Str::limit($activeTarget['saran_strategis']['pesan_utama'], 175) }}
+                                <a href="{{ route('sscasn.formasi.index') }}" class="fw-bold text-decoration-none ms-1">Baca syarat &amp; saran lengkap →</a>
+                            </div>
+                        @endif
                         @if(!empty($activeTarget['materi_skb']) && is_array($activeTarget['materi_skb']))
                             <div class="d-flex flex-wrap gap-1 mt-2">
                                 @foreach($activeTarget['materi_skb'] as $pokok)
@@ -675,23 +690,26 @@
                     @endphp
                     <div class="sscasn-item-card {{ $isSelected ? 'is-selected' : '' }}"
                          data-jalur="{{ strtoupper($f['jalur']) }}"
-                         data-search="{{ strtolower($f['jabatan'] . ' ' . $f['instansi'] . ' ' . $f['pendidikan'] . ' ' . $f['sub_category_name']) }}">
+                         data-search="{{ strtolower($f['jabatan'] . ' ' . $f['instansi'] . ' ' . $f['pendidikan'] . ' ' . ($f['lokasi'] ?? '') . ' ' . $f['sub_category_name']) }}">
                         <div>
                             <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
-                                <span class="cat-mode-tag {{ $f['jalur'] === 'PPPK' ? 'cat-mode-pppk' : 'cat-mode-skd' }}">{{ $f['jalur'] }}</span>
+                                <span class="cat-mode-tag {{ $f['jalur'] === 'PPPK' ? 'cat-mode-pppk' : 'cat-mode-skd' }}">{{ $f['jalur'] }} · {{ $f['jenis_formasi'] ?? 'Umum' }}</span>
                                 <span class="small font-monospace tabular-nums" style="color: var(--civic-muted); font-size: 0.74rem;">Kuota {{ $f['kuota'] }} · Target {{ $f['target_aman_skd'] }}</span>
                             </div>
                             <div class="fw-bold mb-1" style="color: var(--civic-ink); font-size: 0.94rem;">{{ $f['jabatan'] }}</div>
                             <div class="small mb-1" style="color: var(--civic-muted); font-size: 0.80rem;">{{ $f['instansi'] }}</div>
+                            <div class="small mb-1" style="color: var(--civic-muted); font-size: 0.76rem;">
+                                <i class="fas fa-location-dot me-1"></i> {{ \Illuminate\Support\Str::limit($f['lokasi'] ?? 'Nasional', 55) }}
+                            </div>
                             <div class="small" style="color: var(--civic-muted); font-size: 0.76rem;">
-                                <i class="fas fa-graduation-cap me-1"></i> {{ $f['pendidikan'] }}
+                                <i class="fas fa-graduation-cap me-1"></i> {{ \Illuminate\Support\Str::limit($f['pendidikan'], 65) }} @if(!empty($f['ipk_min'])) · IPK {{ $f['ipk_min'] }} @endif
                             </div>
                         </div>
 
                         <div class="pt-2 border-top d-flex align-items-center justify-content-between gap-2" style="border-color: var(--civic-border) !important;">
-                            <span class="small font-monospace tabular-nums" style="color: var(--civic-ink); font-size: 0.75rem;">
-                                Rp {{ number_format($f['gaji_min'] / 1000000, 1, ',', '.') }}–{{ number_format($f['gaji_max'] / 1000000, 1, ',', '.') }} jt
-                            </span>
+                            <a href="{{ route('sscasn.formasi.index') }}#eksplorasi-formasi" class="small fw-bold text-decoration-none">
+                                Syarat &amp; Saran →
+                            </a>
                             <form action="{{ route('sscasn.target.select') }}" method="POST" class="m-0">
                                 @csrf
                                 <input type="hidden" name="formasi_code" value="{{ $f['code'] }}">

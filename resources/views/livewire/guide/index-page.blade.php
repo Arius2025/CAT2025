@@ -5,12 +5,7 @@
         padding-bottom: 4rem;
     }
     .guide-banner {
-        background: linear-gradient(140deg, #0B1F3A 0%, #122E54 70%, #183B68 100%);
-        color: #FFFFFF;
-        border-radius: 20px;
-        padding: clamp(1.5rem, 3vw, 2.5rem);
-        margin-bottom: 1.75rem;
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        margin-bottom: 1.5rem;
     }
     .guide-card {
         background: var(--card-bg, #FFFFFF);
@@ -35,7 +30,7 @@
     }
     .guide-kisi-item {
         padding: 1rem 1.15rem;
-        border-radius: 12px;
+        border-radius: 14px;
         background: var(--surface-2, #F6F8FB);
         border: 1px solid var(--border, #DCE3EC);
     }
@@ -45,31 +40,37 @@
         border-radius: 6px;
         font-size: 0.72rem;
         font-weight: 800;
-        background: rgba(183, 139, 32, 0.16);
-        color: #B78B20;
+        background: var(--cat-primary-soft);
+        color: var(--cat-primary);
         margin-left: 0.35rem;
-    }
-    body[data-bs-theme="dark"] .guide-new-tag,
-    body[data-theme="dark"] .guide-new-tag {
-        color: #FDE047;
     }
 </style>
 @endpush
 
 <div class="container guide-shell">
-    <section class="guide-banner">
-        <h1 class="fw-800 mb-2" style="font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -0.02em; color: #FFFFFF;">
+    <section class="guide-banner cat-hero-surface">
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2" style="background: var(--cat-primary-soft); color: var(--cat-primary); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em;">
+            <i class="fas fa-book-open"></i>
+            <span>ACUAN RESMI BKN · KEPMENPAN-RB 674/2026</span>
+        </div>
+        <h1 class="fw-800 mb-2" style="font-size: clamp(1.45rem, 3vw, 2.15rem); letter-spacing: -0.02em; color: var(--text-primary);">
             Panduan &amp; Kisi-Kisi Resmi CAT SSCASN 2027
         </h1>
-        <p class="mb-4" style="color: #CBD5E1; max-width: 68ch; line-height: 1.65;">
+        <p class="mb-4" style="color: var(--text-secondary); max-width: 68ch; line-height: 1.65;">
             Acuan struktur ujian, nilai ambang batas (passing grade), dan pembaruan materi Seleksi Kompetensi Dasar (SKD) CPNS berdasarkan Keputusan Menteri PANRB Nomor 674 Tahun 2026.
         </p>
         <div class="d-flex flex-wrap gap-2">
-            <a href="{{ route('ujian.index') }}" class="btn btn-warning fw-bold px-3" style="min-height: 44px; display: inline-flex; align-items: center; border-radius: 10px; color: #0B1F3A;">
-                Kembali ke Dashboard
+            <a href="{{ route('sscasn.formasi.index') }}" class="btn-cat-primary">
+                <i class="fas fa-briefcase"></i>
+                <span>Portal Formasi &amp; Update 2027</span>
             </a>
-            <a href="{{ route('analysis.index') }}" class="btn btn-outline-light fw-semibold px-3" style="min-height: 44px; display: inline-flex; align-items: center; border-radius: 10px;">
-                Lihat Analisis Belajar
+            <a href="{{ route('ujian.index') }}" class="btn-cat-ghost">
+                <i class="fas fa-house"></i>
+                <span>Kembali ke Dashboard</span>
+            </a>
+            <a href="{{ route('analysis.index') }}" class="btn-cat-ghost">
+                <i class="fas fa-chart-pie"></i>
+                <span>Analisis Belajar</span>
             </a>
         </div>
     </section>

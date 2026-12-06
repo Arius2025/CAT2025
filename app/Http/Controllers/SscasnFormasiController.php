@@ -12,24 +12,51 @@ use Illuminate\Support\Facades\Schema;
 class SscasnFormasiController extends Controller
 {
     /**
+     * Halaman Khusus Portal Informasi, Update Kebijakan & Eksplorasi Formasi SSCASN 2026–2027.
+     */
+    public function index(Request $request)
+    {
+        $user = Auth::user();
+        $catalog = SscasnFormasiService::catalog();
+        $updates = SscasnFormasiService::updates2027();
+        $filterMeta = SscasnFormasiService::filterMeta();
+        $activeTarget = SscasnFormasiService::resolveUserTarget($user);
+
+        // Statistik user untuk saran skor di halaman formasi
+        $bestScore = (int) (\App\Models\Ujian::where('user_id', $user->id)->where('is_selesai', true)->max('total_score') ?? 0);
+
+        return view('sscasn.formasi', [
+            'catalog' => $catalog,
+            'updates' => $updates,
+            'filterMeta' => $filterMeta,
+            'activeTarget' => $activeTarget,
+            'bestScore' => $bestScore,
+        ]);
+    }
+
+    /**
      * Simpan pilihan Target Formasi SSCASN 2027 peserta (Satu Jalur Terintegrasi)
      */
     public function selectTarget(Request $request)
     {
         $validated = $request->validate([
             'formasi_code' => 'required|string|max:80',
+            'redirect_to' => 'nullable|in:dashboard,formasi',
         ]);
 
         $user = Auth::user();
         $assigned = SscasnFormasiService::assignTargetToUser($user, $validated['formasi_code']);
 
         if (!$assigned) {
-            return back()->with('error', 'Data formasi tidak ditemukan dalam katalog SSCASN 2027.');
+            return back()->with('error', 'Data formasi tidak ditemukan dalam katalog SSCASN 2026–2027.');
         }
 
-        return redirect()
-            ->route('ujian.index')
-            ->with('success', "Target Formasi SSCASN 2027 dikunci ke: {$assigned['jabatan']} ({$assigned['instansi']}). Seluruh simulasi SKD/SKB/PPPK telah diselaraskan.");
+        $targetRoute = ($validated['redirect_to'] ?? 'dashboard') === 'formasi'
+            ? route('sscasn.formasi.index')
+            : route('ujian.index');
+
+        return redirect($targetRoute)
+            ->with('success', "Target Formasi SSCASN 2026–2027 dikunci ke: {$assigned['jabatan']} ({$assigned['instansi']}). Seluruh simulasi SKD/SKB/PPPK telah diselaraskan.");
     }
 
     /**

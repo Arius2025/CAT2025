@@ -137,6 +137,32 @@ class Soal extends Model
     }
 
     /**
+     * Scope tunggal (Single Source of Truth) untuk menyaring butir soal Figural/Spasial
+     * tanpa menarik soal Deret Angka/Huruf yang hanya mengandung kata "Pola".
+     */
+    public function scopeOnlyFigural($query)
+    {
+        return $query->where('kategori', 'TIU')
+            ->where(function ($q) {
+                $q->whereNotNull('gambar_path')
+                  ->orWhere(function ($sub) {
+                      $sub->where('sub_topik', 'NOT LIKE', '%Deret%')
+                          ->where('sub_topik', 'NOT LIKE', '%Barisan%')
+                          ->where('sub_topik', 'NOT LIKE', '%Numerik%')
+                          ->where(function ($kw) {
+                              $kw->where('sub_topik', 'LIKE', '%Figural%')
+                                 ->orWhere('sub_topik', 'LIKE', '%Spasial%')
+                                 ->orWhere('sub_topik', 'LIKE', '%Gambar%')
+                                 ->orWhere('sub_topik', 'LIKE', '%Visual%')
+                                 ->orWhere('sub_topik', 'LIKE', '%Pola Gambar%')
+                                 ->orWhere('sub_topik', 'LIKE', '%Pencerminan%')
+                                 ->orWhere('sub_topik', 'LIKE', '%Matriks 3x3%');
+                          });
+                  });
+            });
+    }
+
+    /**
      * Scope untuk memastikan soal figural yang belum lengkap gambarnya tidak muncul di ujian,
      * serta mendukung opsi membatasi hanya soal berstandar 2027 atau seluruh soal siap uji.
      */
@@ -154,7 +180,7 @@ class Soal extends Model
         }
 
         return $query->where(function ($q) {
-            // Non-figural questions: allow NULL sub_topik OR any sub_topik that doesn't mention figural keywords.
+            // Non-figural questions: allow NULL sub_topik OR any non-visual sub_topik (including Deret Angka Pola).
             $q->where(function ($subQ) {
                 $subQ->whereNull('sub_topik')
                     ->orWhere(function ($s) {
@@ -162,7 +188,9 @@ class Soal extends Model
                           ->where('sub_topik', 'NOT LIKE', '%Spasial%')
                           ->where('sub_topik', 'NOT LIKE', '%Gambar%')
                           ->where('sub_topik', 'NOT LIKE', '%Visual%')
-                          ->where('sub_topik', 'NOT LIKE', '%Pola%');
+                          ->where('sub_topik', 'NOT LIKE', '%Pola Gambar%')
+                          ->where('sub_topik', 'NOT LIKE', '%Matriks 3x3%')
+                          ->where('sub_topik', 'NOT LIKE', '%Pencerminan%');
                     });
             })->orWhere(function ($subQ) {
                 $subQ->whereNotNull('gambar_path')

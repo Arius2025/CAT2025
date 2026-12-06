@@ -99,8 +99,97 @@ body[data-theme] .apple-hint,
 body[data-theme] .apple-subtitle,
 body[data-theme] .apple-kicker,
 body[data-theme] .apple-label,
-body[data-theme] .text-muted,
-body[data-theme] small,
-body[data-theme] .small {
+body[data-theme] .text-muted {
   color: var(--card-muted) !important;
+}
+
+/* ==========================================================================
+   POST-STACK GLOBAL UNIFIED OVERRIDES (Ensures ALL views share 1 fluid look)
+   ========================================================================== */
+body[data-theme] .cat-hero-surface,
+body[data-theme] .page-hero,
+body[data-theme] .rank-hero,
+body[data-theme] .leader-hero,
+body[data-theme] .guide-banner,
+body[data-theme] .admin-page-hero {
+  border-radius: 22px !important;
+  padding: clamp(1.25rem, 2.5vw, 2rem) !important;
+  transition: box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease !important;
+}
+
+body[data-bs-theme="light"] .cat-hero-surface,
+body[data-bs-theme="light"] .page-hero,
+body[data-bs-theme="light"] .rank-hero,
+body[data-bs-theme="light"] .leader-hero,
+body[data-bs-theme="light"] .guide-banner,
+body[data-bs-theme="light"] .admin-page-hero {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F4F8FF 58%, #EBF2FF 100%) !important;
+  border: 1px solid #D5E2F6 !important;
+  box-shadow: 0 10px 30px -6px rgba(15, 41, 66, 0.08), 0 2px 8px rgba(15, 41, 66, 0.03) !important;
+  color: var(--text-primary) !important;
+}
+
+body[data-bs-theme="dark"] .cat-hero-surface,
+body[data-bs-theme="dark"] .page-hero,
+body[data-bs-theme="dark"] .rank-hero,
+body[data-bs-theme="dark"] .leader-hero,
+body[data-bs-theme="dark"] .guide-banner,
+body[data-bs-theme="dark"] .admin-page-hero {
+  background: linear-gradient(145deg, #162238 0%, #0F172A 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.42) !important;
+  color: #F8FAFC !important;
+}
+
+body[data-theme] .admin-hero-kicker {
+  background: var(--cat-primary-soft, rgba(29, 78, 216, 0.10)) !important;
+  border: 1px solid rgba(29, 78, 216, 0.22) !important;
+  color: var(--cat-primary, #1D4ED8) !important;
+}
+
+body[data-theme] .admin-card,
+body[data-theme] .user-access-card,
+body[data-theme] .apple-glass-card,
+body[data-theme] .cat-panel,
+body[data-theme] .sscasn-track-card,
+body[data-theme] .guide-card {
+  border-radius: 18px !important;
+  border-color: var(--cat-border, #DCE5F2) !important;
+}
+
+body[data-theme] .apple-btn-primary,
+body[data-theme] .apple-btn-gold,
+body[data-theme] .btn-cat-primary,
+body[data-theme] .btn-exec-primary {
+  background: var(--cat-primary, #1D4ED8) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22) !important;
+  font-weight: 700 !important;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease !important;
+}
+
+body[data-theme] .apple-btn-primary:hover,
+body[data-theme] .apple-btn-gold:hover,
+body[data-theme] .btn-cat-primary:hover,
+body[data-theme] .btn-exec-primary:hover {
+  background: var(--cat-primary-hover, #1E40AF) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1.5px) !important;
+}
+
+body[data-theme] .apple-btn-outline,
+body[data-theme] .btn-cat-ghost {
+  border-radius: 12px !important;
+  border: 1.5px solid var(--cat-border-strong, #CBD5E1) !important;
+  background: var(--cat-surface, #FFFFFF) !important;
+  color: var(--text-primary) !important;
+}
+
+body[data-theme] .apple-btn-outline:hover,
+body[data-theme] .btn-cat-ghost:hover {
+  background: var(--cat-primary-soft, rgba(29, 78, 216, 0.10)) !important;
+  border-color: var(--cat-primary, #1D4ED8) !important;
+  color: var(--cat-primary, #1D4ED8) !important;
 }

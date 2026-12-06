@@ -67,6 +67,7 @@ Route::post('/admin/soal-bank/fix-kategori-ai/step', [SoalBankController::class,
 // Route Manajemen Soal Figural (Upload Gambar)
 Route::get('/admin/soal-figural', [FiguralController::class, 'index'])->name('admin.soal-figural.index')->middleware('auth');
 Route::post('/admin/soal-figural/generate-batch', [FiguralController::class, 'generateBatch'])->name('admin.soal-figural.generate')->middleware('auth');
+Route::delete('/admin/soal-figural/purge-legacy', [FiguralController::class, 'purgeLegacy'])->name('admin.soal-figural.purge-legacy')->middleware('auth');
 Route::post('/admin/soal-figural/{id}/upload', [FiguralController::class, 'upload'])->name('admin.soal-figural.upload')->middleware('auth');
 Route::delete('/admin/soal-figural/{id}/hapus-gambar', [FiguralController::class, 'destroyGambar'])->name('admin.soal-figural.destroy')->middleware('auth');
 Route::get('/admin/exam-structure', [ExamStructureController::class, 'index'])->name('admin.exam-structure.index')->middleware('auth');
@@ -131,6 +132,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/bookmark-soal/{soalId}', [BookmarkController::class, 'store'])->name('bookmark.store');
     Route::delete('/bookmark-soal/{soalId}', [BookmarkController::class, 'destroy'])->name('bookmark.destroy');
     Route::get('/dashboard/analysis', [AnalysisController::class, 'index'])->name('analysis.index');
+    Route::get('/formasi-sscasn', [SscasnFormasiController::class, 'index'])->name('sscasn.formasi.index');
     Route::post('/dashboard/sscasn-formasi/select', [SscasnFormasiController::class, 'selectTarget'])->name('sscasn.target.select');
     Route::post('/dashboard/sscasn-formasi/start', [SscasnFormasiController::class, 'startTrack'])->name('sscasn.target.start');
     Route::get('/dashboard/coach', [SmartCoachController::class, 'index'])->name('coach.index');
