@@ -92,7 +92,10 @@ class ExamSessionService
 
     private function soalSignature(Soal $soal): string
     {
-        if (!empty($soal->hash_soal)) return (string) $soal->hash_soal;
+        if (!empty($soal->hash_soal)) {
+            $raw = trim((string) $soal->hash_soal);
+            return strlen($raw) > 40 ? sha1($raw) : $raw;
+        }
 
         $parts = [
             $this->normalizeSoalText($soal->teks_soal),

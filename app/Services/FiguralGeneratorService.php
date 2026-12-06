@@ -500,7 +500,7 @@ class FiguralGeneratorService
             $payload['created_by'] = Auth::id();
         }
         if (Schema::hasColumn('soals', 'hash_soal')) {
-            $payload['hash_soal'] = hash('sha256', $data['sub_topik'] . '|' . Str::random(16));
+            $payload['hash_soal'] = sha1($data['sub_topik'] . '|' . ($data['gambar_path'] ?? Str::random(16)));
         }
 
         return Soal::create($payload);
