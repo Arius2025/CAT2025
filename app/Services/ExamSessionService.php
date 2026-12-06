@@ -192,6 +192,10 @@ class ExamSessionService
                     ->forSubCategory($subCategoryId);
                 if ($subTopikFilter !== '') $unusedQuery->where('sub_topik', $subTopikFilter);
                 if ($difficulty) $unusedQuery->where('difficulty', $difficulty);
+                $unusedQuery->orderByRaw('CASE WHEN kategori = ? THEN 0 ELSE 1 END', [strtoupper(trim($kategori))]);
+                if ($subCategoryId && Schema::hasColumn('soals', 'sub_category_id')) {
+                    $unusedQuery->orderByRaw('CASE WHEN sub_category_id = ? THEN 0 ELSE 1 END', [(int) $subCategoryId]);
+                }
                 if (Schema::hasColumn('soals', 'standar_tahun')) {
                     $unusedQuery->orderByRaw("CASE WHEN standar_tahun = '2027' THEN 0 ELSE 1 END");
                 }
@@ -237,6 +241,10 @@ class ExamSessionService
                     ->forSubCategory($subCategoryId);
                 if ($subTopikFilter !== '') $fb->where('sub_topik', $subTopikFilter);
                 if ($difficulty) $fb->where('difficulty', $difficulty);
+                $fb->orderByRaw('CASE WHEN kategori = ? THEN 0 ELSE 1 END', [strtoupper(trim($kategori))]);
+                if ($subCategoryId && Schema::hasColumn('soals', 'sub_category_id')) {
+                    $fb->orderByRaw('CASE WHEN sub_category_id = ? THEN 0 ELSE 1 END', [(int) $subCategoryId]);
+                }
                 if (Schema::hasColumn('soals', 'standar_tahun')) {
                     $fb->orderByRaw("CASE WHEN standar_tahun = '2027' THEN 0 ELSE 1 END");
                 }
