@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\ExamModeController as ApiExamModeController;
 use App\Http\Controllers\BookmarkController;
 use App\Http\Controllers\GuideController;
 use App\Http\Controllers\SmartCoachController;
+use App\Http\Controllers\SscasnFormasiController;
 use App\Http\Controllers\UjianController;
 use App\Http\Controllers\AuthController;
 use App\Models\ProgresUjian;
@@ -130,6 +131,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/bookmark-soal/{soalId}', [BookmarkController::class, 'store'])->name('bookmark.store');
     Route::delete('/bookmark-soal/{soalId}', [BookmarkController::class, 'destroy'])->name('bookmark.destroy');
     Route::get('/dashboard/analysis', [AnalysisController::class, 'index'])->name('analysis.index');
+    Route::post('/dashboard/sscasn-formasi/select', [SscasnFormasiController::class, 'selectTarget'])->name('sscasn.target.select');
+    Route::post('/dashboard/sscasn-formasi/start', [SscasnFormasiController::class, 'startTrack'])->name('sscasn.target.start');
     Route::get('/dashboard/coach', [SmartCoachController::class, 'index'])->name('coach.index');
     Route::get('/smart-coach', [SmartCoachController::class, 'index'])->name('coach.alias');
     Route::post('/dashboard/coach/regenerate', [SmartCoachController::class, 'regenerateStudyPlan'])->name('coach.regenerate');

@@ -89,12 +89,30 @@ class ExamDashboardSupport
             ->get()
             ->map(function ($u) {
                 $summary = is_array($u->result_summary ?? null) ? $u->result_summary : [];
+                $snap = is_array($u->package_snapshot ?? null) ? $u->package_snapshot : [];
                 if (array_key_exists('is_pass', $summary)) {
                     $u->is_lulus = (bool) $summary['is_pass'];
                 } else {
                     $u->is_lulus = ($u->skor_twk >= 65 && $u->skor_tiu >= 80 && $u->skor_tkp >= 166);
                 }
                 $u->total_skor = (int) ($u->total_score ?? ($u->skor_twk + $u->skor_tiu + $u->skor_tkp));
+                $paketCode = strtoupper(trim((string) $u->paket));
+                $modeCode = strtolower((string) ($u->examMode->code ?? 'skd'));
+                $pkgName = trim((string) ($summary['package_name'] ?? ($snap['name'] ?? '')));
+                if ($pkgName === '' && $modeCode === 'skd') {
+                    $pkgName = match ($paketCode) {
+                        'A' => 'Latihan TWK',
+                        'B' => 'Latihan TIU',
+                        'C' => 'Latihan TKP',
+                        'D' => 'Full SKD 110 Soal',
+                        default => 'Paket ' . $paketCode,
+                    };
+                }
+                $u->package_label = $pkgName !== '' ? "Paket {$paketCode} · {$pkgName}" : "Paket {$paketCode}";
+                $isPartialSkd = ($modeCode === 'skd' && in_array($paketCode, ['A', 'B', 'C'], true));
+                $u->status_badge_text = $u->is_lulus
+                    ? ($isPartialSkd ? 'TARGET SUBTES LULUS' : 'LULUS AMBANG BATAS')
+                    : ($isPartialSkd ? 'BELUM CAPAI TARGET' : 'BELUM MEMENUHI PG');
                 return $u;
             });
 
@@ -185,6 +203,9 @@ class ExamDashboardSupport
                 ->count();
         }
 
+        $sscasnCatalog = \App\Services\SscasnFormasiService::catalog();
+        $userTargetFormasi = \App\Services\SscasnFormasiService::resolveUserTarget($user);
+
         return compact(
             'progresUjian',
             'stats',
@@ -198,7 +219,9 @@ class ExamDashboardSupport
             'dynamicExamReady',
             'questionHubStats',
             'structureStats',
-            'masterAdminAlerts'
+            'masterAdminAlerts',
+            'sscasnCatalog',
+            'userTargetFormasi'
         );
     }
 

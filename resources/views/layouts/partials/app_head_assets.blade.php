@@ -1,6 +1,6 @@
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>CAT ASN - Platform Simulasi Ujian</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAT ASN 2027 - Simulasi SSCASN BKN</title>
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
 <!-- PWA -->

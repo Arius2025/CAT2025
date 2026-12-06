@@ -3,44 +3,40 @@
 @section('content')
 @push('styles')
 <style>
-    /* Desain Dasar */
+    /* Desain Dasar (Clean Institutional Result Sheet) */
     .result-card {
-        border-top: 10px solid var(--accent-blue);
-        border-radius: 24px;
+        border: 1px solid var(--border-glass);
+        border-radius: 16px;
         background: var(--card-surface);
-        border-bottom: 1px solid var(--border-glass);
+        overflow: hidden;
     }
     .score-circle {
-        width: 100px;
-        height: 100px;
-        border-radius: 24px;
+        width: 96px;
+        height: 96px;
+        border-radius: 16px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         margin: 0 auto 10px;
-        border: 2px solid var(--border-glass);
+        border: 1.5px solid var(--border-glass);
         background: var(--surface-2);
-        box-shadow: var(--shadow-premium);
-        transition: transform 0.3s ease;
     }
-    .score-circle:hover { transform: translateY(-5px); }
 
     .status-banner {
-        font-size: 1.4rem;
+        font-size: 1.15rem;
         font-weight: 800;
-        padding: 20px;
-        border-radius: 16px;
+        padding: 14px 16px;
+        border-radius: 12px;
         text-transform: uppercase;
-        letter-spacing: 1px;
+        letter-spacing: 0.03em;
+        word-break: break-word;
     }
     .pembahasan-card {
         background: var(--card-surface);
-        border-left: 5px solid var(--accent-blue);
-        border-radius: 16px;
-        border-top: 1px solid var(--border-glass);
-        border-right: 1px solid var(--border-glass);
-        border-bottom: 1px solid var(--border-glass);
+        border: 1px solid var(--border-glass);
+        border-radius: 14px;
+        overflow: hidden;
     }
     .result-badge-row {
         display: flex;

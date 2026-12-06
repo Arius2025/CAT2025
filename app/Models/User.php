@@ -33,6 +33,8 @@ class User extends Authenticatable
         'visible_menu_keys',
         'theme',
         'activated_at',
+        'sscasn_formasi_code',
+        'sscasn_formasi_snapshot',
     ];
 
     /**
@@ -59,6 +61,7 @@ class User extends Authenticatable
         'preferred_exam_mode_ids' => 'array',
         'preferred_formasi_names' => 'array',
         'visible_menu_keys' => 'array',
+        'sscasn_formasi_snapshot' => 'array',
     ];
 
     public function bookmarks()

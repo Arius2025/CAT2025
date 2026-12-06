@@ -374,8 +374,8 @@ class AISoalService
             $kategori = (string) array_key_first($skdScores);
             if (($skdScores[$kategori] ?? 0) <= 0) $kategori = 'TWK';
 
-            if ($kategori === 'TWK') $fokusTopik = 'Pilar Negara (Pancasila & UUD 1945)';
-            if ($kategori === 'TIU') $fokusTopik = 'Kemampuan Numerik (Berhitung Dasar, Deret, Kuanti Perbandingan, Soal Cerita)';
+            if ($kategori === 'TWK') $fokusTopik = 'Empat Konsensus Kebangsaan (Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika)';
+            if ($kategori === 'TIU') $fokusTopik = 'Kemampuan Verbal: Penalaran Induktif & Silogisme Logis';
             if ($kategori === 'TKP') $fokusTopik = 'Pelayanan Publik';
         } elseif ($modeCode === 'pppk') {
             $pppkScores = [
@@ -878,33 +878,33 @@ class AISoalService
         // 2. PROMPT CHAIN OF THOUGHT KETAT
         // ==========================================
 
-                $subTopikTWK = [
-            'TWK - Nasionalisme & Integritas: Nilai Kejujuran, Etika Pelayanan Publik & Pencegahan Benturan Kepentingan di Birokrasi',
-            'TWK - Bela Negara: Peran Warga Negara Hadapi Ancaman Siber, Disinformasi, Perang Asimetris & Kedaulatan Digital/Ekonomi',
-            'TWK - Pilar Negara: Penalaran Filosofis Pancasila (Studi Kasus Pengamalan Sila) & Harmonisasi Bhinneka Tunggal Ika',
-            'TWK - Pilar Negara: Konstruksi Konstitusi UUD NRI 1945 & Wawasan Kebangsaan NKRI',
-            'TWK - Bahasa Indonesia Kedinasan: Kaidah EYD V Terbaru, Koherensi Telaah Naskah Dinas & Ketepatan Diksi Logis',
+        $subTopikTWK = [
+            'TWK - Nasionalisme: Kepentingan Nasional, Identitas Kebangsaan & Wawasan Nusantara (KepmenPAN-RB 674/2026)',
+            'TWK - Integritas: Kejujuran, Ketangguhan, Etika Pelayanan Publik & Pencegahan Gratifikasi/Benturan Kepentingan',
+            'TWK - Bela Negara: Peran Aktif Hadapi Ancaman Militer & Non-Militer (Siber, Disinformasi, Kedaulatan Digital)',
+            'TWK - Empat Konsensus Kebangsaan: Pengamalan Nilai Pancasila, Konstitusi UUD NRI 1945, NKRI & Bhinneka Tunggal Ika',
+            'TWK - Bahasa Indonesia: Kaidah EYD V, Kalimat Efektif, Struktur Paragraf Deduktif-Induktif & Naskah Dinas Baku',
         ];
         $subTopikTIU = [
-            'TIU - Kemampuan Verbal: Analogi Pasangan Kata Tingkat Lanjut (Relasi Fungsi & Sebab-Akibat Kompleks)',
             'TIU - Kemampuan Verbal: Silogisme Logis 2-3 Premis (Kuantor Universal & Partikular)',
-            'TIU - Kemampuan Verbal: Penalaran Analitis Kondisi Bersyarat (Urutan Meja, Jadwal & Kriteria Eliminasi)',
-            'TIU - Kemampuan Numerik: Berhitung Cepat (Pecahan, Desimal, Persentase Terapan)',
+            'TIU - Kemampuan Verbal: Penalaran Induktif (Menarik Kesimpulan Umum/Khusus dari Sekumpulan Data & Fakta)',
+            'TIU - Kemampuan Verbal: Penalaran Analitis Kondisi Bersyarat (Urutan Posisi, Jadwal & Kriteria Eliminasi)',
+            'TIU - Kemampuan Numerik: Berhitung Cepat & Aplikatif (Pecahan, Desimal, Persentase Terapan)',
             'TIU - Kemampuan Numerik: Deret Angka Pola Bertingkat, Kombinasi Ganda & Deret Fibonacci/Huruf',
-            'TIU - Kemampuan Numerik: Perbandingan Kuantitatif Menentukan Hubungan Nilai X dan Y dari Persamaan Bersyarat',
-            'TIU - Kemampuan Numerik: Analisis Data Tabel & Grafik (Perhitungan Persentase, Rasio, Perbandingan & Selisih Data Tabel)',
-            'TIU - Kemampuan Numerik: Soal Cerita Aljabar Terapan, Kecepatan-Jarak-Waktu Berpapasan/Menyusul & Peluang',
-            'TIU - Kemampuan Figural: Analogi Pola Gambar, Serial Perubahan Elemen/Rotasi Sudut & Konsistensi Spasial',
+            'TIU - Kemampuan Numerik: Perbandingan Kuantitatif (Menarik Kesimpulan dari Dua atau Tiga Data/Variabel)',
+            'TIU - Kemampuan Numerik: Analisis Data Tabel & Grafik (Persentase, Rasio, Perbandingan & Selisih)',
+            'TIU - Kemampuan Numerik: Soal Cerita Aljabar Terapan, Kecepatan-Jarak-Waktu & Peluang',
+            'TIU - Kemampuan Figural: Serial Gambar, Analogi Gambar & Penalaran Matriks 3x3',
         ];
         $subTopikTKP = [
-            'TKP - Pelayanan Publik: Orientasi Kepuasan Masyarakat, Empati Prima & Kepatuhan SOP Tegas',
-            'TKP - Jejaring Kerja: Kolaborasi Antar-Instansi, Kepemimpinan Inklusif & Resolusi Konflik Lintas Unit',
-            'TKP - Sosial Budaya: Toleransi Keberagaman & Adaptasi Kultur Kerja Birokrasi Heterogen',
-            'TKP - Teknologi Informasi & Komunikasi: Digital Mindset Birokrasi, Automasi Data, Keamanan Informasi & SPBE',
-            'TKP - Profesionalisme: Akuntabilitas Kinerja Tinggi, Integritas Jabatan & Manajemen Waktu di Bawah Tekanan',
-            'TKP - Anti-Radikalisme: Deteksi Dini Sikap Intoleran & Loyalitas Penuh terhadap Ideologi Pancasila & NKRI',
+            'TKP - Pelayanan Publik: Orientasi Ramah, Tanggap, Empati Prima & Kepatuhan SOP',
+            'TKP - Jejaring Kerja: Kolaborasi Antar-Instansi, Komunikasi Efektif & Relasi Konstruktif Lintas Unit',
+            'TKP - Sosial Budaya: Adaptasi Keberagaman, Toleransi & Kepekaan Dinamika Masyarakat',
+            'TKP - Teknologi Informasi & Komunikasi: Adaptasi Digital, Literasi Digital, SPBE & Keamanan Informasi',
+            'TKP - Profesionalisme: Integritas Tinggi, Akuntabilitas, Disiplin & Etos Kerja di Bawah Tekanan',
+            'TKP - Anti-Radikalisme: Penyaringan Informasi, Moderasi Beragama & Loyalitas Penuh pada NKRI',
         ];
-        $subTopikFigural = ['Figural (Analogi Gambar)', 'Figural (Ketidaksamaan Gambar)', 'Figural (Serial/Pola Berlanjut)', 'Figural (Rotasi 3D)', 'Figural (Jaring-jaring Kubus)'];
+        $subTopikFigural = ['TIU Figural - Penalaran Matriks 3x3', 'TIU Figural - Serial Gambar', 'TIU Figural - Analogi Gambar'];
         $subTopikTeknis = [
             'SKB Teknis 30%: Regulasi Sektoral Nasional, Tugas Pokok & Fungsi Jabatan Fungsional Terkait',
             'SKB Teknis 70%: Prosedur Teknis Operasional, Telaah Kasus & Investigasi Masalah Lapangan',
@@ -967,30 +967,32 @@ class AISoalService
         $difficultyLabel = in_array($difficulty, ['easy', 'medium', 'hard'], true) ? $difficulty : 'medium';
         
         $instruksiSpesifik = match ($kategori) {
-            'TWK' => "STANDAR RESMI CASN 2027 - SKD TWK (Passing Grade: 65, Skor Benar: 5, Salah/Kosong: 0):
+            'TWK' => "STANDAR RESMI SSCASN CAT 2027 (KepmenPAN-RB No. 674/2026) - SKD TWK (30 Soal, Passing Grade: 65, Benar: 5, Salah/Kosong: 0):
 Topik Materi 2027: {$selectedSubTopik}.
-Karakteristik Mutu: WAJIB bertipe High Order Thinking Skills (HOTS) berbasis narasi studi kasus riil (problem-solving) kebangsaan, etika birokrasi, pencegahan benturan kepentingan, ancaman kedaulatan digital/siber, atau penalaran konstitusi UUD NRI 1945 & nilai Pancasila.
+Nomenklatur Resmi 2027: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan (Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika), dan Bahasa Indonesia.
+Karakteristik Mutu: WAJIB bertipe High Order Thinking Skills (HOTS) berbasis narasi studi kasus riil (problem-solving) kebangsaan, etika birokrasi, pencegahan gratifikasi/benturan kepentingan, ancaman kedaulatan digital/siber, atau analisis dinamika konstitusi dan kalimat efektif EYD V.
 PANTANGAN KERAS: DILARANG membuat soal hafalan pasal mentah, angka/nomor UU, atau tanggal sejarah tanpa konteks masalah.",
 
-            'TIU' => "STANDAR RESMI CASN 2027 - SKD TIU (Passing Grade: 80, Skor Benar: 5, Salah/Kosong: 0):
+            'TIU' => "STANDAR RESMI SSCASN CAT 2027 (KepmenPAN-RB No. 674/2026) - SKD TIU (35 Soal, Passing Grade: 80, Benar: 5, Salah/Kosong: 0):
 Topik Materi 2027: {$selectedSubTopik}.
-Karakteristik Mutu & Pedoman Format Khusus:
-1. TABEL DATA (Jika topik Tabel/Data): Sajikan data menggunakan tabel Markdown yang rapi (| Kolom 1 | Kolom 2 | ...) di teks_soal, diikuti pertanyaan analitis tuntas (persentase, rasio, selisih).
-2. ANALOGI KATA (Jika topik Analogi): Gunakan format relasi presisi 'KATA1 : KATA2 = KATA3 : ?' (atau KATA3 : [opsi]).
-3. SILOGISME (Jika topik Silogisme): Gunakan format standar 'Premis 1: ...\\nPremis 2: ...\\nKesimpulan yang tepat adalah...'.
-4. DERET ANGKA/HURUF: Gunakan deret dengan pemisah koma 'a, b, c, d, ...'.
-5. PERBANDINGAN KUANTITATIF: Sajikan persamaan variabel 'x = ... dan y = ... Tentukan hubungan nilai x dan y!'.
+Karakteristik Mutu & Pedoman Format Terbaru 2027:
+1. PENALARAN INDUKTIF (Menggantikan Analogi Kata lama): Sajikan 3-4 fakta/data empiris yang saling berkaitan, lalu minta peserta menarik kesimpulan umum atau simpulan khusus yang paling logis dan didukung langsung oleh data tanpa asumsi liar.
+2. SILOGISME: Gunakan format standar 'Premis 1: ...\\nPremis 2: ...\\nKesimpulan yang paling tepat adalah...'.
+3. ANALITIS: Kasus urutan posisi, penjadwalan rapat/piket, atau syarat eliminasi ketat dengan 1 solusi pasti.
+4. PERBANDINGAN KUANTITATIF (2 atau 3 Data): Sajikan variabel X, Y (atau P, Q, R) beserta syarat numeriknya, lalu minta hubungan pasti antar variabel.
+5. TABEL DATA / SOAL CERITA: Gunakan tabel Markdown rapi (| Kolom 1 | Kolom 2 | ...) jika menganalisis data, atau soal cerita aljabar/kecepatan/peluang dengan hasil rasional tuntas.
+6. DERET ANGKA: Gunakan pemisah koma 'a, b, c, d, ...' dengan pola terverifikasi.
 Kunci jawaban WAJIB mutlak tunggal dan terbukti secara deduktif matematis/logika formal tanpa multi-tafsir.",
 
-            'TKP' => "STANDAR RESMI CASN 2027 - SKD TKP (Passing Grade: 166, Skor Bertingkat 1 s/d 5):
+            'TKP' => "STANDAR RESMI SSCASN CAT 2027 (KepmenPAN-RB No. 674/2026) - SKD TKP (45 Soal, Passing Grade: 166, Bobot 1 s/d 5):
 Topik Materi 2027: {$selectedSubTopik}.
-Karakteristik Mutu: Berbentuk Situational Judgment Test (SJT) dengan dilema dilematis di tempat kerja ASN birokrasi modern (Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK/SPBE, Profesionalisme, Anti-Radikalisme).
-Seluruh opsi (A–E) tampak positif dan logis, namun memiliki gradasi kematangan emosi, efektivitas tindakan, integritas, dan kepatuhan regulasi.
+Karakteristik Mutu: Berbentuk Situational Judgment Test (SJT) dilematis di dunia kerja ASN birokrasi modern (Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK/Adaptasi Digital & SPBE, Profesionalisme, Anti-Radikalisme).
+Seluruh opsi (A sampai E) tampak positif dan logis, namun memiliki gradasi kematangan emosi, efektivitas solusi, integritas, dan kepatuhan regulasi.
 AI WAJIB menyertakan 'bobot_tkp' dengan skor unik 1, 2, 3, 4, 5 untuk masing-masing opsi A, B, C, D, E. Opsi bernilai 5 otomatis menjadi kunci jawaban terbaik.",
 
-            'FIGURAL' => "STANDAR RESMI CASN 2027 - SKD TIU FIGURAL:
+            'FIGURAL' => "STANDAR RESMI SSCASN CAT 2027 (KepmenPAN-RB No. 674/2026) - SKD TIU FIGURAL:
 Topik Materi 2027: {$selectedSubTopik}.
-Karakteristik Mutu: Puzzle logika visual (analogi gambar, serial rotasi elemen/sudut, atau ketidaksamaan) yang dideskripsikan secara presisi lewat prompt gambar.",
+Karakteristik Mutu: Fokus pada 3 pola resmi terbaru yaitu Serial Gambar, Analogi Gambar, dan Penalaran Matriks 3x3 (menggantikan ketidaksamaan gambar) yang dideskripsikan secara presisi lewat prompt gambar.",
 
             'TEKNIS' => "STANDAR RESMI CASN 2027 - SKB TEKNIS FORMASI (Skor Benar: 5, Salah/Kosong: 0):
 Topik Materi 2027: {$selectedSubTopik}.

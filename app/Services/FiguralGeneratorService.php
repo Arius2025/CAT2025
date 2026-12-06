@@ -25,7 +25,8 @@ class FiguralGeneratorService
     {
         $created = [];
         $count = max(1, min(30, $count));
-        $types = ['serial_rotasi', 'ketidaksamaan', 'analogi_figural', 'pencerminan'];
+        // Standar SSCASN CAT 2027 (KepmenPAN-RB No. 674/2026): Penalaran Matriks 3x3, Serial Gambar, Analogi Gambar
+        $types = ['penalaran_matriks', 'serial_rotasi', 'analogi_figural'];
 
         for ($i = 0; $i < $count; $i++) {
             $chosenType = $patternType === 'mixed'
@@ -33,6 +34,7 @@ class FiguralGeneratorService
                 : $patternType;
 
             $soal = match ($chosenType) {
+                'penalaran_matriks' => $this->buildPenalaranMatriks($examModeId),
                 'ketidaksamaan' => $this->buildKetidaksamaan($examModeId),
                 'analogi_figural' => $this->buildAnalogi($examModeId),
                 'pencerminan' => $this->buildPencerminan($examModeId),
@@ -45,6 +47,72 @@ class FiguralGeneratorService
         }
 
         return $created;
+    }
+
+    /**
+     * 0. Penalaran Matriks 3x3 (Format Baru Resmi KepmenPAN-RB No. 674/2026)
+     * Aturan deterministik:
+     * - Distribusi Latin Square 3 bentuk berbeda di setiap baris & kolom
+     * - Rotasi konsisten antar kolom (+90 atau -90 derajat per kolom)
+     * - Penambahan jumlah titik 1 -> 2 -> 3 dari kolom kiri ke kanan
+     * - Pergantian arsiran pola papan catur (baris + kolom genap/ganjil)
+     */
+    protected function buildPenalaranMatriks(?int $examModeId): Soal
+    {
+        $allShapes = ['arrow', 'lshape', 'tri_dot', 'sector', 'flag', 'asymmetric_hook'];
+        shuffle($allShapes);
+        $shapes = array_slice($allShapes, 0, 3);
+
+        $stepAngle = [90, -90][array_rand([90, -90])];
+        $baseAngle = [0, 90, 180][array_rand([0, 90, 180])];
+
+        $grid = [];
+        for ($r = 0; $r < 3; $r++) {
+            $rowCells = [];
+            for ($c = 0; $c < 3; $c++) {
+                if ($r === 2 && $c === 2) {
+                    $rowCells[] = null;
+                    continue;
+                }
+                $shape = $shapes[($r + $c) % 3];
+                $angle = ($baseAngle + $c * $stepAngle + 360) % 360;
+                $dots = 1 + $c;
+                $altFill = (($r + $c) % 2 === 1);
+                $rowCells[] = $this->renderMotif($shape, $angle, false, $dots, $altFill);
+            }
+            $grid[] = $rowCells;
+        }
+
+        // Jawaban benar untuk sel (2,2): shape index (2+2)%3 = 1, col=2, dots=3, altFill=(4%2===1)=false
+        $ansShape = $shapes[1];
+        $ansAngle = ($baseAngle + 2 * $stepAngle + 360) % 360;
+        $ansDots = 3;
+        $ansAltFill = false;
+
+        $correctInner = $this->renderMotif($ansShape, $ansAngle, false, $ansDots, $ansAltFill);
+
+        $distractors = [
+            $this->renderMotif($shapes[0], $ansAngle, false, $ansDots, $ansAltFill),
+            $this->renderMotif($ansShape, ($ansAngle + 90) % 360, false, $ansDots, $ansAltFill),
+            $this->renderMotif($ansShape, $ansAngle, false, $ansDots, true),
+            $this->renderMotif($ansShape, $ansAngle, false, 2, $ansAltFill),
+        ];
+
+        $promptSvg = $this->wrapMatrixSvg($grid);
+        $soalImgPath = $this->storeSvg($promptSvg, 'fig_mat');
+
+        $options = $this->shuffleOptions($correctInner, $distractors);
+        $rotDesc = $stepAngle > 0 ? '90 derajat searah jarum jam' : '90 derajat berlawanan arah jarum jam';
+
+        return $this->persistSoal([
+            'kategori' => 'TIU',
+            'standar_tahun' => 2027,
+            'sub_topik' => 'TIU Figural - Penalaran Matriks 3x3',
+            'exam_mode_id' => $examModeId,
+            'teks_soal' => 'Perhatikan pola hubungan baris dan kolom pada matriks 3x3 berikut. Pilihlah gambar yang paling tepat untuk melengkapi kotak tanda tanya (?) di pojok kanan bawah.',
+            'gambar_path' => $soalImgPath,
+            'pembahasan' => "Setiap baris dan kolom memuat tepat 3 bentuk dasar yang berbeda tanpa pengulangan. Dari kolom kiri ke kanan, bangun berotasi {$rotDesc}, jumlah titik bertambah berturut-turut menjadi 1, 2, dan 3 titik, serta warna arsiran berganti secara selang-seling. Dengan menerapkan seluruh aturan tersebut pada sel baris ke-3 kolom ke-3, jawaban yang tepat adalah opsi {$options['correct_letter']}.",
+        ], $options);
     }
 
     /**
@@ -257,6 +325,34 @@ class FiguralGeneratorService
              . "<rect x='2' y='2' width='96' height='96' rx='10' fill='#FFFFFF' stroke='#CBD5E1' stroke-width='2'/>"
              . $inner
              . "</svg>";
+    }
+
+    protected function wrapMatrixSvg(array $grid): string
+    {
+        $size = 332;
+        $out = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {$size} {$size}' width='100%'>";
+        $out .= "<rect x='0' y='0' width='{$size}' height='{$size}' rx='12' fill='#F8FAFC' stroke='#CBD5E1' stroke-width='1.5'/>";
+
+        for ($r = 0; $r < 3; $r++) {
+            for ($c = 0; $c < 3; $c++) {
+                $x = 12 + ($c * 104);
+                $y = 12 + ($r * 104);
+                $cell = $grid[$r][$c] ?? null;
+
+                $out .= "<g transform='translate({$x}, {$y})'>";
+                if ($cell === null) {
+                    $out .= "<rect x='0' y='0' width='100' height='100' rx='8' fill='#EFF6FF' stroke='#1D4ED8' stroke-width='2' stroke-dasharray='5,4'/>";
+                    $out .= "<text x='50' y='62' font-family='sans-serif' font-size='34' font-weight='bold' fill='#1D4ED8' text-anchor='middle'>?</text>";
+                } else {
+                    $out .= "<rect x='0' y='0' width='100' height='100' rx='8' fill='#FFFFFF' stroke='#94A3B8' stroke-width='1.5'/>";
+                    $out .= $cell;
+                }
+                $out .= "</g>";
+            }
+        }
+
+        $out .= "</svg>";
+        return $out;
     }
 
     protected function wrapSequenceSvg(array $panels): string

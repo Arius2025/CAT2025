@@ -13,8 +13,8 @@
         'name' => (string) ($pkg->name ?? ('Paket ' . strtoupper((string) ($pkg->code ?? '')))),
     ])->all();
     $startOldModeId = (string) old('exam_mode_id', (string) ($defaultExamMode->id ?? ''));
-    $startOldSubCategoryId = (string) old('sub_category_id', '');
-    $startOldPaket = strtoupper((string) old('paket', ''));
+    $startOldSubCategoryId = (string) old('sub_category_id', (string) (auth()->user()->preferred_sub_category_id ?? ''));
+    $startOldPaket = strtoupper((string) old('paket', 'D'));
     $startOldNama = (string) old('nama', auth()->user()->name ?? '');
     $startErrorText = (string) session('error', '');
     $canForceContinue = str_contains(strtolower($startErrorText), 'soal berulang')
@@ -31,19 +31,14 @@
         display: flex;
         flex-direction: column;
         max-height: calc(100vh - 2rem);
-        border-radius: 28px !important;
-        border: 1px solid var(--border-glass) !important;
-        background:
-            radial-gradient(circle at top left, rgba(197, 155, 39, 0.12), transparent 34%),
-            radial-gradient(circle at top right, rgba(59, 130, 246, 0.15), transparent 30%),
-            linear-gradient(180deg, #0f172a 0%, #0b2545 100%);
+        max-height: calc(100dvh - 1.5rem);
+        border-radius: 16px !important;
+        border: 1px solid var(--border, #334155) !important;
+        background: var(--surface, #111827);
     }
     [data-bs-theme="light"] .start-exam-modal {
-        border-color: rgba(197, 155, 39, 0.28) !important;
-        background:
-            radial-gradient(circle at top left, rgba(197, 155, 39, 0.10), transparent 34%),
-            radial-gradient(circle at top right, rgba(19, 62, 135, 0.08), transparent 30%),
-            linear-gradient(180deg, #ffffff 0%, #f8f9fc 100%);
+        border-color: #CBD5E1 !important;
+        background: #FFFFFF;
     }
     .start-exam-hero {
         flex: 0 0 auto;

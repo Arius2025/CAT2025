@@ -139,7 +139,7 @@ class FiguralController extends Controller
     public function generateBatch(Request $request, FiguralGeneratorService $generator)
     {
         $validated = $request->validate([
-            'pattern_type' => 'required|in:mixed,serial_rotasi,ketidaksamaan,analogi_figural,pencerminan',
+            'pattern_type' => 'required|in:mixed,penalaran_matriks,serial_rotasi,analogi_figural,ketidaksamaan,pencerminan',
             'count'        => 'required|integer|min:1|max:30',
             'exam_mode_id' => 'nullable|integer|exists:exam_modes,id',
         ]);

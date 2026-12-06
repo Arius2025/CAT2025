@@ -2,9 +2,9 @@
     <div class="rank-hero p-4 p-md-5 mb-4">
         <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start gap-4">
             <div>
-                <div class="apple-kicker">Ranking</div>
-                <h2 class="apple-title mb-2">Ranking Simulasi Ujian</h2>
-                <div class="apple-subtitle">Sekarang ranking sudah siap mengikuti mode ujian baru. Filter mode, paket, dan pencarian peserta bergerak langsung tanpa refresh halaman.</div>
+                <div class="apple-kicker">Evaluasi Peringkat</div>
+                <h2 class="apple-title mb-2">Ranking Simulasi Peserta</h2>
+                <div class="apple-subtitle">Urutan perolehan skor tertinggi berdasarkan mode seleksi, paket ujian, dan pemenuhan nilai ambang batas resmi BKN.</div>
             </div>
             <div class="d-flex flex-wrap gap-3 w-100 w-lg-auto">
                 <div class="rank-summary">
@@ -144,11 +144,11 @@
                         $scoreMeta = $this->scoreMeta($p);
                         $display = $this->displayMeta($p);
                     @endphp
-                    <div class="rank-card apple-glass apple-glass-card p-3 rank-card-item">
-                        <div class="d-flex align-items-start justify-content-between gap-3">
-                            <div style="min-width: 0;">
-                                <div class="fw-800" style="font-size: 1.04rem;">{{ $p->nama_peserta }}</div>
-                                <div class="d-flex flex-wrap gap-2 mt-2">
+                    <div class="rank-card apple-glass apple-glass-card p-3 rank-card-item" style="overflow: hidden;">
+                        <div class="d-flex flex-wrap align-items-start justify-content-between gap-2">
+                            <div style="min-width: 0; flex: 1 1 180px;">
+                                <div class="fw-800 text-break" style="font-size: 1.02rem;">{{ $p->nama_peserta }}</div>
+                                <div class="d-flex flex-wrap gap-1 mt-2">
                                     <span class="mode-badge-strong {{ $display['is_farmasi'] ? 'farmasi-mode-badge' : '' }}">{{ $display['mode_name'] }}</span>
                                     <span class="apple-pill muted">Paket {{ $p->paket }}</span>
                                     @if($display['sub_name'])
@@ -157,7 +157,7 @@
                                 </div>
                                 <div class="apple-hint mt-2">{{ optional($p->updated_at)->format('d/m/Y H:i') }}</div>
                             </div>
-                            <div class="text-end d-flex flex-column gap-2 align-items-end">
+                            <div class="d-flex flex-wrap gap-1 align-items-center">
                                 <span class="apple-pill total">#{{ $key + 1 }} • {{ $p->total_skor }}</span>
                                 <span class="apple-pill {{ $scoreMeta['passed'] ? 'success' : 'danger' }}">{{ $scoreMeta['status'] }}</span>
                             </div>

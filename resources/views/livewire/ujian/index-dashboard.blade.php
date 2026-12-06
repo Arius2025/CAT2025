@@ -1,437 +1,527 @@
 @push('styles')
 <style>
-    /* Human-Crafted Institutional Palette (CAT ASN & KORPRI Standard) */
+    /* Civic Institutional Design System — CAT SSCASN 2027 (Zero-Slop, Zero-Overflow Mobile-First) */
     :root {
-        --dash-navy: #0B2545;
-        --dash-navy-light: #133E87;
-        --dash-gold: #C59B27;
-        --dash-gold-hover: #b0881e;
-        --dash-amber: #D97706;
-        --dash-surface: #FFFFFF;
-        --dash-surface-soft: #F8FAFC;
-        --dash-border: rgba(11, 37, 69, 0.08);
-        --dash-border-gold: rgba(197, 155, 39, 0.28);
-        --dash-shadow: 0 4px 20px -2px rgba(11, 37, 69, 0.06), 0 2px 6px -1px rgba(11, 37, 69, 0.03);
-        --dash-shadow-lg: 0 12px 32px -4px rgba(11, 37, 69, 0.08), 0 4px 12px -2px rgba(11, 37, 69, 0.04);
+        --civic-navy: #0F2942;
+        --civic-navy-2: #1E3A5F;
+        --civic-blue: #1D4ED8;
+        --civic-ink: #0F172A;
+        --civic-muted: #475569;
+        --civic-gold: #B45309;
+        --civic-gold-soft: rgba(180, 83, 9, 0.10);
+        --civic-surface: #FFFFFF;
+        --civic-surface-alt: #F8FAFC;
+        --civic-border: #DCE3EC;
+        --civic-border-strong: #CBD5E1;
+        --civic-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
     }
 
-    [data-bs-theme="dark"] {
-        --dash-navy: #0f172a;
-        --dash-navy-light: #1e293b;
-        --dash-surface: #0f172a;
-        --dash-surface-soft: #1e293b;
-        --dash-border: rgba(255, 255, 255, 0.10);
-        --dash-border-gold: rgba(197, 155, 39, 0.35);
-        --dash-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-        --dash-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+    body[data-bs-theme="dark"],
+    body[data-theme="dark"] {
+        --civic-navy: #0D1829;
+        --civic-navy-2: #16263F;
+        --civic-blue: #3B82F6;
+        --civic-ink: #F8FAFC;
+        --civic-muted: #94A3B8;
+        --civic-gold: #F59E0B;
+        --civic-gold-soft: rgba(245, 158, 11, 0.14);
+        --civic-surface: #111827;
+        --civic-surface-alt: #1E293B;
+        --civic-border: #263348;
+        --civic-border-strong: #334155;
+        --civic-shadow: 0 2px 10px rgba(0, 0, 0, 0.30);
     }
 
-    /* Page Layout */
-    .dashboard-shell {
-        padding-top: 1.25rem;
-        padding-bottom: 3.5rem;
+    .cat-dash {
+        padding-top: 1rem;
+        padding-bottom: 2.5rem;
+        max-width: 1200px;
     }
 
-    /* Executive Hero Card */
-    .exec-hero {
-        border-radius: 24px;
-        background: linear-gradient(135deg, #0B2545 0%, #133E87 100%);
-        color: #ffffff;
-        padding: 36px 32px;
-        margin-bottom: 28px;
-        box-shadow: 0 16px 36px -6px rgba(11, 37, 69, 0.25);
-        border: 1px solid rgba(197, 155, 39, 0.35);
-        position: relative;
+    /* 1. Command Header Banner (Matte Navy, No Radial Orbs) */
+    .cat-command-hero {
+        background: #0F2942;
+        color: #FFFFFF;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        padding: 1.5rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .cat-hero-heading {
+        font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+        color: #FFFFFF;
+        margin: 0 0 0.5rem;
+    }
+
+    .cat-hero-lead {
+        font-size: 0.90rem;
+        line-height: 1.6;
+        color: #CBD5E1;
+        max-width: 60ch;
+        margin: 0 0 1rem;
+    }
+
+    .cat-pg-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem 1rem;
+        padding: 0.65rem 0.9rem;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        margin-bottom: 1.15rem;
+        font-size: 0.78rem;
+        color: #E2E8F0;
+    }
+
+    .cat-pg-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-family: 'JetBrains Mono', monospace;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .cat-pg-item strong {
+        color: #FDE047;
+        font-weight: 700;
+    }
+
+    .btn-cat-primary {
+        background-color: #1D4ED8;
+        color: #FFFFFF !important;
+        border: 1px solid #2563EB;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.90rem;
+        min-height: 44px;
+        padding: 0.55rem 1.15rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+    }
+    .btn-cat-primary:hover {
+        background-color: #1E40AF;
+        color: #FFFFFF !important;
+    }
+
+    .btn-cat-ghost {
+        background-color: rgba(255, 255, 255, 0.10);
+        color: #FFFFFF !important;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        min-height: 44px;
+        padding: 0.55rem 1rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+    }
+    .btn-cat-ghost:hover {
+        background-color: rgba(255, 255, 255, 0.18);
+        color: #FFFFFF !important;
+    }
+
+    .cat-telemetry-box {
+        background: rgba(9, 20, 36, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 12px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cat-telemetry-cell {
+        padding: 0.95rem 1rem;
+        border-right: 1px solid rgba(255, 255, 255, 0.10);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+        text-decoration: none;
+        color: inherit;
+        min-width: 0;
+    }
+    .cat-telemetry-cell:nth-child(2n) { border-right: none; }
+    .cat-telemetry-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+    .cat-telemetry-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #CBD5E1;
+        margin-bottom: 0.25rem;
+    }
+
+    .cat-telemetry-val {
+        font-family: 'JetBrains Mono', monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+        font-weight: 800;
+        color: #FFFFFF;
+        line-height: 1.15;
+    }
+
+    /* Panels & Cards */
+    .cat-panel {
+        background: var(--civic-surface);
+        border: 1px solid var(--civic-border);
+        border-radius: 14px;
+        padding: 1.25rem;
+        box-shadow: var(--civic-shadow);
+        max-width: 100%;
         overflow: hidden;
     }
 
-    .exec-hero-badge {
-        display: inline-flex;
+    .cat-panel-head {
+        display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
-        padding: 6px 14px;
-        border-radius: 999px;
-        background: rgba(197, 155, 39, 0.20);
-        border: 1px solid rgba(197, 155, 39, 0.45);
-        color: #FBBF24;
-        font-size: 0.74rem;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .cat-panel-title {
+        font-size: 1.02rem;
         font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        margin-bottom: 14px;
+        color: var(--civic-ink);
+        margin: 0;
     }
 
-    .exec-hero-title {
-        font-size: clamp(1.45rem, 3.2vw, 2.15rem);
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        line-height: 1.2;
-        margin-bottom: 10px;
-        color: #ffffff;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+    .cat-panel-meta {
+        font-size: 0.76rem;
+        color: var(--civic-muted);
     }
 
-    .exec-hero-subtitle {
-        font-size: 0.98rem;
-        color: rgba(255, 255, 255, 0.85);
-        line-height: 1.6;
-        max-width: 580px;
-        margin-bottom: 24px;
-    }
-
-    /* Primary CTA Button */
-    .btn-exec-primary {
-        background: linear-gradient(135deg, #C59B27 0%, #D97706 100%);
-        color: #ffffff !important;
-        border: 1px solid rgba(255, 255, 255, 0.25);
+    /* Active Session Banner */
+    .cat-active-strip {
+        background: var(--civic-surface);
+        border: 1.5px solid var(--civic-gold);
         border-radius: 14px;
-        font-weight: 800;
-        font-size: 0.95rem;
-        padding: 12px 24px;
-        display: inline-flex;
+        padding: 1rem 1.15rem;
+        margin-bottom: 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 10px;
-        transition: all 0.2s ease;
-        box-shadow: 0 6px 18px rgba(197, 155, 39, 0.35);
-        text-decoration: none;
-    }
-    .btn-exec-primary:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 24px rgba(197, 155, 39, 0.45);
-        color: #ffffff !important;
+        justify-content: space-between;
+        gap: 0.85rem;
     }
 
-    .btn-exec-secondary {
-        background: rgba(255, 255, 255, 0.12);
-        color: #ffffff !important;
-        border: 1px solid rgba(255, 255, 255, 0.25);
+    /* SSCASN 2027 Unified Track Section */
+    .sscasn-track-card {
+        background: var(--civic-surface);
+        border: 1.5px solid var(--civic-border-strong);
         border-radius: 14px;
-        font-weight: 700;
-        font-size: 0.95rem;
-        padding: 12px 22px;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        transition: all 0.2s ease;
-        text-decoration: none;
-        backdrop-filter: blur(8px);
-    }
-    .btn-exec-secondary:hover {
-        background: rgba(255, 255, 255, 0.20);
-        color: #ffffff !important;
-        transform: translateY(-2px);
+        padding: 1.25rem;
+        margin-bottom: 1.25rem;
+        box-shadow: var(--civic-shadow);
     }
 
-    /* KPI Mini Cards inside Hero */
-    .exec-stat-card {
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 16px;
-        padding: 16px 18px;
-        transition: transform 0.2s ease, background 0.2s ease;
-        backdrop-filter: blur(10px);
-        height: 100%;
-    }
-    .exec-stat-card:hover {
-        background: rgba(255, 255, 255, 0.14);
-        transform: translateY(-2px);
-    }
-    .exec-stat-label {
-        font-size: 0.72rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: rgba(255, 255, 255, 0.75);
-        margin-bottom: 4px;
-    }
-    .exec-stat-value {
-        font-size: clamp(1.25rem, 2.5vw, 1.65rem);
-        font-weight: 900;
-        letter-spacing: -0.02em;
-        color: #ffffff;
-        line-height: 1.1;
+    .sscasn-active-banner {
+        padding: 1rem;
+        border-radius: 12px;
+        background: var(--civic-surface-alt);
+        border: 1px solid var(--civic-border);
     }
 
-    /* General Card Component */
-    .human-card {
-        background: var(--card-bg, #ffffff);
-        border: 1px solid var(--dash-border);
-        border-radius: 20px;
-        padding: 24px;
-        margin-bottom: 24px;
-        box-shadow: var(--dash-shadow);
-    }
-    [data-bs-theme="light"] .human-card {
-        border-color: rgba(11, 37, 69, 0.08);
-    }
-    [data-bs-theme="dark"] .human-card {
-        background: #1e293b;
-        border-color: rgba(255, 255, 255, 0.08);
+    .sscasn-catalog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 0.85rem;
     }
 
-    .human-card-header {
+    .sscasn-item-card {
+        padding: 1rem;
+        border-radius: 12px;
+        background: var(--civic-surface-alt);
+        border: 1px solid var(--civic-border);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.75rem;
+        min-width: 0;
+    }
+    .sscasn-item-card.is-selected {
+        border: 2px solid var(--civic-blue);
+        background: rgba(29, 78, 216, 0.04);
+    }
+
+    /* Ledger Items (STRICT ZERO-OVERFLOW ARCHITECTURE) */
+    .cat-ledger-item {
+        padding: 0.95rem 1rem;
+        border-radius: 12px;
+        background: var(--civic-surface-alt);
+        border: 1px solid var(--civic-border);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 20px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid rgba(197, 155, 39, 0.12);
+        gap: 0.85rem;
+        max-width: 100%;
+        overflow: hidden;
     }
 
-    .human-card-title {
-        font-size: 1.15rem;
-        font-weight: 800;
-        color: var(--text-primary);
-        margin: 0;
+    .cat-ledger-info {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .cat-ledger-actions {
+        flex: 0 0 auto;
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 0.5rem;
     }
 
-    /* Active Exam Priority Card */
-    .active-session-banner {
-        background: linear-gradient(135deg, rgba(11, 37, 69, 0.03) 0%, rgba(197, 155, 39, 0.06) 100%);
-        border: 1px solid var(--dash-border-gold);
-        border-left: 5px solid #C59B27;
-        border-radius: 18px;
-        padding: 20px 24px;
-        margin-bottom: 24px;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-    }
-    @media (min-width: 768px) {
-        .active-session-banner {
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-        }
-    }
-
-    /* Navigation Grid Tiles (Fluid Auto-fill) */
-    .quick-tools-grid {
+    /* Feature & Utility Links */
+    .cat-feature-pair {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
-        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 0.85rem;
     }
 
-    .tool-tile {
-        background: var(--dash-surface-soft);
-        border: 1px solid var(--dash-border);
-        border-radius: 16px;
-        padding: 16px;
+    .cat-feature-card {
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        text-decoration: none;
-        color: var(--text-primary);
-        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-                    border-color 0.2s ease,
-                    color 0.2s ease;
-    }
-    .tool-tile:hover {
-        transform: translateY(-3px);
-        border-color: rgba(197, 155, 39, 0.45);
-        box-shadow: 0 10px 24px -4px rgba(11, 37, 69, 0.08);
-        color: var(--dash-navy-light);
-    }
-    .tool-tile-icon {
-        width: 40px;
-        height: 40px;
+        gap: 0.6rem;
+        padding: 1rem;
         border-radius: 12px;
-        background: rgba(19, 62, 135, 0.08);
-        color: var(--dash-navy-light);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.1rem;
+        background: var(--civic-surface-alt);
+        border: 1px solid var(--civic-border);
+        text-decoration: none;
+        color: var(--civic-ink);
+        transition: border-color 0.15s ease;
+        min-width: 0;
     }
-    [data-bs-theme="dark"] .tool-tile-icon {
-        background: rgba(255, 255, 255, 0.08);
-        color: #FBBF24;
-    }
-
-    /* Bank Soal Tracker */
-    .tracker-card {
-        border-radius: 16px;
-        padding: 16px 18px;
-        background: var(--dash-surface-soft);
-        border: 1px solid var(--dash-border);
-        height: 100%;
-    }
-    .tracker-bar {
-        height: 8px;
-        border-radius: 999px;
-        background: rgba(0, 0, 0, 0.06);
-        overflow: hidden;
-        margin: 10px 0 6px;
-    }
-    [data-bs-theme="dark"] .tracker-bar {
-        background: rgba(255, 255, 255, 0.08);
-    }
-    .tracker-fill {
-        height: 100%;
-        border-radius: 999px;
-        background: linear-gradient(90deg, #133E87 0%, #C59B27 100%);
+    .cat-feature-card:hover {
+        border-color: var(--civic-blue);
+        color: var(--civic-ink);
     }
 
-    /* Data Table & Mobile List */
-    .data-table-container {
-        border-radius: 16px;
-        border: 1px solid var(--dash-border);
-        overflow: hidden;
-    }
-    .human-table th {
-        background: rgba(11, 37, 69, 0.04);
-        color: var(--text-secondary);
-        font-weight: 800;
-        font-size: 0.74rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        padding: 14px 18px;
-        border: none;
-    }
-    [data-bs-theme="dark"] .human-table th {
-        background: rgba(255, 255, 255, 0.04);
-    }
-    .human-table td {
-        padding: 16px 18px;
-        vertical-align: middle;
-        border-color: var(--dash-border);
-        color: var(--text-primary);
-    }
-
-    .badge-mode {
-        padding: 4px 10px;
+    .cat-feature-icon {
+        width: 36px;
+        height: 36px;
         border-radius: 8px;
-        font-weight: 700;
-        font-size: 0.76rem;
+        background: var(--civic-navy);
+        color: #FFFFFF;
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        justify-content: center;
+        font-size: 0.92rem;
     }
-    .badge-mode-skd {
-        background: rgba(19, 62, 135, 0.10);
-        color: #133E87;
-        border: 1px solid rgba(19, 62, 135, 0.20);
-    }
-    .badge-mode-skb {
-        background: rgba(197, 155, 39, 0.12);
-        color: #C59B27;
-        border: 1px solid rgba(197, 155, 39, 0.25);
-    }
-    .badge-mode-pppk {
-        background: rgba(16, 185, 129, 0.12);
-        color: #059669;
-        border: 1px solid rgba(16, 185, 129, 0.25);
-    }
-    [data-bs-theme="dark"] .badge-mode-skd { color: #60A5FA; }
-    [data-bs-theme="dark"] .badge-mode-skb { color: #FBBF24; }
-    [data-bs-theme="dark"] .badge-mode-pppk { color: #34D399; }
 
-    @media (max-width: 767px) {
-        .exec-hero {
-            padding: 24px 20px;
-            border-radius: 20px;
+    .cat-utility-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+    }
+
+    .cat-utility-link {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        min-height: 44px;
+        padding: 0.55rem 0.8rem;
+        border-radius: 10px;
+        border: 1px solid var(--civic-border);
+        background: var(--civic-surface);
+        color: var(--civic-ink);
+        text-decoration: none;
+        font-size: 0.84rem;
+        font-weight: 700;
+        min-width: 0;
+    }
+    .cat-utility-link span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .cat-utility-link:hover {
+        border-color: var(--civic-border-strong);
+        background: var(--civic-surface-alt);
+        color: var(--civic-ink);
+    }
+
+    /* Bank Soal Meters */
+    .cat-meter-row {
+        padding: 0.75rem 0.9rem;
+        border-radius: 10px;
+        background: var(--civic-surface-alt);
+        border: 1px solid var(--civic-border);
+    }
+    .cat-meter-track {
+        height: 7px;
+        border-radius: 999px;
+        background: var(--civic-border);
+        overflow: hidden;
+        margin: 0.45rem 0;
+    }
+    .cat-meter-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: var(--civic-blue);
+    }
+
+    .cat-mode-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.18rem 0.5rem;
+        border-radius: 6px;
+        font-size: 0.70rem;
+        font-weight: 800;
+        border: 1px solid transparent;
+    }
+    .cat-mode-skd { background: rgba(29, 78, 216, 0.10); color: #1D4ED8; border-color: rgba(29, 78, 216, 0.24); }
+    .cat-mode-skb { background: rgba(180, 83, 9, 0.12); color: #B45309; border-color: rgba(180, 83, 9, 0.28); }
+    .cat-mode-pppk { background: rgba(5, 150, 105, 0.12); color: #059669; border-color: rgba(5, 150, 105, 0.26); }
+
+    body[data-bs-theme="dark"] .cat-mode-skd,
+    body[data-theme="dark"] .cat-mode-skd { background: rgba(96, 165, 250, 0.15); color: #93C5FD; border-color: rgba(96, 165, 250, 0.30); }
+    body[data-bs-theme="dark"] .cat-mode-skb,
+    body[data-theme="dark"] .cat-mode-skb { background: rgba(251, 191, 36, 0.15); color: #FDE047; border-color: rgba(251, 191, 36, 0.30); }
+    body[data-bs-theme="dark"] .cat-mode-pppk,
+    body[data-theme="dark"] .cat-mode-pppk { background: rgba(52, 211, 153, 0.15); color: #6EE7B7; border-color: rgba(52, 211, 153, 0.30); }
+
+    .cat-empty-box {
+        padding: 1.5rem 1rem;
+        text-align: center;
+        border-radius: 12px;
+        border: 1px dashed var(--civic-border-strong);
+        background: var(--civic-surface-alt);
+        color: var(--civic-muted);
+    }
+
+    /* Mobile Strict Layout (< 576px: Stack Ledger Cards So Zero Buttons Overflow!) */
+    @media (max-width: 575.98px) {
+        .cat-dash { padding-top: 0.75rem; }
+        .cat-command-hero { padding: 1.15rem; }
+        .cat-panel, .sscasn-track-card { padding: 1rem; }
+        .cat-ledger-item {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.75rem;
         }
-        .exec-hero-title {
-            font-size: 1.6rem;
+        .cat-ledger-actions {
+            width: 100%;
+            justify-content: stretch;
         }
-        .human-card {
-            padding: 18px;
-            border-radius: 18px;
+        .cat-ledger-actions > a,
+        .cat-ledger-actions > button {
+            flex: 1 1 auto;
+            justify-content: center;
+            text-align: center;
+        }
+        .cat-utility-list {
+            grid-template-columns: 1fr;
+        }
+        .sscasn-catalog-grid {
+            grid-template-columns: 1fr;
         }
     }
 </style>
 @endpush
 
-<div class="container dashboard-shell">
+@php
+    $sscasnRows = collect($sscasnCatalog ?? \App\Services\SscasnFormasiService::catalog());
+    $activeTarget = $userTargetFormasi ?? \App\Services\SscasnFormasiService::resolveUserTarget(auth()->user());
+@endphp
+
+<div class="container cat-dash">
+    {{-- Flash Alerts --}}
+    @if(session('success'))
+        <div class="alert alert-success border-0 rounded-3 py-2 px-3 mb-3 small">
+            <i class="fas fa-circle-check me-1"></i> {{ session('success') }}
+        </div>
+    @endif
+    @if(session('error'))
+        <div class="alert alert-danger border-0 rounded-3 py-2 px-3 mb-3 small">
+            <i class="fas fa-circle-exclamation me-1"></i> {{ session('error') }}
+        </div>
+    @endif
+
     {{-- Alert Master Admin (Jika ada persetujuan user pending) --}}
     @if(auth()->user()?->isMasterAdmin() && (int) ($masterAdminAlerts['pending_users'] ?? 0) > 0)
-        <div class="alert border-0 mb-4 d-flex align-items-center justify-content-between p-3 rounded-4" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.25) !important;">
-            <div class="d-flex align-items-center gap-3">
-                <div class="p-2 rounded-3 bg-warning text-dark"><i class="fas fa-user-clock"></i></div>
-                <div>
-                    <strong style="color: var(--text-primary);">Terdapat {{ (int) ($masterAdminAlerts['pending_users'] ?? 0) }} pendaftaran akun menunggu verifikasi</strong>
-                    <div class="small text-secondary">Buka modul Akses Pengguna untuk mengonfirmasi akun baru.</div>
+        <div class="cat-active-strip" role="status">
+            <div class="d-flex align-items-center gap-3 min-w-0">
+                <div class="cat-feature-icon flex-shrink-0" aria-hidden="true"><i class="fas fa-user-clock"></i></div>
+                <div class="min-w-0">
+                    <div class="fw-bold" style="color: var(--civic-ink);">
+                        {{ (int) ($masterAdminAlerts['pending_users'] ?? 0) }} pendaftaran akun menunggu persetujuan
+                    </div>
+                    <div class="small" style="color: var(--civic-muted);">
+                        Aktifkan akun peserta melalui halaman Pengguna.
+                    </div>
                 </div>
             </div>
-            <a href="{{ route('admin.user-access.index', ['status' => 'pending']) }}" class="btn btn-sm btn-warning fw-bold px-3 py-2 rounded-pill">
+            <a href="{{ route('admin.user-access.index', ['status' => 'pending']) }}" class="btn-cat-primary">
                 Tinjau Akun
             </a>
         </div>
     @endif
 
-    {{-- Executive Welcome Hero --}}
-    <div class="exec-hero">
-        <div class="row align-items-center g-4">
+    {{-- 1. Command Header --}}
+    <section class="cat-command-hero" aria-label="Ringkasan kesiapan ujian">
+        <div class="row align-items-center g-3 g-lg-4">
             <div class="col-lg-7">
-                <div class="exec-hero-badge">
-                    <i class="fas fa-shield-halved"></i> Standar Kisi-Kisi CASN 2027 (KemenPAN-RB & BKN)
-                </div>
-                <h1 class="exec-hero-title">
-                    Selamat Datang, {{ Auth::user()->name }}!
+                <h1 class="cat-hero-heading">
+                    {{ Auth::user()->name }}
                 </h1>
-                <p class="exec-hero-subtitle">
-                    Tingkatkan kesiapan seleksi CASN 2027 Anda melalui bank soal terstandar kisi-kisi resmi BKN. Mengadopsi penalaran HOTS studi kasus untuk TWK &amp; TIU serta Situational Judgment Test (SJT) pembobotan 1-5 untuk TKP.
+                <p class="cat-hero-lead">
+                    Portal Simulasi Satu Jalur SSCASN 2027 (KepmenPAN-RB No. 674/2026): pilih formasi jabatan tujuan Anda, pantau target skor aman perankingan, dan jalankan simulasi SKD, SKB, maupun PPPK secara terarah.
                 </p>
 
-                <div class="d-flex flex-wrap gap-2 mb-4">
-                    <span class="badge px-3 py-2 rounded-pill font-monospace" style="background: rgba(16, 185, 129, 0.20); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); font-size: 0.78rem;">
-                        <i class="fas fa-circle-check me-1"></i> TWK: HOTS (PG 65)
-                    </span>
-                    <span class="badge px-3 py-2 rounded-pill font-monospace" style="background: rgba(59, 130, 246, 0.20); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); font-size: 0.78rem;">
-                        <i class="fas fa-circle-check me-1"></i> TIU: PG 80
-                    </span>
-                    <span class="badge px-3 py-2 rounded-pill font-monospace" style="background: rgba(245, 158, 11, 0.20); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); font-size: 0.78rem;">
-                        <i class="fas fa-circle-check me-1"></i> TKP: SJT Bobot 1-5 (PG 166)
-                    </span>
+                <div class="cat-pg-strip" aria-label="Ambang batas nilai SKD resmi">
+                    <span class="cat-pg-item">TWK 30 <strong>PG 65</strong></span>
+                    <span class="cat-pg-item">TIU 35 <strong>PG 80</strong></span>
+                    <span class="cat-pg-item">TKP 45 <strong>PG 166</strong></span>
+                    <span class="cat-pg-item">Waktu <strong>100m</strong></span>
                 </div>
 
-                <div class="d-flex flex-wrap align-items-center gap-3">
-                    <button class="btn-exec-primary" type="button" data-bs-toggle="modal" data-bs-target="#modalMulai">
-                        <i class="fas fa-play"></i> Mulai Ujian Baru
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <button class="btn-cat-primary" type="button" data-bs-toggle="modal" data-bs-target="#modalMulai">
+                        <i class="fas fa-play" aria-hidden="true"></i>
+                        <span>Mulai Simulasi CAT</span>
                     </button>
-                    <a href="{{ route('analysis.index') }}" class="btn-exec-secondary">
-                        <i class="fas fa-chart-pie"></i> Evaluasi Belajar
+                    <a href="#jalur-sscasn" class="btn-cat-ghost">
+                        <i class="fas fa-briefcase" aria-hidden="true"></i>
+                        <span>{{ $activeTarget ? 'Target Formasi Saya' : 'Pilih Formasi SSCASN 2027' }}</span>
                     </a>
                 </div>
             </div>
 
-            {{-- 4 Kolom KPI Ringkasan Peserta --}}
             <div class="col-lg-5">
-                <div class="row g-3">
-                    <div class="col-6">
-                        <div class="exec-stat-card">
-                            <div class="exec-stat-label">Soal Diselesaikan</div>
-                            <div class="exec-stat-value">{{ number_format($stats['total_soal_selesai']) }}</div>
-                        </div>
+                <div class="cat-telemetry-box">
+                    <div class="cat-telemetry-cell">
+                        <div class="cat-telemetry-label">Soal Diselesaikan</div>
+                        <div class="cat-telemetry-val">{{ number_format($stats['total_soal_selesai']) }}</div>
                     </div>
-                    <div class="col-6">
-                        <div class="exec-stat-card">
-                            <div class="exec-stat-label">Skor Tertinggi</div>
-                            <div class="exec-stat-value">{{ $stats['skor_tertinggi'] }}</div>
-                        </div>
+                    <div class="cat-telemetry-cell">
+                        <div class="cat-telemetry-label">Skor Tertinggi</div>
+                        <div class="cat-telemetry-val">{{ $stats['skor_tertinggi'] }}</div>
                     </div>
-                    <div class="col-6">
-                        <a href="{{ route('bookmark.index') }}" class="exec-stat-card d-block text-decoration-none">
-                            <div class="exec-stat-label">Soal Disimpan</div>
-                            <div class="exec-stat-value">{{ number_format($stats['bookmark_count'] ?? 0) }}</div>
-                        </a>
-                    </div>
-                    <div class="col-6">
-                        <div class="exec-stat-card">
-                            <div class="exec-stat-label">Rata-rata Skor</div>
-                            <div class="exec-stat-value">{{ $stats['rata_rata'] }}</div>
-                        </div>
+                    <a href="{{ route('bookmark.index') }}" class="cat-telemetry-cell">
+                        <div class="cat-telemetry-label">Soal Disimpan</div>
+                        <div class="cat-telemetry-val">{{ number_format($stats['bookmark_count'] ?? 0) }}</div>
+                    </a>
+                    <div class="cat-telemetry-cell">
+                        <div class="cat-telemetry-label">Rata-rata Skor</div>
+                        <div class="cat-telemetry-val">{{ $stats['rata_rata'] }}</div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    {{-- Banner Sesi Ujian Aktif (Prioritas Tinggi jika ada sesi berjalan) --}}
+    {{-- 2. Priority Active Session Strip (Jika Ada Ujian Belum Selesai) --}}
     @php
         $activeExam = $progresUjian->first();
     @endphp
@@ -439,301 +529,410 @@
         @php
             $mins = floor($activeExam->sisa_waktu / 60);
             $secs = $activeExam->sisa_waktu % 60;
-            $modeName = (\Illuminate\Support\Facades\Schema::hasColumn('ujians', 'exam_mode_id') && $activeExam->examMode) ? $activeExam->examMode->name : 'Mode default';
+            $modeName = (\Illuminate\Support\Facades\Schema::hasColumn('ujians', 'exam_mode_id') && $activeExam->examMode) ? $activeExam->examMode->name : 'SKD';
             $subName = (\Illuminate\Support\Facades\Schema::hasColumn('ujians', 'sub_category_id') && $activeExam->subCategory) ? $activeExam->subCategory->name : null;
         @endphp
-        <div class="active-session-banner">
-            <div class="d-flex align-items-start gap-3">
-                <div class="p-3 rounded-4 bg-warning bg-opacity-20 text-warning d-none d-sm-block">
-                    <i class="fas fa-hourglass-half fa-2x"></i>
-                </div>
-                <div>
-                    <span class="badge bg-warning text-dark fw-bold mb-1">SESI SEDANG BERLANGSUNG</span>
-                    <h3 class="h5 fw-bold mb-1" style="color: var(--text-primary);">
-                        Paket {{ $activeExam->paket }} ({{ $modeName }}{{ $subName ? ' - ' . $subName : '' }})
-                    </h3>
-                    <div class="small text-secondary font-monospace">
-                        <i class="far fa-clock me-1"></i> Sisa Waktu Pengerjaan: <strong class="text-danger">{{ $mins }} Menit {{ $secs }} Detik</strong>
-                    </div>
+        <section class="cat-active-strip" aria-label="Sesi ujian sedang berjalan">
+            <div class="min-w-0">
+                <span class="badge bg-warning text-dark mb-1">SESI BERJALAN</span>
+                <h2 class="h6 fw-bold mb-1" style="color: var(--civic-ink);">
+                    Paket {{ $activeExam->paket }} · {{ $modeName }}{{ $subName ? ' (' . $subName . ')' : '' }}
+                </h2>
+                <div class="small font-monospace tabular-nums" style="color: var(--civic-muted);">
+                    Sisa waktu: <strong class="text-danger">{{ $mins }}m {{ $secs }}d</strong>
                 </div>
             </div>
-            <div class="d-flex align-items-center gap-2 mt-2 mt-md-0">
-                <a href="{{ route('ujian.show', $activeExam->id) }}" class="btn-exec-primary py-2 px-4 fs-6">
-                    <i class="fas fa-arrow-right"></i> Lanjutkan Sesi
+            <div class="d-flex align-items-center gap-2 w-100 w-sm-auto" style="max-width: 100%;">
+                <a href="{{ route('ujian.show', $activeExam->id) }}" class="btn-cat-primary flex-grow-1 flex-sm-grow-0">
+                    <span>Lanjutkan Ujian</span>
                 </a>
-                <form action="{{ route('ujian.destroy', $activeExam->id) }}" method="POST" class="m-0" onsubmit="return confirm('Apakah Anda yakin ingin membatalkan dan menghapus sesi ini?')">
+                <form action="{{ route('ujian.destroy', $activeExam->id) }}" method="POST" class="m-0" onsubmit="return confirm('Batalkan dan hapus sesi aktif ini?')">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="btn btn-outline-danger p-2 rounded-3" title="Hapus sesi aktif" style="width: 44px; height: 44px;">
-                        <i class="fas fa-trash"></i>
+                    <button type="submit" class="btn btn-outline-danger" aria-label="Hapus sesi aktif" title="Hapus sesi aktif" style="min-width: 44px; min-height: 44px; border-radius: 10px;">
+                        <i class="fas fa-trash" aria-hidden="true"></i>
                     </button>
                 </form>
             </div>
-        </div>
+        </section>
     @endif
 
-    {{-- Akses Cepat Fitur Peserta --}}
-    <div class="human-card">
-        <div class="human-card-header">
-            <h2 class="human-card-title">
-                <i class="fas fa-compass text-warning"></i> Menu & Fasilitas Belajar
-            </h2>
-            <span class="small text-secondary">Navigasi Terpadu</span>
-        </div>
-        <div class="quick-tools-grid">
-            <a href="{{ route('ujian.dashboard') }}" class="tool-tile">
-                <div class="tool-tile-icon"><i class="fas fa-ranking-star"></i></div>
-                <div class="fw-bold" style="color: var(--text-primary);">Ranking Mandiri</div>
-                <div class="small text-secondary" style="font-size: 0.78rem;">Statistik skor & perkembangan latihan pribadi.</div>
-            </a>
-            <a href="{{ route('ujian.leaderboard') }}" class="tool-tile">
-                <div class="tool-tile-icon"><i class="fas fa-trophy"></i></div>
-                <div class="fw-bold" style="color: var(--text-primary);">Klasemen Nasional</div>
-                <div class="small text-secondary" style="font-size: 0.78rem;">Peringkat perolehan skor terbaik antar peserta.</div>
-            </a>
-            <a href="{{ route('analysis.index') }}" class="tool-tile">
-                <div class="tool-tile-icon"><i class="fas fa-chart-pie"></i></div>
-                <div class="fw-bold" style="color: var(--text-primary);">Analisis Kemampuan</div>
-                <div class="small text-secondary" style="font-size: 0.78rem;">Diagnosis materi kuat dan area perlu perbaikan.</div>
-            </a>
-            <a href="{{ route('coach.index') }}" class="tool-tile">
-                <div class="tool-tile-icon"><i class="fas fa-user-graduate"></i></div>
-                <div class="fw-bold" style="color: var(--text-primary);">Mentor Belajar</div>
-                <div class="small text-secondary" style="font-size: 0.78rem;">Rekomendasi prioritas dan jadwal simulasi harian.</div>
-            </a>
-            <a href="{{ route('bookmark.index') }}" class="tool-tile">
-                <div class="tool-tile-icon"><i class="fas fa-bookmark"></i></div>
-                <div class="fw-bold" style="color: var(--text-primary);">Koleksi Soal Favorit</div>
-                <div class="small text-secondary" style="font-size: 0.78rem;">Butir soal bertanda untuk dipelajari ulang.</div>
-            </a>
-            <a href="{{ route('guide.index') }}" class="tool-tile">
-                <div class="tool-tile-icon"><i class="fas fa-circle-info"></i></div>
-                <div class="fw-bold" style="color: var(--text-primary);">Panduan & Regulasi</div>
-                <div class="small text-secondary" style="font-size: 0.78rem;">Passing grade BKN dan mekanisme CAT ASN.</div>
-            </a>
-        </div>
-    </div>
-
-    {{-- Akses Khusus Pengelola / Admin (Hanya tampil jika user punya hak) --}}
-    @if(auth()->user()?->isMasterAdmin() || auth()->user()?->role === 'admin' || auth()->user()?->menuAllowed('admin_bank'))
-    <div class="human-card" style="border-left: 4px solid #133E87;">
-        <div class="human-card-header">
-            <h2 class="human-card-title">
-                <i class="fas fa-screwdriver-wrench text-primary"></i> Modul Manajemen Administrator
-            </h2>
-            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-3 py-1 rounded-pill font-monospace">
-                PANEL ADMIN
-            </span>
-        </div>
-        <div class="quick-tools-grid">
-            <a href="{{ route('admin.soal.index') }}" class="tool-tile">
-                <div class="tool-tile-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
-                <div class="fw-bold" style="color: var(--text-primary);">Generator Soal AI</div>
-                <div class="small text-secondary" style="font-size: 0.78rem;">Produksi butir soal terstandar kisi-kisi BKN.</div>
-            </a>
-            <a href="{{ route('admin.soal-bank.index') }}" class="tool-tile">
-                <div class="tool-tile-icon"><i class="fas fa-database"></i></div>
-                <div class="fw-bold" style="color: var(--text-primary);">Bank Soal Induk</div>
-                <div class="small text-secondary" style="font-size: 0.78rem;">Katalog soal, penyuntingan kunci, dan taksonomi.</div>
-            </a>
-            <a href="{{ route('admin.audit-soal.index') }}" class="tool-tile">
-                <div class="tool-tile-icon"><i class="fas fa-shield-halved"></i></div>
-                <div class="fw-bold" style="color: var(--text-primary);">Audit Kualitas</div>
-                <div class="small text-secondary" style="font-size: 0.78rem;">Verifikasi akurasi naskah dan telaah AI.</div>
-            </a>
-            <a href="{{ route('admin.exam-structure.index') }}" class="tool-tile">
-                <div class="tool-tile-icon"><i class="fas fa-sitemap"></i></div>
-                <div class="fw-bold" style="color: var(--text-primary);">Struktur Ujian</div>
-                <div class="small text-secondary" style="font-size: 0.78rem;">Konfigurasi mode seleksi dan formasi teknis.</div>
-            </a>
-            <a href="{{ route('admin.user-access.index') }}" class="tool-tile">
-                <div class="tool-tile-icon"><i class="fas fa-users-gear"></i></div>
-                <div class="fw-bold" style="color: var(--text-primary);">Akses Pengguna</div>
-                <div class="small text-secondary" style="font-size: 0.78rem;">Persetujuan registrasi dan pengaturan perizinan.</div>
-            </a>
-            <a href="{{ route('admin.api-tokens.index') }}" class="tool-tile">
-                <div class="tool-tile-icon"><i class="fas fa-key"></i></div>
-                <div class="fw-bold" style="color: var(--text-primary);">Token API</div>
-                <div class="small text-secondary" style="font-size: 0.78rem;">Integrasi autentikasi pengujian aplikasi seluler.</div>
-            </a>
-        </div>
-    </div>
-    @endif
-
-    {{-- Status Rotasi Bank Soal Mandiri --}}
-    @if(isset($bankSoalStats))
-        <div class="human-card">
-            <div class="human-card-header">
-                <div>
-                    <h2 class="human-card-title">
-                        <i class="fas fa-rotate text-info"></i> Ketersediaan Bank Soal Standar CASN 2027 (Anti-Pengulangan)
-                    </h2>
-                    <small class="text-secondary">Sistem memprioritaskan butir soal terverifikasi standar resmi 2027 pada setiap sesi simulasi mandiri.</small>
+    {{-- 3. SATU JALUR FORMASI SSCASN 2027 (Integrated Target + 1-Click SKD/SKB/PPPK Track) --}}
+    <section class="sscasn-track-card" id="jalur-sscasn" aria-label="Jalur Formasi SSCASN 2027">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-primary rounded-2">SSCASN 2027</span>
+                    <h2 class="cat-panel-title">Target Formasi &amp; Simulasi Satu Jalur</h2>
+                </div>
+                <div class="small mt-1" style="color: var(--civic-muted);">
+                    Pilih formasi incaran Anda agar simulasi SKD, SKB Bidang, dan evaluasi skor tersambung otomatis dalam satu jalur.
                 </div>
             </div>
-            <div class="row g-3">
-                @foreach($bankSoalStats as $kat => $s)
+            <button class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#sscasnExplorerCollapse" aria-expanded="{{ $activeTarget ? 'false' : 'true' }}">
+                <i class="fas fa-magnifying-glass me-1"></i> {{ $activeTarget ? 'Ganti / Cari Formasi Lain' : 'Tutup / Buka Daftar Formasi' }}
+            </button>
+        </div>
+
+        @if($activeTarget)
+            @php
+                $isPppkTarget = strtoupper((string) ($activeTarget['jalur'] ?? 'CPNS')) === 'PPPK';
+                $targetSafeScore = (int) ($activeTarget['target_aman_skd'] ?? 415);
+                $userBestScore = (int) ($stats['skor_tertinggi'] ?? 0);
+                $readinessPct = $targetSafeScore > 0 ? min(100, (int) round(($userBestScore / $targetSafeScore) * 100)) : 0;
+                $rasioKeketatan = max(1, (int) round(((int) ($activeTarget['pelamar_est'] ?? 100)) / max(1, (int) ($activeTarget['kuota'] ?? 1))));
+            @endphp
+            <div class="sscasn-active-banner mb-3">
+                <div class="row g-3 align-items-center">
+                    <div class="col-lg-7">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                            <span class="cat-mode-tag {{ $isPppkTarget ? 'cat-mode-pppk' : 'cat-mode-skd' }}">{{ $activeTarget['jalur'] ?? 'CPNS' }} · {{ $activeTarget['jenis_formasi'] ?? 'Umum' }}</span>
+                            <span class="small font-monospace" style="color: var(--civic-muted);">Kuota: <strong>{{ $activeTarget['kuota'] ?? '-' }}</strong> · Est. Keketatan 1:{{ $rasioKeketatan }}</span>
+                        </div>
+                        <h3 class="h5 fw-bold mb-1" style="color: var(--civic-ink);">{{ $activeTarget['jabatan'] }}</h3>
+                        <div class="small fw-semibold mb-2" style="color: var(--civic-muted);">
+                            <i class="fas fa-building me-1"></i> {{ $activeTarget['instansi'] }} · {{ $activeTarget['pendidikan'] }}
+                        </div>
+                        <div class="small mb-2" style="color: var(--civic-muted);">
+                            Estimasi Penghasilan (THP): <strong style="color: var(--civic-ink);">Rp {{ number_format(($activeTarget['gaji_min'] ?? 0) / 1000000, 1, ',', '.') }} jt – Rp {{ number_format(($activeTarget['gaji_max'] ?? 0) / 1000000, 1, ',', '.') }} jt/bln</strong>
+                        </div>
+                        @if(!empty($activeTarget['materi_skb']) && is_array($activeTarget['materi_skb']))
+                            <div class="d-flex flex-wrap gap-1 mt-2">
+                                @foreach($activeTarget['materi_skb'] as $pokok)
+                                    <span class="badge bg-secondary bg-opacity-10 text-secondary border" style="font-weight: 600;">{{ $pokok }}</span>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="p-3 rounded-3 border" style="background: var(--civic-surface); border-color: var(--civic-border) !important;">
+                            <div class="d-flex justify-content-between align-items-center small mb-1">
+                                <span class="fw-bold" style="color: var(--civic-ink);">Kesiapan Skor vs Target Aman</span>
+                                <span class="font-monospace fw-bold tabular-nums" style="color: var(--civic-blue);">{{ $userBestScore }} / {{ $targetSafeScore }}</span>
+                            </div>
+                            <div class="cat-meter-track">
+                                <div class="cat-meter-fill" style="width: {{ $readinessPct }}%;"></div>
+                            </div>
+                            <div class="small mb-3" style="color: var(--civic-muted); font-size: 0.76rem;">
+                                {{ $userBestScore >= $targetSafeScore ? 'Skor tertinggi Anda sudah berada di zona aman perankingan formasi ini.' : 'Tingkatkan latihan agar menembus batas aman lolos perankingan 3x kuota.' }}
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                @if($isPppkTarget)
+                                    <form action="{{ route('sscasn.target.start') }}" method="POST" class="m-0">
+                                        @csrf
+                                        <input type="hidden" name="stage" value="pppk">
+                                        <input type="hidden" name="paket" value="D">
+                                        <button type="submit" class="btn btn-primary w-100 fw-bold" style="border-radius: 9px;">
+                                            <i class="fas fa-play me-1"></i> Mulai Simulasi Full PPPK Formasi Ini
+                                        </button>
+                                    </form>
+                                @else
+                                    <form action="{{ route('sscasn.target.start') }}" method="POST" class="m-0">
+                                        @csrf
+                                        <input type="hidden" name="stage" value="skd">
+                                        <input type="hidden" name="paket" value="D">
+                                        <button type="submit" class="btn btn-primary w-100 fw-bold" style="border-radius: 9px;">
+                                            <i class="fas fa-play me-1"></i> Tahap 1: Mulai Full SKD (110 Soal)
+                                        </button>
+                                    </form>
+                                    <form action="{{ route('sscasn.target.start') }}" method="POST" class="m-0">
+                                        @csrf
+                                        <input type="hidden" name="stage" value="skb">
+                                        <input type="hidden" name="paket" value="D">
+                                        <button type="submit" class="btn btn-outline-primary w-100 fw-bold" style="border-radius: 9px;">
+                                            <i class="fas fa-briefcase me-1"></i> Tahap 2: Mulai SKB {{ $activeTarget['sub_category_name'] ?? 'Bidang' }}
+                                        </button>
+                                    </form>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        {{-- Pencarian & Pilihan Formasi SSCASN 2027 --}}
+        <div class="collapse {{ $activeTarget ? '' : 'show' }}" id="sscasnExplorerCollapse">
+            <div class="row g-2 mb-3">
+                <div class="col-md-8">
+                    <input type="text" id="sscasnSearchInput" class="form-control" placeholder="Cari jabatan, instansi, atau jurusan (cth: Informatika, Farmasi, BPK, Perawat, Imigrasi)..." oninput="filterSscasnCards()" style="border-radius: 9px;">
+                </div>
+                <div class="col-md-4">
+                    <select id="sscasnJalurFilter" class="form-select" onchange="filterSscasnCards()" style="border-radius: 9px;">
+                        <option value="ALL">Semua Jalur (CPNS &amp; PPPK)</option>
+                        <option value="CPNS">Jalur CPNS (SKD + SKB)</option>
+                        <option value="PPPK">Jalur PPPK (Teknis, Manajerial, Sosio)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sscasn-catalog-grid" id="sscasnCatalogGrid">
+                @foreach($sscasnRows as $f)
                     @php
-                        $total = (int) ($s['total'] ?? 0);
-                        $used = (int) ($s['used'] ?? 0);
-                        $fresh = (int) ($s['fresh'] ?? 0);
-                        $pct = $total > 0 ? max(0, min(100, (int) round(($fresh / $total) * 100))) : 0;
+                        $isSelected = ($activeTarget['code'] ?? '') === $f['code'];
                     @endphp
-                    <div class="col-md-4">
-                        <div class="tracker-card">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span class="fw-bold" style="color: var(--text-primary);">Kategori {{ $kat }}</span>
-                                <span class="badge bg-light text-dark border font-monospace" style="font-size: 0.72rem;">{{ $fresh }} Belum Dikerjakan</span>
+                    <div class="sscasn-item-card {{ $isSelected ? 'is-selected' : '' }}"
+                         data-jalur="{{ strtoupper($f['jalur']) }}"
+                         data-search="{{ strtolower($f['jabatan'] . ' ' . $f['instansi'] . ' ' . $f['pendidikan'] . ' ' . $f['sub_category_name']) }}">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                                <span class="cat-mode-tag {{ $f['jalur'] === 'PPPK' ? 'cat-mode-pppk' : 'cat-mode-skd' }}">{{ $f['jalur'] }}</span>
+                                <span class="small font-monospace tabular-nums" style="color: var(--civic-muted); font-size: 0.74rem;">Kuota {{ $f['kuota'] }} · Target {{ $f['target_aman_skd'] }}</span>
                             </div>
-                            <div class="tracker-bar">
-                                <div class="tracker-fill" style="width: {{ $pct }}%;"></div>
+                            <div class="fw-bold mb-1" style="color: var(--civic-ink); font-size: 0.94rem;">{{ $f['jabatan'] }}</div>
+                            <div class="small mb-1" style="color: var(--civic-muted); font-size: 0.80rem;">{{ $f['instansi'] }}</div>
+                            <div class="small" style="color: var(--civic-muted); font-size: 0.76rem;">
+                                <i class="fas fa-graduation-cap me-1"></i> {{ $f['pendidikan'] }}
                             </div>
-                            <div class="d-flex justify-content-between small text-secondary mt-1" style="font-size: 0.78rem;">
-                                <span>Total Unik: {{ $total }}</span>
-                                <span>Pernah Diuji: {{ $used }}</span>
-                            </div>
+                        </div>
+
+                        <div class="pt-2 border-top d-flex align-items-center justify-content-between gap-2" style="border-color: var(--civic-border) !important;">
+                            <span class="small font-monospace tabular-nums" style="color: var(--civic-ink); font-size: 0.75rem;">
+                                Rp {{ number_format($f['gaji_min'] / 1000000, 1, ',', '.') }}–{{ number_format($f['gaji_max'] / 1000000, 1, ',', '.') }} jt
+                            </span>
+                            <form action="{{ route('sscasn.target.select') }}" method="POST" class="m-0">
+                                @csrf
+                                <input type="hidden" name="formasi_code" value="{{ $f['code'] }}">
+                                <button type="submit" class="btn btn-sm {{ $isSelected ? 'btn-success' : 'btn-outline-primary' }} fw-bold px-3 rounded-pill">
+                                    {!! $isSelected ? '<i class="fas fa-check me-1"></i>Aktif' : 'Pilih Jalur' !!}
+                                </button>
+                            </form>
                         </div>
                     </div>
                 @endforeach
             </div>
         </div>
-    @endif
+    </section>
 
-    {{-- Bagian Ujian Aktif & Riwayat Ujian --}}
-    <div class="row g-4">
-        {{-- Sesi Berlangsung --}}
+    {{-- 4. Workspace & Bank Soal Readiness --}}
+    <div class="row g-3 mb-3">
+        <div class="col-lg-7">
+            <section class="cat-panel h-100" aria-label="Ruang latihan peserta">
+                <div class="cat-panel-head">
+                    <h2 class="cat-panel-title">Evaluasi &amp; Peningkatan Skor</h2>
+                    <span class="cat-panel-meta">Menu peserta</span>
+                </div>
+
+                <div class="cat-feature-pair">
+                    <a href="{{ route('analysis.index') }}" class="cat-feature-card">
+                        <span class="cat-feature-icon" aria-hidden="true"><i class="fas fa-chart-pie"></i></span>
+                        <div>
+                            <div class="fw-bold mb-1">Analisis Kemampuan</div>
+                            <div class="small" style="color: var(--civic-muted); line-height: 1.45;">
+                                Akurasi per sub-topik TWK, TIU, TKP, dan bidang teknis untuk memetakan kelemahan.
+                            </div>
+                        </div>
+                    </a>
+                    <a href="{{ route('coach.index') }}" class="cat-feature-card">
+                        <span class="cat-feature-icon" aria-hidden="true"><i class="fas fa-user-graduate"></i></span>
+                        <div>
+                            <div class="fw-bold mb-1">Mentor Belajar</div>
+                            <div class="small" style="color: var(--civic-muted); line-height: 1.45;">
+                                Rekomendasi latihan harian terarah berdasarkan target formasi dan histori skor.
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="cat-utility-list">
+                    <a href="{{ route('ujian.dashboard') }}" class="cat-utility-link">
+                        <i class="fas fa-ranking-star text-primary" aria-hidden="true"></i>
+                        <span>Ranking Mandiri</span>
+                    </a>
+                    <a href="{{ route('ujian.leaderboard') }}" class="cat-utility-link">
+                        <i class="fas fa-trophy text-warning" aria-hidden="true"></i>
+                        <span>Klasemen Nasional</span>
+                    </a>
+                    <a href="{{ route('bookmark.index') }}" class="cat-utility-link">
+                        <i class="fas fa-bookmark text-success" aria-hidden="true"></i>
+                        <span>Soal Disimpan</span>
+                    </a>
+                    <a href="{{ route('guide.index') }}" class="cat-utility-link">
+                        <i class="fas fa-book-open text-secondary" aria-hidden="true"></i>
+                        <span>Kisi-Kisi 2027</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-lg-5">
+            <section class="cat-panel h-100" aria-label="Ketersediaan bank soal 2027">
+                <div class="cat-panel-head">
+                    <h2 class="cat-panel-title">Rotasi Bank Soal SKD</h2>
+                    <span class="cat-panel-meta">Anti-soal berulang</span>
+                </div>
+
+                @if(isset($bankSoalStats) && count($bankSoalStats) > 0)
+                    <div class="vstack gap-2">
+                        @foreach($bankSoalStats as $kat => $s)
+                            @php
+                                $total = (int) ($s['total'] ?? 0);
+                                $used = (int) ($s['used'] ?? 0);
+                                $fresh = (int) ($s['fresh'] ?? 0);
+                                $pct = $total > 0 ? max(0, min(100, (int) round(($fresh / $total) * 100))) : 0;
+                            @endphp
+                            <div class="cat-meter-row">
+                                <div class="d-flex justify-content-between align-items-center gap-2">
+                                    <span class="fw-bold small" style="color: var(--civic-ink);">{{ $kat }}</span>
+                                    <span class="small font-monospace tabular-nums" style="color: var(--civic-muted); font-size: 0.76rem;">
+                                        {{ $fresh }} belum diuji / {{ $total }} soal
+                                    </span>
+                                </div>
+                                <div class="cat-meter-track" role="progressbar" aria-valuenow="{{ $pct }}" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="cat-meter-fill" style="width: {{ $pct }}%;"></div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+
+                <div class="p-2 px-3 rounded-3 mt-3 small" style="background: var(--civic-gold-soft); color: var(--civic-ink); line-height: 1.5;">
+                    <strong>Standar 2027:</strong> TIU mencakup Penalaran Induktif, Analitis, Tabel/Grafik, &amp; Matriks 3×3; TWK mencakup Empat Konsensus Kebangsaan &amp; Bahasa Indonesia.
+                </div>
+            </section>
+        </div>
+    </div>
+
+    {{-- 5. Activity Ledger (Sesi Aktif & Riwayat Simulasi — Zero Mobile Overflow) --}}
+    <div class="row g-3">
         <div class="col-lg-6">
-            <div class="human-card h-100">
-                <div class="human-card-header">
-                    <h2 class="human-card-title">
-                        <i class="fas fa-list-check text-warning"></i> Sesi Ujian Aktif
-                    </h2>
-                    <span class="badge bg-secondary bg-opacity-10 text-secondary border px-3 py-1 rounded-pill font-monospace">
-                        {{ $progresUjian->count() }} Sesi
-                    </span>
+            <section class="cat-panel h-100" aria-label="Daftar sesi ujian aktif">
+                <div class="cat-panel-head">
+                    <h2 class="cat-panel-title">Sesi Belum Selesai</h2>
+                    <span class="cat-panel-meta font-monospace tabular-nums">{{ $progresUjian->count() }} sesi</span>
                 </div>
 
                 @if($progresUjian->isEmpty())
-                    <div class="p-4 text-center text-secondary rounded-3" style="background: rgba(0,0,0,0.02); border: 1px dashed var(--dash-border);">
-                        <i class="fas fa-circle-check fa-2x mb-2 opacity-50 text-success"></i>
-                        <div class="fw-bold small" style="color: var(--text-primary);">Tidak Ada Sesi yang Tertunda</div>
-                        <div class="small mt-1">Tekan tombol "Mulai Ujian Baru" untuk mengawali simulasi.</div>
+                    <div class="cat-empty-box">
+                        <div class="fw-bold small mb-1" style="color: var(--civic-ink);">Tidak ada sesi yang tertunda</div>
+                        <div class="small mb-3">Mulai simulasi baru melalui target formasi atau pilihan paket.</div>
+                        <button class="btn-cat-primary" type="button" data-bs-toggle="modal" data-bs-target="#modalMulai">
+                            Mulai Simulasi CAT
+                        </button>
                     </div>
                 @else
-                    <div class="vstack gap-3">
+                    <div class="vstack gap-2">
                         @foreach($progresUjian as $ujian)
                             @php
                                 $mins = floor($ujian->sisa_waktu / 60);
                                 $secs = $ujian->sisa_waktu % 60;
-                                $modeName = (\Illuminate\Support\Facades\Schema::hasColumn('ujians', 'exam_mode_id') && $ujian->examMode) ? $ujian->examMode->name : 'Mode default';
+                                $modeName = (\Illuminate\Support\Facades\Schema::hasColumn('ujians', 'exam_mode_id') && $ujian->examMode) ? $ujian->examMode->name : 'SKD';
                                 $subName = (\Illuminate\Support\Facades\Schema::hasColumn('ujians', 'sub_category_id') && $ujian->subCategory) ? $ujian->subCategory->name : null;
-                                $modeCode = strtolower((string) ($ujian->examMode->code ?? ''));
-                                $badgeClass = $modeCode === 'skb' ? 'badge-mode-skb' : ($modeCode === 'pppk' ? 'badge-mode-pppk' : 'badge-mode-skd');
+                                $modeCode = strtolower((string) ($ujian->examMode->code ?? 'skd'));
+                                $badgeClass = $modeCode === 'skb' ? 'cat-mode-skb' : ($modeCode === 'pppk' ? 'cat-mode-pppk' : 'cat-mode-skd');
                             @endphp
-                            <div class="p-3 rounded-3" style="background: var(--dash-surface-soft); border: 1px solid var(--dash-border);">
-                                <div class="d-flex justify-content-between align-items-start gap-3">
-                                    <div>
-                                        <div class="d-flex align-items-center gap-2 mb-1">
-                                            <span class="badge {{ $badgeClass }}">{{ $modeName }}</span>
-                                            <span class="badge bg-secondary bg-opacity-10 text-secondary border">Paket {{ $ujian->paket }}</span>
-                                        </div>
-                                        <div class="fw-bold" style="color: var(--text-primary);">
-                                            {{ $ujian->nama_peserta }}
-                                        </div>
+                            <div class="cat-ledger-item">
+                                <div class="cat-ledger-info">
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                        <span class="cat-mode-tag {{ $badgeClass }}">{{ $modeName }}</span>
+                                        <span class="small font-monospace" style="color: var(--civic-muted);">Paket {{ $ujian->paket }}</span>
                                         @if($subName)
-                                            <div class="small text-secondary">{{ $subName }}</div>
+                                            <span class="small text-truncate" style="color: var(--civic-muted);">· {{ $subName }}</span>
                                         @endif
-                                        <div class="small text-secondary mt-1 font-monospace">
-                                            <i class="far fa-clock me-1 text-danger"></i> Sisa Waktu: <strong>{{ $mins }}m {{ $secs }}d</strong>
-                                        </div>
                                     </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="{{ route('ujian.show', $ujian->id) }}" class="btn btn-sm btn-primary px-3 py-2 fw-bold rounded-pill">
-                                            Lanjut
-                                        </a>
-                                        <form action="{{ route('ujian.destroy', $ujian->id) }}" method="POST" class="m-0" onsubmit="return confirm('Hapus progres ujian ini?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger p-2 rounded-circle" style="width: 34px; height: 34px;" title="Batalkan">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
-                                        </form>
+                                    <div class="fw-bold text-break" style="color: var(--civic-ink);">{{ $ujian->nama_peserta }}</div>
+                                    <div class="small font-monospace tabular-nums mt-1" style="color: var(--civic-muted);">
+                                        Sisa waktu: <strong class="text-danger">{{ $mins }}m {{ $secs }}d</strong>
                                     </div>
+                                </div>
+                                <div class="cat-ledger-actions">
+                                    <a href="{{ route('ujian.show', $ujian->id) }}" class="btn btn-primary fw-bold px-3" style="min-height: 42px; display: inline-flex; align-items: center; border-radius: 9px;">
+                                        Lanjutkan
+                                    </a>
+                                    <form action="{{ route('ujian.destroy', $ujian->id) }}" method="POST" class="m-0" onsubmit="return confirm('Hapus progres ujian ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-outline-danger" style="min-width: 42px; min-height: 42px; border-radius: 9px;" aria-label="Batalkan sesi ujian" title="Hapus sesi">
+                                            <i class="fas fa-trash" aria-hidden="true"></i>
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
                         @endforeach
                     </div>
                 @endif
-            </div>
+            </section>
         </div>
 
-        {{-- Riwayat Ujian Terakhir --}}
         <div class="col-lg-6" id="riwayat-section">
-            <div class="human-card h-100">
-                <div class="human-card-header">
-                    <h2 class="human-card-title">
-                        <i class="fas fa-clock-rotate-left text-primary"></i> Riwayat Simulasi Terakhir
-                    </h2>
-                    <span class="badge bg-secondary bg-opacity-10 text-secondary border px-3 py-1 rounded-pill font-monospace">
-                        Selesai
-                    </span>
+            <section class="cat-panel h-100" aria-label="Riwayat simulasi terakhir">
+                <div class="cat-panel-head">
+                    <h2 class="cat-panel-title">Riwayat Simulasi Terakhir</h2>
+                    <span class="cat-panel-meta font-monospace">5 terbaru</span>
                 </div>
 
                 @if($recentActivity->isEmpty())
-                    <div class="p-4 text-center text-secondary rounded-3" style="background: rgba(0,0,0,0.02); border: 1px dashed var(--dash-border);">
-                        <i class="fas fa-history fa-2x mb-2 opacity-50"></i>
-                        <div class="fw-bold small" style="color: var(--text-primary);">Belum Ada Riwayat Ujian</div>
-                        <div class="small mt-1">Hasil perolehan nilai ujian yang telah selesai akan dicatat di sini.</div>
+                    <div class="cat-empty-box">
+                        <div class="fw-bold small mb-1" style="color: var(--civic-ink);">Belum ada riwayat simulasi</div>
+                        <div class="small">Selesaikan satu sesi ujian untuk melihat skor, status ambang batas, dan pembahasan lengkap.</div>
                     </div>
                 @else
-                    <div class="vstack gap-3">
+                    <div class="vstack gap-2">
                         @foreach($recentActivity as $act)
                             @php
-                                $modeName = (\Illuminate\Support\Facades\Schema::hasColumn('ujians', 'exam_mode_id') && $act->examMode) ? $act->examMode->name : 'Mode default';
-                                $subName = (\Illuminate\Support\Facades\Schema::hasColumn('ujians', 'sub_category_id') && $act->subCategory) ? $act->subCategory->name : null;
-                                $modeCode = strtolower((string) ($act->examMode->code ?? ''));
-                                $badgeClass = $modeCode === 'skb' ? 'badge-mode-skb' : ($modeCode === 'pppk' ? 'badge-mode-pppk' : 'badge-mode-skd');
+                                $modeName = (\Illuminate\Support\Facades\Schema::hasColumn('ujians', 'exam_mode_id') && $act->examMode) ? $act->examMode->name : 'SKD';
+                                $modeCode = strtolower((string) ($act->examMode->code ?? 'skd'));
+                                $badgeClass = $modeCode === 'skb' ? 'cat-mode-skb' : ($modeCode === 'pppk' ? 'cat-mode-pppk' : 'cat-mode-skd');
                                 $isLulus = (bool) $act->is_lulus;
+                                $pkgLabel = $act->package_label ?? ('Paket ' . $act->paket);
+                                $badgeText = $act->status_badge_text ?? ($isLulus ? 'LULUS AMBANG BATAS' : 'BELUM MEMENUHI PG');
                             @endphp
-                            <div class="p-3 rounded-3" style="background: var(--dash-surface-soft); border: 1px solid var(--dash-border);">
-                                <div class="d-flex justify-content-between align-items-center gap-3">
-                                    <div>
-                                        <div class="d-flex align-items-center gap-2 mb-1">
-                                            <span class="badge {{ $badgeClass }}">{{ $modeName }}</span>
-                                            <span class="badge bg-secondary bg-opacity-10 text-secondary border">Paket {{ $act->paket }}</span>
-                                            <span class="badge {{ $isLulus ? 'bg-success bg-opacity-10 text-success border border-success' : 'bg-warning bg-opacity-10 text-warning border border-warning' }}">
-                                                {{ $isLulus ? 'MEMENUHI NILAI AMBANG BATAS' : 'BELUM MEMENUHI' }}
-                                            </span>
-                                        </div>
-                                        <div class="fw-bold fs-6" style="color: var(--text-primary);">
-                                            Perolehan Skor Total: <strong class="text-primary">{{ $act->total_skor }}</strong>
-                                        </div>
-                                        <div class="small text-secondary mt-1">
-                                            <i class="far fa-calendar-check me-1"></i> Diselesaikan pada: {{ $act->updated_at->format('d/m/Y H:i') }}
-                                        </div>
+                            <div class="cat-ledger-item">
+                                <div class="cat-ledger-info">
+                                    <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
+                                        <span class="cat-mode-tag {{ $badgeClass }}">{{ $modeName }}</span>
+                                        <span class="small font-monospace" style="color: var(--civic-muted); font-size: 0.76rem;">{{ $pkgLabel }}</span>
+                                        <span class="badge {{ $isLulus ? 'bg-success bg-opacity-10 text-success border border-success' : 'bg-warning bg-opacity-15 text-warning border border-warning' }}" style="font-size: 0.68rem;">
+                                            {{ $badgeText }}
+                                        </span>
                                     </div>
-                                    <div>
-                                        <a href="{{ route('ujian.hasil', $act->id) }}" class="btn btn-sm btn-outline-secondary px-3 py-2 rounded-pill fw-bold">
-                                            Rincian <i class="fas fa-chevron-right ms-1"></i>
-                                        </a>
+                                    <div class="fw-bold font-monospace tabular-nums" style="color: var(--civic-ink); font-size: 0.96rem;">
+                                        Skor Total: {{ $act->total_skor }}
                                     </div>
+                                    @if($modeCode === 'skd' && ($act->skor_twk > 0 || $act->skor_tiu > 0 || $act->skor_tkp > 0))
+                                        <div class="small font-monospace tabular-nums mt-1" style="color: var(--civic-muted); font-size: 0.74rem;">
+                                            TWK {{ (int) $act->skor_twk }} · TIU {{ (int) $act->skor_tiu }} · TKP {{ (int) $act->skor_tkp }}
+                                        </div>
+                                    @endif
+                                    <div class="small mt-1" style="color: var(--civic-muted); font-size: 0.75rem;">
+                                        Selesai: {{ $act->updated_at->format('d/m/Y H:i') }}
+                                    </div>
+                                </div>
+                                <div class="cat-ledger-actions">
+                                    <a href="{{ route('ujian.hasil', $act->id) }}" class="btn btn-outline-primary fw-bold px-3" style="min-height: 40px; display: inline-flex; align-items: center; border-radius: 9px; font-size: 0.84rem;">
+                                        Rincian &amp; Pembahasan
+                                    </a>
                                 </div>
                             </div>
                         @endforeach
                     </div>
                 @endif
-            </div>
+            </section>
         </div>
     </div>
 </div>
 
 @push('scripts')
 <script>
+    function filterSscasnCards() {
+        const q = (document.getElementById('sscasnSearchInput')?.value || '').trim().toLowerCase();
+        const jalur = document.getElementById('sscasnJalurFilter')?.value || 'ALL';
+        document.querySelectorAll('#sscasnCatalogGrid .sscasn-item-card').forEach((card) => {
+            const cJalur = card.getAttribute('data-jalur') || '';
+            const cSearch = card.getAttribute('data-search') || '';
+            const okJalur = (jalur === 'ALL' || cJalur === jalur);
+            const okSearch = (q === '' || cSearch.includes(q));
+            card.style.display = (okJalur && okSearch) ? '' : 'none';
+        });
+    }
+
     (function() {
         try {
             const url = new URL(window.location.href);
             const shouldAutoOpen = url.searchParams.get('start') === '1'
-                || @json(session()->has('error'))
+                || @json(session()->has('error') && str_contains(strtolower((string) session('error')), 'soal'))
                 || @json($errors->any());
             if (shouldAutoOpen) {
                 const el = document.getElementById('modalMulai');

@@ -2,9 +2,9 @@
     <div class="leader-hero p-4 p-md-5 mb-4">
         <div class="d-flex flex-column flex-lg-row justify-content-between gap-4">
             <div>
-                <div class="apple-kicker">Klasemen</div>
+                <div class="apple-kicker">Klasemen Nasional</div>
                 <h1 class="apple-title mb-2">Papan Peringkat Tryout</h1>
-                <div class="apple-subtitle">Klasemen ini sekarang sudah selaras dengan mode ujian baru. Filter paket, mode, sub kategori, dan pencarian nama berjalan langsung di komponen.</div>
+                <div class="apple-subtitle">Peringkat peserta tryout nasional berdasarkan perolehan skor akhir terbaik pada setiap mode dan paket simulasi.</div>
             </div>
             <div class="d-flex flex-wrap gap-3">
                 <div class="apple-pill total">{{ $this->rankings->count() }} peserta</div>
@@ -143,13 +143,13 @@
                         $scoreMeta = $this->scoreMeta($r);
                         $display = $this->displayMeta($r);
                     @endphp
-                    <div class="leader-card apple-glass apple-glass-card p-3">
-                        <div class="d-flex align-items-start justify-content-between gap-3">
-                            <div class="d-flex gap-3" style="min-width: 0;">
-                                <div class="rank-badge {{ $index === 0 ? 'rank-1' : ($index === 1 ? 'rank-2' : ($index === 2 ? 'rank-3' : '')) }}">{{ $index + 1 }}</div>
+                    <div class="leader-card apple-glass apple-glass-card p-3" style="overflow: hidden;">
+                        <div class="d-flex flex-wrap align-items-start justify-content-between gap-2">
+                            <div class="d-flex gap-2" style="min-width: 0; flex: 1 1 180px;">
+                                <div class="rank-badge flex-shrink-0 {{ $index === 0 ? 'rank-1' : ($index === 1 ? 'rank-2' : ($index === 2 ? 'rank-3' : '')) }}">{{ $index + 1 }}</div>
                                 <div style="min-width: 0;">
-                                    <div class="fw-800">{{ strtoupper($r->nama_peserta) }}</div>
-                                    <div class="d-flex flex-wrap gap-2 mt-2">
+                                    <div class="fw-800 text-break">{{ strtoupper($r->nama_peserta) }}</div>
+                                    <div class="d-flex flex-wrap gap-1 mt-2">
                                         <span class="mode-badge-strong {{ $display['is_farmasi'] ? 'farmasi-mode-badge' : '' }}">{{ $display['mode_name'] }}</span>
                                         <span class="apple-pill muted">Paket {{ $r->paket }}</span>
                                         @if($display['sub_name'])
@@ -159,7 +159,7 @@
                                     <div class="apple-hint mt-2">{{ optional($r->updated_at)->diffForHumans() }}</div>
                                 </div>
                             </div>
-                            <div class="text-end">
+                            <div class="text-end flex-shrink-0">
                                 <span class="apple-pill total">{{ $r->total_skor }}</span>
                             </div>
                         </div>

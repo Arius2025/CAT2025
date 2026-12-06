@@ -2089,296 +2089,170 @@
             }
         }
 
-        /* Mobile dock nav (app-like) */
+        /* Mobile dock nav (Clean Matte Institutional Bottom Bar — Zero Glow Slop) */
         .mobile-dock-wrap {
             position: fixed;
             left: 0;
             right: 0;
             bottom: var(--vv-bottom, 0px);
             z-index: 1030;
-            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-            pointer-events: none; /* allow inner dock to handle clicks only */
-            transform: translate3d(0,0,0); /* reduce jitter on mobile scroll */
-            will-change: transform;
-            backface-visibility: hidden;
+            padding: 0;
+            pointer-events: none;
         }
 
-        /* Safety: force-hide mobile dock on desktop even if Bootstrap utilities fail to load. */
         @media (min-width: 992px) {
             .mobile-dock-wrap { display: none !important; }
         }
         .mobile-dock {
             pointer-events: auto;
-            max-width: 600px;
-            margin: 0 auto;
-            border-radius: 30px;
-            border: 1px solid color-mix(in srgb, var(--accent) 12%, var(--border));
-            background:
-                radial-gradient(700px 110px at 10% 0%, color-mix(in srgb, var(--accent-soft) 20%, transparent), transparent 55%),
-                radial-gradient(700px 140px at 90% 100%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 60%),
-                color-mix(in srgb, var(--navbar-bg) 88%, transparent);
-            backdrop-filter: blur(24px) saturate(175%);
-            -webkit-backdrop-filter: blur(24px) saturate(175%);
-            box-shadow:
-                0 22px 55px rgba(2, 6, 23, 0.34),
-                0 0 0 1px color-mix(in srgb, var(--accent-soft) 8%, transparent),
-                inset 0 1px 0 color-mix(in srgb, white 10%, transparent);
-            overflow: visible;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            border-radius: 0;
+            border-top: 1px solid var(--border, #CBD5E1);
+            background: var(--surface, #FFFFFF);
+            box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+            padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
             position: relative;
-            padding: 6px 6px 4px;
-            transform: translate3d(0,0,0);
-            backface-visibility: hidden;
         }
         [data-bs-theme="light"] .mobile-dock {
-            border: 1px solid color-mix(in srgb, var(--accent) 10%, var(--border));
-            background:
-                radial-gradient(800px 140px at 12% 0%, color-mix(in srgb, var(--accent-soft) 18%, transparent), transparent 60%),
-                radial-gradient(800px 180px at 88% 100%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%),
-                color-mix(in srgb, var(--navbar-bg) 92%, white);
-            backdrop-filter: blur(24px) saturate(175%);
-            -webkit-backdrop-filter: blur(24px) saturate(175%);
-            box-shadow:
-                0 18px 42px rgba(15, 23, 42, 0.18),
-                0 0 0 1px rgba(255,255,255,0.58),
-                inset 0 1px 0 rgba(255,255,255,0.72);
+            border-top: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
         }
-
-        /* Subtle glass sheen */
-        .mobile-dock::before {
-            display: none;
+        [data-bs-theme="dark"] .mobile-dock {
+            border-top: 1px solid #1E293B;
+            background: #0F172A;
+            box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.35);
+        }
+        .mobile-dock::before,
+        .dock-indicator {
+            display: none !important;
+        }
+        .dock-row {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            align-items: center;
+            gap: 4px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .dock-slot {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
         }
         .dock-item {
-            flex: 1 1 0;
-            display: grid;
-            place-items: center;
-            min-height: 72px;
-            padding: 10px 4px 8px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 52px;
+            padding: 4px 2px;
             text-decoration: none;
-            color: color-mix(in srgb, var(--text-primary) 62%, transparent);
-            font-weight: 700;
+            color: var(--text-secondary, #64748B);
+            font-weight: 600;
             position: relative;
-            text-shadow: 0 1px 10px rgba(0,0,0,0.14);
-            -webkit-font-smoothing: antialiased;
-            letter-spacing: 0;
+            border-radius: 10px;
             touch-action: manipulation;
         }
-        [data-bs-theme="light"] .dock-item {
-            color: color-mix(in srgb, var(--text-primary) 66%, transparent);
-            text-shadow: 0 1px 16px rgba(15, 23, 42, 0.08);
-        }
+        .dock-item::before { display: none !important; }
         .dock-stack {
-            display: grid;
-            justify-items: center;
-            gap: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            min-width: 0;
         }
         .dock-icon-wrap {
-            width: 44px;
-            height: 44px;
+            width: 34px;
+            height: 28px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border-radius: 18px;
-            background: color-mix(in srgb, var(--surface) 84%, transparent);
-            border: 1px solid transparent;
-            transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease, color .22s ease;
+            border-radius: 8px;
+            background: transparent;
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
-        [data-bs-theme="light"] .dock-icon-wrap {
-            background: color-mix(in srgb, var(--surface) 92%, transparent);
-        }
-        .dock-item i { font-size: 1.18rem; }
+        .dock-item i { font-size: 1.05rem; }
         .dock-label {
             font-size: 0.68rem;
-            margin-top: 0;
-            letter-spacing: 0.015em;
-            text-transform: none;
-            font-weight: 800;
-            opacity: .96;
-            transform: translateY(0);
-            transition: opacity .18s ease, transform .18s ease;
-            min-height: 13px;
-            overflow: hidden;
-            color: var(--text-secondary);
+            font-weight: 700;
+            color: var(--text-secondary, #64748B);
             line-height: 1.1;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
         }
         .dock-item.active {
-            color: var(--text-primary);
+            color: #0F2942;
+        }
+        [data-bs-theme="dark"] .dock-item.active {
+            color: #60A5FA;
         }
         .dock-item.active .dock-icon-wrap {
-            background: color-mix(in srgb, var(--accent) 16%, var(--surface));
-            border-color: color-mix(in srgb, var(--accent) 22%, transparent);
-            color: var(--accent-blue);
-            box-shadow: 0 10px 24px rgba(2, 6, 23, 0.16);
-            transform: translateY(-1px);
+            background: rgba(15, 41, 66, 0.08);
+            color: #0F2942;
         }
-        [data-bs-theme="light"] .dock-item.active .dock-icon-wrap {
-            background: color-mix(in srgb, var(--accent) 10%, white);
-            border-color: color-mix(in srgb, var(--accent) 18%, transparent);
+        [data-bs-theme="dark"] .dock-item.active .dock-icon-wrap {
+            background: rgba(96, 165, 250, 0.15);
+            color: #60A5FA;
         }
         .dock-item.active .dock-label {
-            opacity: 1;
-            transform: translateY(0);
             color: var(--text-primary);
+            font-weight: 800;
         }
-        .dock-item:active { transform: translateY(1px); }
-
-        /* Tap/hover feedback (vibrancy) */
-        .dock-item::before {
-            content: '';
-            position: absolute;
-            inset: 6px 7px;
-            border-radius: 18px;
-            background: color-mix(in srgb, var(--surface) 74%, transparent);
-            border: 1px solid color-mix(in srgb, white 10%, transparent);
-            opacity: 0;
-            transform: scale(0.98);
-            transition: opacity 180ms ease, transform 220ms cubic-bezier(0.2, 0.9, 0.2, 1);
-            pointer-events: none;
-        }
-        [data-bs-theme="light"] .dock-item::before {
-            background: color-mix(in srgb, var(--surface) 82%, transparent);
-            border-color: color-mix(in srgb, var(--accent) 8%, transparent);
-        }
-        .dock-item:hover::before { opacity: 0.45; transform: scale(1); }
-        .dock-item:active::before { opacity: 0.70; transform: scale(0.99); }
-
-        .dock-item > * { position: relative; z-index: 1; } /* keep icon/text above feedback */
-
-        /* Small status dot for dock actions */
         .dock-dot {
             position: absolute;
-            top: -2px;
-            right: -6px;
-            width: 9px;
-            height: 9px;
-            border-radius: 999px;
-            background: #ef4444;
-            box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.55), 0 10px 18px rgba(239, 68, 68, 0.20);
-        }
-        [data-bs-theme="light"] .dock-dot {
-            box-shadow: 0 0 0 2px rgba(255,255,255,0.85), 0 10px 18px rgba(239, 68, 68, 0.18);
+            top: 0;
+            right: 4px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #DC2626;
         }
 
-        /* Sliding indicator capsule (Apple-like) */
-        .dock-indicator {
-            position: absolute;
-            top: 7px;
-            height: calc(100% - 14px);
-            left: 0;
-            width: 0;
-            border-radius: 22px;
-            background: color-mix(in srgb, var(--surface) 70%, transparent);
-            border: 1px solid color-mix(in srgb, var(--accent) 10%, var(--border));
-            box-shadow: inset 0 1px 0 color-mix(in srgb, white 10%, transparent);
-            transform: translate3d(0,0,0);
-            transition: transform 320ms cubic-bezier(0.2, 0.9, 0.2, 1), width 320ms cubic-bezier(0.2, 0.9, 0.2, 1);
-            pointer-events: none;
-            will-change: transform, width;
-        }
-        [data-bs-theme="light"] .dock-indicator {
-            background: rgba(2, 6, 23, 0.06);
-            border-color: rgba(2, 6, 23, 0.10);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.60);
-        }
-
-        /* 5-slot dock layout (odd) so CTA sits perfectly center */
-        .dock-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1.25fr 1fr 1fr;
-            align-items: end;
-            gap: 4px;
-            padding-bottom: 0;
-        }
-        .dock-slot { display: grid; place-items: center; }
-
-        /* Quick action (center) */
+        /* Center Primary Action (Flush Inside Bar — No Floating Neon Bubble) */
         .dock-cta {
-            width: 70px;
-            height: 70px;
-            border-radius: 24px;
-            display: grid;
-            place-items: center;
-            transform: translateY(-12px);
-            margin: 0 6px;
-            border: 2px solid rgba(56, 189, 248, 0.35);
-            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-            color: #ffffff !important;
-            box-shadow: 0 12px 28px rgba(37, 99, 235, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            width: 100%;
+            max-width: 82px;
+            min-height: 46px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 6px;
+            background: #0F2942;
+            border: 1px solid #0F2942;
+            color: #FFFFFF !important;
             text-decoration: none;
-            position: relative;
             cursor: pointer;
-            transition: transform .18s ease, box-shadow .18s ease;
+            transition: background-color 0.15s ease;
+        }
+        [data-bs-theme="dark"] .dock-cta {
+            background: #1D4ED8;
+            border-color: #2563EB;
         }
         .dock-cta:hover {
-            transform: translateY(-14px) scale(1.02);
-            box-shadow: 0 16px 34px rgba(37, 99, 235, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+            background: #1E3A5F;
         }
-        [data-bs-theme="light"] .dock-cta {
-            border: 2px solid rgba(255, 255, 255, 0.7);
-            background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
-            box-shadow:
-                0 16px 36px rgba(37, 99, 235, 0.35),
-                0 0 0 1px rgba(255,255,255,0.75),
-                inset 0 1px 0 rgba(255,255,255,0.55);
-            color: #ffffff !important;
-        }
-        .dock-cta::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 22px;
-            background: linear-gradient(180deg, rgba(255,255,255,0.20) 0%, transparent 60%);
-            pointer-events: none;
-        }
+        .dock-cta::after { display: none !important; }
         .dock-cta .dock-icon-wrap {
             width: auto;
             height: auto;
             background: transparent;
-            border: 0;
-            box-shadow: none;
         }
-        .dock-cta i { 
-            font-size: 1.34rem; 
-            position: relative; 
-            z-index: 1; 
-            color: #ffffff !important;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        .dock-cta i {
+            font-size: 0.95rem;
+            color: #FFFFFF !important;
         }
-        .dock-cta i.fa-play { transform: translateX(1px); }
-        .dock-cta:active { transform: translateY(-8px) scale(0.96); }
         .dock-label-cta {
-            color: #ffffff !important;
+            color: #FFFFFF !important;
             font-weight: 800;
-            font-size: 0.66rem;
-            letter-spacing: 0.02em;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-            margin-top: 2px;
-        }
-        [data-bs-theme="light"] .dock-label-cta { color: #ffffff !important; }
-
-        @media (max-width: 420px) {
-            .mobile-dock-wrap {
-                padding-left: 10px;
-                padding-right: 10px;
-            }
-            .mobile-dock {
-                border-radius: 24px;
-            }
-            .dock-icon-wrap {
-                width: 40px;
-                height: 40px;
-            }
-            .dock-item i {
-                font-size: 1.08rem;
-            }
-            .dock-label {
-                font-size: 0.62rem;
-            }
-            .dock-cta {
-                width: 64px;
-                height: 64px;
-                border-radius: 22px;
-            }
+            font-size: 0.68rem;
+            line-height: 1.1;
         }
 
         /* Start sheet (package picker) */
@@ -3365,6 +3239,44 @@ textarea:disabled,
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+/* Global Mobile-First Ergonomics & Strict Zero-Overflow Protection */
+@media (max-width: 991.98px) {
+    body:not(.exam-fullscreen) {
+        padding-bottom: calc(72px + env(safe-area-inset-bottom)) !important;
+    }
+}
+@media (max-width: 767.98px) {
+    html, body {
+        overflow-x: clip;
+        max-width: 100vw;
+    }
+    .card, .apple-glass-card, .admin-card, .cat-panel, .rank-card, .page-hero {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+    .d-flex > *, .row > * {
+        min-width: 0;
+    }
+    .badge, .apple-pill {
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.35;
+    }
+    input.form-control,
+    select.form-select,
+    textarea.form-control,
+    .apple-glass-input,
+    .admin-form-control {
+        font-size: 16px !important;
+    }
+    .btn, .apple-glass-btn {
+        min-height: 42px;
+    }
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
     }
 }
 
