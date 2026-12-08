@@ -18,16 +18,24 @@
                 if (!meta) return;
 
                 const cssLink = document.getElementById('activeThemeCss');
-                if (cssLink) {
-                    cssLink.setAttribute('href', `${meta.assets.css}?v=${encodeURIComponent(meta.version || '1.0')}`);
+                const nextCssHref = `${meta.assets.css}?v=${encodeURIComponent(meta.version || '1.0')}`;
+                if (cssLink && cssLink.getAttribute('href') !== nextCssHref) {
+                    cssLink.setAttribute('href', nextCssHref);
                 }
 
                 const oldScript = document.getElementById('activeThemeJs');
+                const nextJsSrc = `${meta.assets.js}?v=${encodeURIComponent(meta.version || '1.0')}`;
+                if (oldScript && oldScript.getAttribute('src') === nextJsSrc) {
+                    if (window.CATThemeModules && typeof window.CATThemeModules[theme] === 'function') {
+                        try { window.CATThemeModules[theme](); } catch (e) {}
+                    }
+                    return;
+                }
                 if (oldScript) oldScript.remove();
 
                 const script = document.createElement('script');
                 script.id = 'activeThemeJs';
-                script.src = `${meta.assets.js}?v=${encodeURIComponent(meta.version || '1.0')}`;
+                script.src = nextJsSrc;
                 script.defer = true;
                 script.onload = () => {
                     try {
@@ -43,12 +51,25 @@
             apply(theme) {
                 const safeTheme = this.normalize(theme);
                 const themeMeta = this.themes?.[safeTheme] || {};
+                const isDark = !!themeMeta.dark;
+                const bsTheme = isDark ? 'dark' : 'light';
+                const root = document.documentElement;
                 const body = document.body;
+                if (root) {
+                    root.setAttribute('data-theme', safeTheme);
+                    root.setAttribute('data-bs-theme', bsTheme);
+                    root.style.colorScheme = bsTheme;
+                    const previewBg = themeMeta.preview?.bg || (isDark ? '#0f1115' : '#f8f9fc');
+                    root.style.backgroundColor = previewBg;
+                }
                 if (!body) return safeTheme;
                 body.setAttribute('data-theme', safeTheme);
-                body.setAttribute('data-bs-theme', themeMeta.dark ? 'dark' : 'light');
+                body.setAttribute('data-bs-theme', bsTheme);
                 this.loadAssets(safeTheme);
-                try { localStorage.setItem('cat_theme', safeTheme); } catch (e) {}
+                try {
+                    localStorage.setItem('cat_theme', safeTheme);
+                    document.cookie = 'cat_theme=' + encodeURIComponent(safeTheme) + '; path=/; max-age=31536000; SameSite=Lax';
+                } catch (e) {}
                 const themeMetaTag = document.querySelector('meta[name="theme-color"]');
                 if (themeMetaTag) themeMetaTag.setAttribute('content', this.themes?.[safeTheme]?.theme_color || '#0f1115');
                 return safeTheme;
@@ -56,10 +77,16 @@
         };
         document.addEventListener('DOMContentLoaded', function() {
             try {
-                window.CATTheme.apply(localStorage.getItem('cat_theme') || document.body?.getAttribute('data-theme') || {{ \Illuminate\Support\Js::from($activeThemeSlug ?? 'dark-pro') }});
+                const target = localStorage.getItem('cat_theme') || document.body?.getAttribute('data-theme') || {{ \Illuminate\Support\Js::from($activeThemeSlug ?? 'dark-pro') }};
+                window.CATTheme.apply(target);
             } catch (e) {
                 console.warn('Theme bootstrap fallback gagal dipakai.', e);
             }
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    document.documentElement?.classList.remove('cat-theme-booting');
+                });
+            });
         });
         window.catThemeApp = function() {
             return {

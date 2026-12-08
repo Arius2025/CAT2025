@@ -5,6 +5,17 @@
     @include('layouts.partials.app_theme_styles')
 </head>
 <body x-data="catThemeApp()" x-init="init()" data-theme="{{ $activeThemeSlug ?? 'dark-pro' }}" data-bs-theme="{{ ($themeRegistry[$activeThemeSlug]['dark'] ?? true) ? 'dark' : 'light' }}" class="{{ View::hasSection('examMode') ? 'is-exam' : '' }}">
+    <script>
+        (function () {
+            var boot = window.__CAT_BOOT_THEME;
+            var b = document.body;
+            if (b && boot && boot.slug) {
+                var bsTheme = boot.meta && boot.meta.dark ? 'dark' : 'light';
+                b.setAttribute('data-theme', boot.slug);
+                b.setAttribute('data-bs-theme', bsTheme);
+            }
+        })();
+    </script>
     @include('partials.splash_loader')
     <div class="cat-progress-track" id="globalPageLoader" aria-hidden="true">
         <div class="cat-progress-indicator"></div>

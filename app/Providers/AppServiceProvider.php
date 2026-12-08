@@ -43,7 +43,11 @@ class AppServiceProvider extends ServiceProvider
         View::composer(['layouts.app', 'auth.profile'], function ($view) {
             $user = Auth::user();
             $themes = ThemeManifest::all();
-            $activeThemeSlug = ThemeManifest::normalizeSlug($user?->theme ?? null);
+            $cookieTheme = isset($_COOKIE['cat_theme']) ? trim((string) $_COOKIE['cat_theme']) : '';
+            $normalizedCookieTheme = $cookieTheme !== '' ? ThemeManifest::normalizeSlug($cookieTheme) : '';
+            $activeThemeSlug = ($cookieTheme !== '' && array_key_exists($normalizedCookieTheme, $themes))
+                ? $normalizedCookieTheme
+                : ThemeManifest::normalizeSlug($user?->theme ?? null);
 
             $view->with([
                 'themeRegistry' => $themes,

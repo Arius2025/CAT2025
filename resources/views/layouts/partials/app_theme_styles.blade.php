@@ -63,7 +63,10 @@
             --card-surface: var(--surface);
         }
 
-        body[data-theme="light"] {
+        html[data-theme="light"],
+        html[data-theme="light-pro"],
+        body[data-theme="light"],
+        body[data-theme="light-pro"] {
             /* Warm Prestigious Backgrounds (Logo-inspired Alabaster & Ivory) */
             --bg-primary: #f8f9fc;
             --bg-secondary: #f1f4f9;
@@ -124,7 +127,10 @@
             --footer-bg: rgba(255, 255, 255, 0.95);
         }
 
-        body[data-theme="dark"] {
+        html[data-theme="dark"],
+        html[data-theme="dark-pro"],
+        body[data-theme="dark"],
+        body[data-theme="dark-pro"] {
             --bg-primary: #0f1115;
             --bg-secondary: #161a22;
             --surface: #1c212b;
@@ -376,6 +382,7 @@
             --footer-bg: rgba(27,29,34,0.96);
         }
 
+        html[data-theme="nothing-os"],
         body[data-theme="nothing-os"] {
             --bg-primary: #111111;
             --bg-gradient: radial-gradient(circle at top right, rgba(255,255,255,0.04), transparent 26%), linear-gradient(180deg, #111111 0%, #171717 100%);
@@ -409,6 +416,103 @@
             --footer-bg: rgba(17,17,17,0.98);
         }
 
+        html[data-theme="apple-glass"],
+        body[data-theme="apple-glass"] {
+            --bg-primary: #eef2f7;
+            --bg-secondary: #e2e8f0;
+            --surface: rgba(255,255,255,0.74);
+            --surface-elevated: rgba(255,255,255,0.82);
+            --surface-2: rgba(255,255,255,0.82);
+            --card-bg: rgba(255,255,255,0.74);
+            --card-bg-hover: rgba(255,255,255,0.84);
+            --card-border: rgba(255,255,255,0.35);
+            --card-shadow: 0 20px 48px rgba(148,163,184,0.18);
+            --card-text: #111827;
+            --card-muted: #5b6473;
+            --surface-glass: rgba(255,255,255,0.55);
+            --bg-gradient: radial-gradient(circle at top right, rgba(96,165,250,0.16), transparent 26%), linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+            --text-primary: #111827;
+            --text-secondary: #5b6473;
+            --text-muted: #8b95a5;
+            --text-inverse: #ffffff;
+            --border: rgba(255,255,255,0.35);
+            --divider: rgba(148,163,184,0.26);
+            --border-strong: rgba(148,163,184,0.26);
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: #60a5fa;
+            --accent-text: #ffffff;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --info: #0891b2;
+            --input-bg: rgba(255,255,255,0.42);
+            --input-border: rgba(148,163,184,0.26);
+            --input-text: #111827;
+            --placeholder: #6b7280;
+            --table-header: rgba(255,255,255,0.48);
+            --table-row-hover: rgba(37,99,235,0.05);
+            --shadow: 0 20px 48px rgba(148,163,184,0.18);
+            --shadow-soft: 0 18px 44px rgba(148,163,184,0.14);
+            --radius-card: 22px;
+            --radius-panel: 26px;
+            --blur-strength: 18px;
+            --nav-surface: rgba(255,255,255,0.64);
+            --nav-border: rgba(255,255,255,0.42);
+            --sidebar-bg: rgba(255,255,255,0.78);
+            --navbar-bg: rgba(255,255,255,0.64);
+            --footer-bg: rgba(255,255,255,0.68);
+        }
+
+        html[data-theme="one-ui"],
+        body[data-theme="one-ui"] {
+            --bg-primary: #f6f7fb;
+            --bg-secondary: #eef1f6;
+            --surface: #ffffff;
+            --surface-elevated: #fbfcff;
+            --surface-2: #fbfcff;
+            --card-bg: #ffffff;
+            --card-bg-hover: #f8fafc;
+            --card-border: rgba(17,24,39,0.08);
+            --card-shadow: 0 14px 30px rgba(15,23,42,0.08);
+            --card-text: #111827;
+            --card-muted: #6b7280;
+            --surface-glass: rgba(255,255,255,0.92);
+            --bg-gradient: linear-gradient(180deg, #f6f7fb 0%, #eef1f6 100%);
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --text-inverse: #ffffff;
+            --border: rgba(17,24,39,0.08);
+            --divider: rgba(17,24,39,0.12);
+            --border-strong: rgba(17,24,39,0.12);
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-soft: #93c5fd;
+            --accent-text: #ffffff;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --info: #0891b2;
+            --input-bg: #ffffff;
+            --input-border: rgba(17,24,39,0.12);
+            --input-text: #111827;
+            --placeholder: #6b7280;
+            --table-header: #f8fafc;
+            --table-row-hover: rgba(37,99,235,0.03);
+            --shadow: 0 14px 30px rgba(15,23,42,0.08);
+            --shadow-soft: 0 16px 32px rgba(15,23,42,0.08);
+            --radius-card: 18px;
+            --radius-panel: 22px;
+            --blur-strength: 8px;
+            --nav-surface: rgba(255,255,255,0.94);
+            --nav-border: rgba(17,24,39,0.08);
+            --sidebar-bg: #ffffff;
+            --navbar-bg: rgba(255,255,255,0.94);
+            --footer-bg: rgba(255,255,255,0.96);
+        }
+
+        html[data-theme="pixel-ui"],
         body[data-theme="pixel-ui"] {
             --bg-primary: #f4f0ff;
             --bg-gradient: radial-gradient(circle at top right, rgba(99,102,241,0.10), transparent 26%), linear-gradient(180deg, #faf7ff 0%, #ede9fe 100%);
@@ -442,19 +546,33 @@
             --footer-bg: rgba(255,255,255,0.94);
         }
 
+        html {
+            background-color: var(--bg-primary, #f8f9fc);
+        }
+
+        html[data-bs-theme="light"] {
+            color-scheme: light;
+            background-color: var(--bg-primary, #f8f9fc);
+        }
+
+        html[data-bs-theme="dark"] {
+            color-scheme: dark;
+            background-color: var(--bg-primary, #0f1115);
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background: var(--bg-gradient);
-            background-color: var(--bg-midnight);
+            background-color: var(--bg-primary, #f8f9fc);
             color: var(--text-primary);
             min-height: 100vh;
             overflow-x: hidden;
-            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         /* App-like behavior: reduce unintended zoom gestures (pinch zoom is also limited by viewport meta). */
         body { touch-action: pan-x pan-y; }
 
+        html[data-theme],
         body[data-theme] {
             --surface-elevated: var(--surface-2);
             --divider: var(--border-strong);
@@ -999,13 +1117,13 @@
             pointer-events: none !important;
         }
 
-        /* Fluid Page Entrance */
+        /* Fluid Page Entrance (No full-body opacity flash) */
         .page-enter {
-            animation: pageFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: pageFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
         }
         @keyframes pageFadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { transform: translateY(3px); }
+            to { transform: translateY(0); }
         }
         @media (max-width: 991px) {
             .page-stat-card,
@@ -2059,12 +2177,12 @@
             body[data-theme="apple-glass-dark"] { --surface-glass: rgba(17,19,26,0.94); }
         }
 
-        /* Base Content Fade In */
+        /* Base Content Motion (Keep full visibility so light theme never flashes dark behind main) */
         .page-fade {
-            animation: fadeIn 0.6s ease-out;
+            animation: fadeIn 0.18s ease-out;
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0.96; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -3450,3 +3568,19 @@ textarea:disabled,
     @stack('styles')
     <link rel="stylesheet" href="{{ ($themeEngineCss ?? asset('themes/engine.css')) }}?v=20261208-2">
     <link rel="stylesheet" id="activeThemeCss" href="{{ (($themeRegistry[$activeThemeSlug]['assets']['css'] ?? asset('themes/dark-pro/theme.css'))) . '?v=' . urlencode($themeRegistry[$activeThemeSlug]['version'] ?? '1.0') }}">
+    <script>
+        (function () {
+            var boot = window.__CAT_BOOT_THEME;
+            var el = document.getElementById('activeThemeCss');
+            if (boot && boot.meta && boot.meta.css && el) {
+                var targetHref = boot.meta.css + '?v=' + encodeURIComponent(boot.meta.version || '1.0');
+                if (el.getAttribute('href') !== targetHref) {
+                    el.setAttribute('href', targetHref);
+                }
+            }
+            var tm = document.querySelector('meta[name="theme-color"]');
+            if (tm && boot && boot.meta && boot.meta.theme_color) {
+                tm.setAttribute('content', boot.meta.theme_color);
+            }
+        })();
+    </script>
