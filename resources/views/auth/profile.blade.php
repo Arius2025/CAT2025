@@ -203,8 +203,8 @@
 
             <div class="profile-card apple-glass apple-glass-card">
                 <div class="profile-header">
-                    <h2 class="fw-800 mb-2" style="color: var(--text-primary);">Pengaturan Profil</h2>
-                    <p class="mb-0 apple-subtitle">Kelola informasi identitas dan keamanan akun Anda</p>
+                    <h2 class="fw-800 mb-2" style="color: #FFFFFF !important;">Pengaturan Profil</h2>
+                    <p class="mb-0 apple-subtitle" style="color: rgba(241, 245, 249, 0.90) !important;">Kelola informasi identitas dan keamanan akun Anda</p>
                     <div class="profile-avatar-large">
                         {{ strtoupper(substr($user->name, 0, 1)) }}
                     </div>

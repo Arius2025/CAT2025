@@ -3,6 +3,10 @@
     .guide-shell {
         padding-top: 1.5rem;
         padding-bottom: 4rem;
+        overflow-x: clip;
+    }
+    .guide-shell .row > * {
+        min-width: 0;
     }
     .guide-banner {
         margin-bottom: 1.5rem;
@@ -13,6 +17,17 @@
         border-radius: 18px;
         padding: 1.5rem;
         margin-bottom: 1.5rem;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+    .guide-card .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .guide-table {
+        margin-bottom: 0;
     }
     .guide-table th {
         font-size: 0.78rem;
@@ -27,6 +42,17 @@
         border-bottom: 1px solid var(--border);
         color: var(--text-primary);
         vertical-align: middle;
+    }
+    @media (max-width: 575.98px) {
+        .guide-card {
+            padding: 1rem;
+        }
+        .guide-table th,
+        .guide-table td {
+            padding: 0.5rem 0.35rem;
+            font-size: 0.74rem;
+            white-space: normal;
+        }
     }
     .guide-kisi-item {
         padding: 1rem 1.15rem;

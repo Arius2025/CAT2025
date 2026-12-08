@@ -30,7 +30,7 @@ class QuestionDisplaySupport
         }
 
         // 3. Try DERET ANGKA / HURUF Visualizer
-        $deretResult = self::tryParseDeret($text, $isDeretTopic, $kategori);
+        $deretResult = self::tryParseDeret($text, $isDeretTopic, $kategori, $subTopik);
         if ($deretResult !== null) {
             return $deretResult;
         }
@@ -72,8 +72,12 @@ class QuestionDisplaySupport
     /**
      * Parse and render Deret Angka/Huruf
      */
-    protected static function tryParseDeret(string $text, bool $isDeretTopic, string $kategori): ?string
+    protected static function tryParseDeret(string $text, bool $isDeretTopic, string $kategori, string $subTopik = ''): ?string
     {
+        if (preg_match('/analitis|silogisme|figural|spasial|matriks|wacana|kebangsaan|tkp|skb/i', $subTopik)) {
+            return null;
+        }
+
         // Token pattern: numbers (with optional decimals/fractions/signs), single uppercase letters, ?, ..., _, X, Y
         $tokenPat = '(?:[-+]?\d+(?:[.,\/]\d+)?|\b[A-Z]\b|\?{1,3}|\.{2,4}|_{1,4})';
         $seqPat = '/(' . $tokenPat . '(?:\s*,\s*' . $tokenPat . '){2,}(?:\s*,\s*' . $tokenPat . ')*)/i';
@@ -85,6 +89,12 @@ class QuestionDisplaySupport
         $rawSeq = $matches[1][0];
         $matchPos = $matches[1][1];
         $tokens = array_values(array_filter(array_map('trim', explode(',', $rawSeq))));
+
+        // Reject alphabetical entity sequences like (M, N, O, P) unless explicitly a Deret/Barisan sub_topik
+        $hasNumeric = (bool) preg_match('/\d/', $rawSeq);
+        if (!$hasNumeric && !$isDeretTopic) {
+            return null;
+        }
 
         // We require at least 3 distinct tokens
         if (count($tokens) < 3) {
@@ -149,8 +159,8 @@ class QuestionDisplaySupport
      */
     protected static function tryParseComparison(string $text, string $kategori, string $subTopik): ?string
     {
-        // Detect patterns like "x = ... dan y = ..." or "P = ... dan Q = ..."
-        if (!preg_match('/\b([xXpP])\s*=\s*([^,\n;]+?)\s*(?:,|dan|serta|sedangkan)\s*([yYqQ])\s*=\s*([^.\n;]+?)(?:\.|$|\n)/i', $text, $m)) {
+        // Detect patterns like "x = ... dan y = ..." or "P = ... dan Q = ...", stopping before ", maka..."
+        if (!preg_match('/\b([xXpP])\s*=\s*([^,\n;]+?)\s*(?:,|dan|serta|sedangkan)\s*([yYqQ])\s*=\s*([^,\.\n;]+?)(?=\s*(?:,|;|\bmaka\b|\bhubungan\b|\bnilai\b|\.|\n|$))/i', $text, $m)) {
             return null;
         }
 
@@ -159,8 +169,13 @@ class QuestionDisplaySupport
         $var2 = strtoupper($m[3]);
         $val2 = trim($m[4]);
 
-        $before = trim(substr($text, 0, strpos($text, $m[0])));
-        $after = trim(substr($text, strpos($text, $m[0]) + strlen($m[0])));
+        $matchPos = strpos($text, $m[0]);
+        $before = trim(substr($text, 0, $matchPos));
+        $after = trim(substr($text, $matchPos + strlen($m[0])));
+        $after = preg_replace('/^[,\.\s]+/', '', $after);
+        if ($after !== '' && preg_match('/^[\.\,\s]+$/', $after)) {
+            $after = '';
+        }
 
         $html = '<div class="soal-comparison-container my-3">';
         $html .= '<div class="soal-comparison-badge mb-2"><i class="fas fa-scale-balanced me-1"></i> Perbandingan Kuantitatif</div>';
@@ -200,6 +215,9 @@ class QuestionDisplaySupport
      */
     protected static function tryParseCerita(string $text, string $kategori, string $subTopik): ?string
     {
+        if (preg_match('/figural|spasial|matriks|gambar|pencerminan|visual/i', $subTopik)) {
+            return null;
+        }
         // Must be a case study or narrative (length >= 80)
         if (mb_strlen($text) < 80 && !in_array($kategori, ['TKP', 'TWK'], true)) {
             return null;

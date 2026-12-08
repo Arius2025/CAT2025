@@ -1798,20 +1798,27 @@
             min-width: 0;
             display: flex;
             justify-content: center;
+            overflow: hidden;
         }
 
         .desktop-topbar__menu-shell {
+            max-width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
             border-radius: 16px;
             border: 1px solid color-mix(in srgb, var(--border) 92%, transparent);
             background: color-mix(in srgb, var(--surface) 86%, transparent);
             padding: 4px;
+        }
+        .desktop-topbar__menu-shell::-webkit-scrollbar {
+            display: none;
         }
 
         .desktop-topbar__menu {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
+            gap: 2px;
             flex-wrap: nowrap;
         }
 
@@ -1827,14 +1834,16 @@
         .desktop-topbar__menu-link {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            min-height: 48px;
-            padding: 0 16px;
-            border-radius: 16px;
+            gap: 7px;
+            min-height: 44px;
+            padding: 0 12px;
+            font-size: 0.90rem;
+            border-radius: 12px;
             text-decoration: none;
             color: var(--text-secondary);
             font-weight: 700;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .desktop-topbar__menu-link i {
@@ -1862,10 +1871,11 @@
         }
 
         .desktop-topbar__actions {
+            flex-shrink: 0;
             display: inline-flex;
             align-items: center;
             justify-content: flex-end;
-            gap: 10px;
+            gap: 8px;
         }
 
         .desktop-topbar__icon-btn,
@@ -2081,11 +2091,17 @@
 
         @media (max-width: 1399px) {
             .desktop-topbar__menu-shell {
-                width: 100%;
+                width: auto;
+                max-width: 100%;
             }
-
+            .desktop-topbar__menu-link {
+                padding: 0 9px;
+                gap: 5px;
+                font-size: 0.84rem;
+                min-height: 40px;
+            }
             .desktop-topbar__user-name {
-                max-width: 112px;
+                max-width: 104px;
             }
         }
 
@@ -3254,13 +3270,31 @@ h1, h2, h3, h4, .apple-title, .exec-hero-title {
 }
 
 /* 5. Fluid Inputs & Selects */
-.apple-glass-input, .admin-form-control, .form-select.apple-glass-input {
+.apple-glass-input, .admin-form-control {
     border: 1.5px solid var(--cat-border-strong) !important;
     border-radius: 12px !important;
     padding: 10px 14px !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
-    background: var(--input-bg, #FFFFFF) !important;
+    background-color: var(--input-bg, #FFFFFF) !important;
     color: var(--text-primary) !important;
+}
+
+select.form-select,
+.form-select.apple-glass-input,
+.form-select.admin-form-control {
+    border: 1.5px solid var(--cat-border-strong) !important;
+    border-radius: 12px !important;
+    padding: 10px 2.35rem 10px 14px !important;
+    background-color: var(--input-bg, #FFFFFF) !important;
+    background-image: var(--bs-form-select-bg-img) !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.85rem center !important;
+    background-size: 16px 12px !important;
+    color: var(--text-primary) !important;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    appearance: none !important;
+    -webkit-appearance: none !important;
 }
 
 .apple-glass-input:focus, .admin-form-control:focus {
@@ -3392,5 +3426,5 @@ textarea:disabled,
     </style>
     @livewireStyles
     @stack('styles')
-    <link rel="stylesheet" href="{{ ($themeEngineCss ?? asset('themes/engine.css')) }}?v=20261206-3">
+    <link rel="stylesheet" href="{{ ($themeEngineCss ?? asset('themes/engine.css')) }}?v=20261208-1">
     <link rel="stylesheet" id="activeThemeCss" href="{{ (($themeRegistry[$activeThemeSlug]['assets']['css'] ?? asset('themes/dark-pro/theme.css'))) . '?v=' . urlencode($themeRegistry[$activeThemeSlug]['version'] ?? '1.0') }}">

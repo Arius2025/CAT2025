@@ -104,7 +104,7 @@ class AuthController extends Controller
                 ])->onlyInput('email');
             }
 
-            return redirect()->intended('/');
+            return redirect()->intended(route('ujian.index'));
         }
 
         return back()->withErrors([

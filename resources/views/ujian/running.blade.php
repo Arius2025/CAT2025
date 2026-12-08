@@ -463,6 +463,13 @@
         overflow-y: auto;
         padding: 30px 24px 90px 24px;
         scroll-behavior: smooth;
+        transition: padding-left 0.25s ease;
+    }
+
+    @media (min-width: 768px) {
+        .cat-main.sidebar-closed {
+            padding-left: 72px;
+        }
     }
 
     /* Question Card - Official CAT Workstation */
@@ -1005,7 +1012,7 @@
             <!-- Countdown Timer Pill -->
             <div class="cat-timer-pill" :class="timeLeft < 300 ? 'critical' : (timeLeft < 900 ? 'warning' : '')">
                 <i class="far fa-clock" :class="timeLeft < 300 ? 'text-danger' : 'text-warning'"></i>
-                <span class="cat-timer-number" id="timerDisplay">00:00</span>
+                <span class="cat-timer-number" id="timerDisplay">{{ sprintf('%02d:%02d', floor(max(0, (int) $ujian->sisa_waktu) / 60), max(0, (int) $ujian->sisa_waktu) % 60) }}</span>
             </div>
         </div>
     </header>
@@ -1122,7 +1129,7 @@
         </aside>
 
         <!-- MAIN QUESTION WORKSPACE -->
-        <main class="cat-main" id="examMainArea">
+        <main class="cat-main" id="examMainArea" :class="{ 'sidebar-closed': !sidebarOpen }">
             <div class="container-fluid px-0 px-md-3">
                 <div class="row justify-content-center">
                     <div class="col-xl-9 col-lg-11">
@@ -1215,7 +1222,7 @@
                                                     </div>
                                                 </template>
                                                 <!-- Opsi Teks -->
-                                                <div x-show="currentSoal['opsi_' + pilih.toLowerCase()] !== '-'" x-html="currentSoal['opsi_' + pilih.toLowerCase()]"></div>
+                                                <div x-show="shouldShowOptionText(currentSoal, pilih)" x-html="currentSoal['opsi_' + pilih.toLowerCase()]"></div>
                                             </div>
 
                                             <!-- Radio Indicator with Tactile Checkmark -->
@@ -1448,7 +1455,10 @@ function catExam() {
             
             const kategori = (soal.kategori || '').toUpperCase().trim();
             const subTopik = (soal.sub_topik || '').toLowerCase().trim();
-            const isDeretTopic = /deret|barisan|sequence|pola\s*angka/i.test(subTopik);
+            const isDeretTopic = /deret|barisan|sequence|pola\s*angka|pola\s*huruf/i.test(subTopik);
+            const hasVisualImage = Boolean(soal.gambar_path || soal.gambar_a || soal.gambar_b || soal.gambar_c || soal.gambar_d || soal.gambar_e);
+            const isFiguralOrSpatial = hasVisualImage || /(?:figural|spasial|matriks|pencerminan|rotasi|jaring|visual|gambar)/i.test(subTopik);
+            const isNonSequenceTopic = isFiguralOrSpatial || /(?:analitis|silogisme|penarikan\s*kesimpulan|logika|verbal|sinonim|antonim|analogi|wacana|pemahaman\s*bacaan|wawasan|kebangsaan|pancasila|uud|sejarah|nkri|integritas|bela\s*negara|nasionalisme|pelayanan|jejaring|sosial\s*budaya|tik|profesionalisme|anti\s*radikalisme)/i.test(subTopik);
             
             const esc = (str) => {
                 if (!str) return '';
@@ -1528,16 +1538,18 @@ function catExam() {
             }
 
             // 3. Try DERET ANGKA / HURUF Visualizer
-            const tokenPat = '(?:[-+]?\\d+(?:[.,\\/]?\\d+)?|\\b[A-Z]\\b|\\?{1,3}|\\.{2,4}|_{1,4})';
-            const seqPat = new RegExp('(' + tokenPat + '(?:\\s*,\\s*' + tokenPat + '){2,}(?:\\s*,\\s*' + tokenPat + ')*)', 'i');
-            const deretMatch = text.match(seqPat);
-            
-            if (deretMatch) {
-                const rawSeq = deretMatch[1];
-                const matchPos = deretMatch.index;
-                const tokens = rawSeq.split(',').map(t => t.trim()).filter(Boolean);
-                
-                if (tokens.length >= 3) {
+            if (!isNonSequenceTopic && !['TWK', 'TKP'].includes(kategori)) {
+                const tokenPat = '(?:[-+]?\\d+(?:[.,\\/]?\\d+)?|\\b[A-Z]\\b|\\?{1,3}|\\.{2,4}|_{1,4})';
+                const seqPat = new RegExp('(' + tokenPat + '(?:\\s*,\\s*' + tokenPat + '){2,}(?:\\s*,\\s*' + tokenPat + ')*)', 'i');
+                const deretMatch = text.match(seqPat);
+
+                if (deretMatch) {
+                    const rawSeq = deretMatch[1];
+                    const matchPos = deretMatch.index;
+                    const tokens = rawSeq.split(',').map(t => t.trim()).filter(Boolean);
+                    const hasNumericOrPlaceholder = tokens.some(t => /\d|\?|^_{1,4}$|^\.{2,4}$/.test(t));
+
+                    if (tokens.length >= 3 && (hasNumericOrPlaceholder || isDeretTopic)) {
                     let before = text.substring(0, matchPos).trim().replace(/[:\\s,]+$/, '');
                     let after = text.substring(matchPos + rawSeq.length).trim().replace(/^[.,\\s]+/, '');
                     
@@ -1579,16 +1591,17 @@ function catExam() {
                     
                     html += '</div>';
                     return html;
+                    }
                 }
             }
-            
-            // 3. Try PERBANDINGAN KUANTITATIF (X vs Y)
-            const compMatch = text.match(/\b([xXpP])\s*=\s*([^,\n;]+?)\s*(?:,|dan|serta|sedangkan)\s*([yYqQ])\s*=\s*([^.\n;]+?)(?:\.|\n|$)/i);
+
+            // 4. Try PERBANDINGAN KUANTITATIF (X vs Y)
+            const compMatch = text.match(/\b([xXpP])\s*=\s*([^,\n;]+?)\s*(?:,|dan|serta|sedangkan)\s*([yYqQ])\s*=\s*([^.\n;]+?)(?=\s*(?:,\s*(?:maka|sehingga|dengan|jadi|tentukan|manakah|hubungan|nilai)|[.;\n]|$))/i);
             if (compMatch) {
                 const var1 = compMatch[1].toUpperCase();
                 const val1 = compMatch[2].trim();
                 const var2 = compMatch[3].toUpperCase();
-                const val2 = compMatch[4].trim();
+                const val2 = compMatch[4].trim().replace(/[,\s]+$/, '');
                 
                 const fullMatch = compMatch[0];
                 const matchIdx = compMatch.index;
@@ -1770,7 +1783,7 @@ function catExam() {
             }
             
             // 7. Try SOAL CERITA / STUDI KASUS (Narrative + Core Question Stem)
-            if (text.length >= 80 || ['TKP', 'TWK'].includes(kategori)) {
+            if (!isFiguralOrSpatial && (text.length >= 80 || ['TKP', 'TWK'].includes(kategori))) {
                 const stemPatterns = [
                     /\b(?:Berdasarkan|Menurut|Dari|Sesuai)\s+(?:kasus|situasi|uraian|peristiwa|kondisi|wacana|bacaan|teks|pasal|ketentuan|deskripsi|simulasi|skenario)\s+[^.?!]+[,.]\s*(?:tindakan|sikap|langkah|keputusan|peran|upaya|manakah|apa|bagaimana|hal\s+apa)[^.?!]*[?:]?/i,
                     /\b(?:Sikap|Tindakan|Langkah|Keputusan|Upaya|Respon|Perilaku)\s+(?:yang\s+)?(?:paling\s+)?(?:tepat|bijak|efektif|seharusnya|dapat|mencerminkan|harus|diambil|Anda\s+lakukan)[^.?!]*[?:]?/i,
@@ -1866,14 +1879,36 @@ function catExam() {
                 } catch(e) {}
             }
 
+            this.renderTimerDisplay();
             this.startTimer();
             if (this.currentSoal && this.currentSoal.id) {
                 this.markAsVisited(this.currentSoal.id);
             }
         },
 
+        renderTimerDisplay() {
+            const safeSec = Math.max(0, Number(this.timeLeft) || 0);
+            const m = Math.floor(safeSec / 60);
+            const s = safeSec % 60;
+            const el = document.getElementById('timerDisplay');
+            if (el) {
+                el.innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }
+        },
+
+        shouldShowOptionText(soal, pilih) {
+            if (!soal) return false;
+            const key = 'opsi_' + String(pilih || '').toLowerCase();
+            const raw = String(soal[key] ?? '').trim();
+            if (!raw || raw === '-' || /^[-.\s_]+$/.test(raw)) {
+                return false;
+            }
+            return true;
+        },
+
         countAnswered() {
-            return Object.keys(this.jawabanUser).length;
+            if (!this.jawabanUser || typeof this.jawabanUser !== 'object') return 0;
+            return Object.values(this.jawabanUser).filter(v => v !== null && v !== undefined && String(v).trim() !== '').length;
         },
 
         countSkipped() {
@@ -1907,12 +1942,7 @@ function catExam() {
             setInterval(() => {
                 if (this.timeLeft > 0) {
                     this.timeLeft--;
-                    let m = Math.floor(this.timeLeft / 60);
-                    let s = this.timeLeft % 60;
-                    const el = document.getElementById('timerDisplay');
-                    if (el) {
-                        el.innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-                    }
+                    this.renderTimerDisplay();
                     
                     if (this.timeLeft % 3 === 0) {
                         localStorage.setItem('cat_exam_{{ $ujian->id }}', JSON.stringify({

@@ -247,8 +247,9 @@
             <div class="card-body p-4 p-md-5">
                 <div class="text-center mb-5">
                     <div class="mb-4 d-inline-block p-3 rounded-4 result-logo-panel">
-                        <img src="https://static.promediateknologi.id/crop/0x0:0x0/0x0/webp/photo/p2/108/2024/09/25/BKN-Background-3152179497.jpg" 
-                             style="width: 80px; height: 80px; object-fit: contain;">
+                        <img src="{{ asset('icons/cat-logo.png') }}?v=20261208-1"
+                             alt="Logo CAT SSCASN"
+                             style="width: 72px; height: 72px; object-fit: contain; border-radius: 14px;">
                     </div>
                     <h2 class="fw-800 mb-1" style="color: var(--text-primary); letter-spacing: -0.5px;">{{ $resultHeading }}</h2>
                     <p class="text-secondary small mb-0 opacity-75">{{ $resultSubheading }}</p>
@@ -485,9 +486,13 @@
                             <div class="p-3 border rounded-4 result-answer-panel" style="font-size: 0.9rem; border-color: var(--border-glass) !important;">
                                 <span class="text-secondary small fw-bold" style="letter-spacing: 1px;">JAWABAN ANDA</span><br>
                                 @if($jawabanUser && $jawabanUser !== '-')
+                                    @php
+                                        $userOptRaw = trim((string) ($s->{'opsi_'.strtolower($jawabanUser)} ?? ''));
+                                        $showUserOptText = $userOptRaw !== '' && !preg_match('/^[-.\s_]+$/', $userOptRaw);
+                                    @endphp
                                     <div class="mt-2 fw-bold" style="color: var(--text-primary);">
-                                        <span class="badge bg-secondary me-2">{{ $jawabanUser }}</span> 
-                                        {!! $s->{'opsi_'.strtolower($jawabanUser)} === '-' ? '' : $s->{'opsi_'.strtolower($jawabanUser)} !!}
+                                        <span class="badge bg-secondary me-2">{{ $jawabanUser }}</span>
+                                        {!! $showUserOptText ? $s->{'opsi_'.strtolower($jawabanUser)} : '' !!}
                                     </div>
                                     @if(isset($s->{'gambar_'.strtolower($jawabanUser)}) && $s->{'gambar_'.strtolower($jawabanUser)})
                                         <div class="mt-3 text-start">
@@ -517,9 +522,13 @@
                             @else
                                 <div class="p-3 border rounded-4 result-key-panel" style="font-size: 0.9rem; border-color: var(--accent-cyan) !important;">
                                     <span class="fw-bold small" style="color: var(--accent-cyan); letter-spacing: 1px;">KUNCI JAWABAN</span><br>
+                                    @php
+                                        $keyOptRaw = trim((string) ($s->{'opsi_'.strtolower($s->jawaban_benar)} ?? ''));
+                                        $showKeyOptText = $keyOptRaw !== '' && !preg_match('/^[-.\s_]+$/', $keyOptRaw);
+                                    @endphp
                                     <div class="mt-2 fw-bold" style="color: var(--text-primary);">
-                                        <span class="badge me-2 result-key-badge">{{ $s->jawaban_benar }}</span> 
-                                        {!! $s->{'opsi_'.strtolower($s->jawaban_benar)} === '-' ? '' : $s->{'opsi_'.strtolower($s->jawaban_benar)} !!}
+                                        <span class="badge me-2 result-key-badge">{{ $s->jawaban_benar }}</span>
+                                        {!! $showKeyOptText ? $s->{'opsi_'.strtolower($s->jawaban_benar)} : '' !!}
                                     </div>
                                     @if(isset($s->{'gambar_'.strtolower($s->jawaban_benar)}) && $s->{'gambar_'.strtolower($s->jawaban_benar)})
                                         <div class="mt-3 text-start">

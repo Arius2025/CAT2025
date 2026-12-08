@@ -100,17 +100,7 @@ class IndexDashboard extends Component
                         if (!isset($sets[$kat])) {
                             continue;
                         }
-                        $sig = !empty($s->hash_soal) ? (string) $s->hash_soal : sha1(implode('|', [
-                            $self->normalizeSoalText($s->teks_soal),
-                            $self->normalizeSoalText($s->opsi_a),
-                            $self->normalizeSoalText($s->opsi_b),
-                            $self->normalizeSoalText($s->opsi_c),
-                            $self->normalizeSoalText($s->opsi_d),
-                            $self->normalizeSoalText($s->opsi_e),
-                            ((string) $kat === 'TKP')
-                                ? json_encode($s->bobot_tkp ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
-                                : $self->normalizeSoalText($s->jawaban_benar),
-                        ]));
+                        $sig = Soal::stableSignature($s);
                         $sets[$kat][$sig] = true;
                     }
                 });

@@ -34,7 +34,7 @@
 
     <div class="apple-glass apple-glass-card p-3 p-md-4 mb-4">
         <div class="row g-3 align-items-center">
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <input
                     wire:model.live.debounce.300ms="search"
                     class="form-control apple-glass-input"
@@ -65,8 +65,8 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-1 text-md-end">
-                <button type="button" wire:click="resetFilters" class="apple-glass-btn apple-btn-outline d-inline-flex align-items-center justify-content-center">Reset</button>
+            <div class="col-md-2">
+                <button type="button" wire:click="resetFilters" class="apple-glass-btn apple-btn-outline w-100 d-inline-flex align-items-center justify-content-center">Reset</button>
             </div>
         </div>
     </div>

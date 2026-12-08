@@ -220,7 +220,7 @@
     <!-- Filter & Search Bar Terpadu -->
     <form method="GET" class="admin-filter-card">
         <div class="row g-3 align-items-end">
-            <div class="col-lg-3 col-md-6">
+            <div class="col-lg-4 col-md-6">
                 <label class="apple-label mb-1">Pencarian Cepat</label>
                 <div class="position-relative">
                     <input type="text" name="q" value="{{ $search }}" class="form-control apple-glass-input ps-4" placeholder="Cari ID, kata kunci, pembahasan...">
@@ -239,7 +239,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-lg-2 col-md-3">
+            <div class="col-lg-3 col-md-3">
                 <label class="apple-label mb-1">Mode Ujian</label>
                 <select name="exam_mode_id" class="form-select apple-glass-input">
                     <option value="">Semua Mode</option>
@@ -248,7 +248,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-lg-2 col-md-4">
+            <div class="col-lg-3 col-md-6">
                 <label class="apple-label mb-1">Sub Kategori</label>
                 <select name="sub_category_id" class="form-select apple-glass-input">
                     <option value="">Semua Sub Kategori</option>
@@ -257,7 +257,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-lg-1 col-md-4">
+            <div class="col-lg-3 col-md-6">
                 <label class="apple-label mb-1">Tingkat</label>
                 <select name="difficulty" class="form-select apple-glass-input">
                     <option value="">Semua</option>
@@ -266,7 +266,7 @@
                     <option value="hard" @selected($difficulty === 'hard')>Sulit</option>
                 </select>
             </div>
-            <div class="col-lg-2 col-md-4">
+            <div class="col-lg-5 col-md-6">
                 <label class="apple-label mb-1">Standar Soal</label>
                 <select name="standar_tahun" class="form-select apple-glass-input">
                     <option value="">Semua Standar</option>
@@ -275,12 +275,12 @@
                     <option value="obsolete" @selected(($standarTahun ?? '') === 'obsolete')>Materi Usang (Analogi Kata / Ketidaksamaan)</option>
                 </select>
             </div>
-            <div class="col-lg-2 col-md-4 d-flex gap-2">
+            <div class="col-lg-4 col-md-6 d-flex gap-2">
                 <button type="submit" class="apple-glass-btn apple-btn-primary flex-fill">
                     <i class="fas fa-filter me-1"></i> Filter
                 </button>
                 <a href="{{ route('admin.soal-bank.index') }}" class="apple-glass-btn apple-btn-outline" title="Reset filter">
-                    <i class="fas fa-rotate"></i>
+                    <i class="fas fa-rotate me-1"></i> Reset
                 </a>
             </div>
         </div>

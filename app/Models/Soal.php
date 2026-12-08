@@ -136,6 +136,38 @@ class Soal extends Model
         });
     }
 
+    public static function stableSignature(self $soal): string
+    {
+        if (!empty($soal->hash_soal)) {
+            $raw = trim((string) $soal->hash_soal);
+            return strlen($raw) > 40 ? sha1($raw) : $raw;
+        }
+
+        $normalize = static function ($value): string {
+            $s = strip_tags((string) ($value ?? ''));
+            $s = html_entity_decode($s, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $s = function_exists('mb_strtolower') ? mb_strtolower($s, 'UTF-8') : strtolower($s);
+            return (string) (preg_replace('/\s+/u', ' ', trim($s)) ?? '');
+        };
+
+        $parts = [
+            $normalize($soal->teks_soal),
+            $normalize($soal->opsi_a),
+            $normalize($soal->opsi_b),
+            $normalize($soal->opsi_c),
+            $normalize($soal->opsi_d),
+            $normalize($soal->opsi_e),
+        ];
+
+        if ((string) $soal->kategori === 'TKP') {
+            $parts[] = json_encode($soal->bobot_tkp ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        } else {
+            $parts[] = $normalize($soal->jawaban_benar);
+        }
+
+        return sha1(implode('|', $parts));
+    }
+
     /**
      * Scope tunggal (Single Source of Truth) untuk menyaring butir soal Figural/Spasial
      * tanpa menarik soal Deret Angka/Huruf yang hanya mengandung kata "Pola".

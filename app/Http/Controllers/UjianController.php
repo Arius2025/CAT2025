@@ -177,24 +177,7 @@ class UjianController extends Controller
      */
     private function soalSignature(Soal $soal): string
     {
-        if (!empty($soal->hash_soal)) return (string) $soal->hash_soal;
-
-        $parts = [
-            $this->normalizeSoalText($soal->teks_soal),
-            $this->normalizeSoalText($soal->opsi_a),
-            $this->normalizeSoalText($soal->opsi_b),
-            $this->normalizeSoalText($soal->opsi_c),
-            $this->normalizeSoalText($soal->opsi_d),
-            $this->normalizeSoalText($soal->opsi_e),
-        ];
-
-        if ((string) $soal->kategori === 'TKP') {
-            $parts[] = json_encode($soal->bobot_tkp ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        } else {
-            $parts[] = $this->normalizeSoalText($soal->jawaban_benar);
-        }
-
-        return sha1(implode('|', $parts));
+        return Soal::stableSignature($soal);
     }
 
     /**
@@ -232,6 +215,10 @@ class UjianController extends Controller
                     ->forExamMode($examModeId, $defaultSkdId)
                     ->forSubCategory($subCategoryId);
                 if ($subTopikFilter !== '') $unusedQuery->where('sub_topik', $subTopikFilter);
+                $unusedQuery->orderByRaw('CASE WHEN kategori = ? THEN 0 ELSE 1 END', [strtoupper(trim($kategori))]);
+                if ($subCategoryId && Schema::hasColumn('soals', 'sub_category_id')) {
+                    $unusedQuery->orderByRaw('CASE WHEN sub_category_id = ? THEN 0 ELSE 1 END', [(int) $subCategoryId]);
+                }
                 if (Schema::hasColumn('soals', 'standar_tahun')) {
                     $unusedQuery->orderByRaw("CASE WHEN standar_tahun = '2027' THEN 0 ELSE 1 END");
                 }
@@ -279,6 +266,10 @@ class UjianController extends Controller
                     ->forExamMode($examModeId, $defaultSkdId)
                     ->forSubCategory($subCategoryId);
                 if ($subTopikFilter !== '') $fb->where('sub_topik', $subTopikFilter);
+                $fb->orderByRaw('CASE WHEN kategori = ? THEN 0 ELSE 1 END', [strtoupper(trim($kategori))]);
+                if ($subCategoryId && Schema::hasColumn('soals', 'sub_category_id')) {
+                    $fb->orderByRaw('CASE WHEN sub_category_id = ? THEN 0 ELSE 1 END', [(int) $subCategoryId]);
+                }
                 if (Schema::hasColumn('soals', 'standar_tahun')) {
                     $fb->orderByRaw("CASE WHEN standar_tahun = '2027' THEN 0 ELSE 1 END");
                 }
@@ -833,10 +824,12 @@ class UjianController extends Controller
         if (Schema::hasColumn('ujians', 'package_snapshot')) {
             $payload['package_snapshot'] = $this->packageSnapshotPayload($packageConfig, $paket, $soalsRaw);
         }
-        $ujian = Ujian::create($payload);
-
-        // Record all shown questions for rotation (anti-repeat across exams).
-        $this->touchUserSoalHistory((int) $user->id, (int) $ujian->id, $soalsRaw);
+        $ujian = DB::transaction(function () use ($payload, $user, $soalsRaw) {
+            $created = Ujian::create($payload);
+            // Record all shown questions for rotation (anti-repeat across exams).
+            $this->touchUserSoalHistory((int) $user->id, (int) $created->id, $soalsRaw);
+            return $created;
+        });
 
         return redirect()->route('ujian.show', $ujian->id);
     }
@@ -921,11 +914,13 @@ class UjianController extends Controller
         if (Schema::hasColumn('ujians', 'package_snapshot')) {
             $payload['package_snapshot'] = $this->packageSnapshotPayload($packageConfig, $request->paket, $soalsRaw);
         }
-        $ujian = Ujian::create($payload);
-
-        // Record all shown questions for rotation (anti-repeat across exams).
-        $uid = (int) auth()->id();
-        if ($uid > 0) $this->touchUserSoalHistory($uid, (int) $ujian->id, $soalsRaw);
+        $ujian = DB::transaction(function () use ($payload, $soalsRaw) {
+            $created = Ujian::create($payload);
+            // Record all shown questions for rotation (anti-repeat across exams).
+            $uid = (int) auth()->id();
+            if ($uid > 0) $this->touchUserSoalHistory($uid, (int) $created->id, $soalsRaw);
+            return $created;
+        });
 
         return redirect()->route('ujian.show', $ujian->id);
     }
@@ -1035,6 +1030,7 @@ class UjianController extends Controller
         if (Schema::hasColumn('ujians', 'duration_minutes')) $payload['duration_minutes'] = intdiv($waktuTotalDetik, 60);
         $ujian->update($payload);
         app(\App\Services\LearningAnalysisService::class)->persistExamAnswers($ujian->fresh(), (array) ($scored['answers'] ?? []));
+        Cache::forget('coach:dashboard:' . (int) $ujian->user_id);
 
         return redirect()->route('ujian.hasil', $id);
     }

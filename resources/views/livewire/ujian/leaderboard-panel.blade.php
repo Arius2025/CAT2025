@@ -28,7 +28,7 @@
 
     <div class="apple-glass apple-glass-card p-3 p-md-4 mb-4">
         <div class="row g-3 align-items-center">
-            <div class="col-lg-4">
+            <div class="col-12">
                 <div class="d-flex flex-wrap gap-2">
                     @foreach(['D' => 'Full Tryout', 'A' => 'Paket A', 'B' => 'Paket B', 'C' => 'Paket C'] as $code => $label)
                         <button
@@ -41,7 +41,14 @@
                     @endforeach
                 </div>
             </div>
-            <div class="col-lg-2">
+            <div class="col-md-4">
+                <input
+                    wire:model.live.debounce.300ms="search"
+                    class="form-control apple-glass-input"
+                    placeholder="Cari nama peserta..."
+                >
+            </div>
+            <div class="col-md-3">
                 <select wire:model.live="examModeId" class="form-select apple-glass-input">
                     <option value="">Semua Mode</option>
                     @foreach($this->examModes as $mode)
@@ -49,7 +56,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-lg-3">
+            <div class="col-md-3">
                 <select wire:model.live="subCategoryId" class="form-select apple-glass-input">
                     <option value="">Semua Sub Kategori</option>
                     @foreach($this->subCategories as $subCategory)
@@ -57,15 +64,8 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-lg-2">
-                <input
-                    wire:model.live.debounce.300ms="search"
-                    class="form-control apple-glass-input"
-                    placeholder="Cari nama peserta..."
-                >
-            </div>
-            <div class="col-lg-1 text-lg-end">
-                <button type="button" wire:click="resetFilters" class="apple-glass-btn apple-btn-outline">Reset</button>
+            <div class="col-md-2">
+                <button type="button" wire:click="resetFilters" class="apple-glass-btn apple-btn-outline w-100 d-inline-flex align-items-center justify-content-center">Reset</button>
             </div>
         </div>
     </div>

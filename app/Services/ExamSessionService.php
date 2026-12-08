@@ -92,27 +92,7 @@ class ExamSessionService
 
     private function soalSignature(Soal $soal): string
     {
-        if (!empty($soal->hash_soal)) {
-            $raw = trim((string) $soal->hash_soal);
-            return strlen($raw) > 40 ? sha1($raw) : $raw;
-        }
-
-        $parts = [
-            $this->normalizeSoalText($soal->teks_soal),
-            $this->normalizeSoalText($soal->opsi_a),
-            $this->normalizeSoalText($soal->opsi_b),
-            $this->normalizeSoalText($soal->opsi_c),
-            $this->normalizeSoalText($soal->opsi_d),
-            $this->normalizeSoalText($soal->opsi_e),
-        ];
-
-        if ((string) $soal->kategori === 'TKP') {
-            $parts[] = json_encode($soal->bobot_tkp ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        } else {
-            $parts[] = $this->normalizeSoalText($soal->jawaban_benar);
-        }
-
-        return sha1(implode('|', $parts));
+        return Soal::stableSignature($soal);
     }
 
     private function getUserUsedSoalSets(int $userId): array

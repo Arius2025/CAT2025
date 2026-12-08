@@ -363,101 +363,126 @@
         const history = analysis.history || {};
         const summary = analysis.summary || {};
 
-        const styles = getComputedStyle(document.body);
-        const color = (name, fallback = '') => (styles.getPropertyValue(name) || fallback).trim() || fallback;
-        const theme = {
-            text: color('--text-primary', '#e5eefc'),
-            textMuted: color('--text-secondary', '#9fb5d1'),
-            success: color('--success', '#10b981'),
-            danger: color('--danger', '#ef4444'),
-            warning: color('--warning', '#f59e0b'),
-            accent: color('--accent', '#3b82f6'),
-            accentSoft: color('--accent-soft', 'rgba(59,130,246,0.18)'),
-            border: color('--border', 'rgba(148,163,184,0.18)'),
+        const resolveTheme = () => {
+            const isLight = (document.body.getAttribute('data-bs-theme') || document.documentElement.getAttribute('data-bs-theme') || 'light') === 'light';
+            const styles = getComputedStyle(document.body);
+            const color = (name, fallback = '') => (styles.getPropertyValue(name) || fallback).trim() || fallback;
+            return {
+                text: color('--text-primary', isLight ? '#0f172a' : '#e5eefc'),
+                textMuted: color('--text-secondary', isLight ? '#475569' : '#9fb5d1'),
+                success: color('--success', '#10b981'),
+                danger: color('--danger', '#ef4444'),
+                warning: color('--warning', '#f59e0b'),
+                accent: color('--accent', '#3b82f6'),
+                accentSoft: color('--accent-soft', 'rgba(59,130,246,0.18)'),
+                border: color('--border', isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.18)'),
+            };
         };
-        const timeline = Array.isArray(history.timeline) ? history.timeline : [];
-        const weekly = Array.isArray(history.weekly) ? history.weekly : [];
 
-        const donutEl = document.getElementById('analysisDonut');
-        if (donutEl) {
-            new Chart(donutEl, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Benar', 'Salah'],
-                    datasets: [{
-                        data: [summary.total_correct || 0, summary.total_wrong || 0],
-                        backgroundColor: [theme.success, theme.danger],
-                        borderWidth: 0,
-                    }],
-                },
-                options: {
-                    plugins: { legend: { labels: { color: theme.text } } },
-                },
-            });
-        }
+        const renderCharts = () => {
+            const theme = resolveTheme();
+            const timeline = Array.isArray(history.timeline) ? history.timeline : [];
+            const weekly = Array.isArray(history.weekly) ? history.weekly : [];
 
-        const trendEl = document.getElementById('analysisTrend');
-        if (trendEl) {
-            new Chart(trendEl, {
-                data: {
-                    labels: timeline.map(row => row.label || row.date),
-                    datasets: [
-                        {
-                            type: 'line',
-                            label: 'Accuracy %',
-                            data: timeline.map(row => row.accuracy || 0),
-                            borderColor: theme.success,
+            window.__catAnalysisCharts = window.__catAnalysisCharts || [];
+            window.__catAnalysisCharts.forEach(c => { try { c.destroy(); } catch (e) {} });
+            window.__catAnalysisCharts = [];
+
+            const donutEl = document.getElementById('analysisDonut');
+            if (donutEl) {
+                window.__catAnalysisCharts.push(new Chart(donutEl, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Benar', 'Salah'],
+                        datasets: [{
+                            data: [summary.total_correct || 0, summary.total_wrong || 0],
+                            backgroundColor: [theme.success, theme.danger],
+                            borderWidth: 0,
+                        }],
+                    },
+                    options: {
+                        plugins: { legend: { labels: { color: theme.text } } },
+                    },
+                }));
+            }
+
+            const trendEl = document.getElementById('analysisTrend');
+            if (trendEl) {
+                window.__catAnalysisCharts.push(new Chart(trendEl, {
+                    data: {
+                        labels: timeline.map(row => row.label || row.date),
+                        datasets: [
+                            {
+                                type: 'line',
+                                label: 'Accuracy %',
+                                data: timeline.map(row => row.accuracy || 0),
+                                borderColor: theme.success,
+                                backgroundColor: theme.accentSoft,
+                                tension: 0.35,
+                                yAxisID: 'y',
+                            },
+                            {
+                                type: 'bar',
+                                label: 'Score',
+                                data: timeline.map(row => row.score || 0),
+                                backgroundColor: theme.accentSoft,
+                                borderColor: theme.accent,
+                                yAxisID: 'y1',
+                            }
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: { legend: { labels: { color: theme.text } } },
+                        scales: {
+                            x: { ticks: { color: theme.textMuted }, grid: { color: theme.border } },
+                            y: { beginAtZero: true, max: 100, position: 'left', ticks: { color: theme.textMuted }, grid: { color: theme.border } },
+                            y1: { beginAtZero: true, position: 'right', ticks: { color: theme.textMuted }, grid: { drawOnChartArea: false, color: theme.border } },
+                        },
+                    },
+                }));
+            }
+
+            const weeklyEl = document.getElementById('analysisWeekly');
+            if (weeklyEl) {
+                window.__catAnalysisCharts.push(new Chart(weeklyEl, {
+                    type: 'line',
+                    data: {
+                        labels: weekly.map(row => row.label),
+                        datasets: [{
+                            label: 'Weekly Accuracy %',
+                            data: weekly.map(row => row.accuracy || 0),
+                            borderColor: theme.warning,
                             backgroundColor: theme.accentSoft,
                             tension: 0.35,
-                            yAxisID: 'y',
-                        },
-                        {
-                            type: 'bar',
-                            label: 'Score',
-                            data: timeline.map(row => row.score || 0),
-                            backgroundColor: theme.accentSoft,
-                            borderColor: theme.accent,
-                            yAxisID: 'y1',
-                        }
-                    ],
-                },
-                options: {
-                    responsive: true,
-                    interaction: { mode: 'index', intersect: false },
-                    plugins: { legend: { labels: { color: theme.text } } },
-                    scales: {
-                        x: { ticks: { color: theme.textMuted }, grid: { color: theme.border } },
-                        y: { beginAtZero: true, max: 100, position: 'left', ticks: { color: theme.textMuted }, grid: { color: theme.border } },
-                        y1: { beginAtZero: true, position: 'right', ticks: { color: theme.textMuted }, grid: { drawOnChartArea: false, color: theme.border } },
+                            fill: true,
+                        }],
                     },
-                },
-            });
+                    options: {
+                        plugins: { legend: { labels: { color: theme.text } } },
+                        scales: {
+                            x: { ticks: { color: theme.textMuted }, grid: { color: theme.border } },
+                            y: { beginAtZero: true, max: 100, ticks: { color: theme.textMuted }, grid: { color: theme.border } },
+                        },
+                    },
+                }));
+            }
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', renderCharts);
+        } else {
+            renderCharts();
         }
 
-        const weeklyEl = document.getElementById('analysisWeekly');
-        if (weeklyEl) {
-            new Chart(weeklyEl, {
-                type: 'line',
-                data: {
-                    labels: weekly.map(row => row.label),
-                    datasets: [{
-                        label: 'Weekly Accuracy %',
-                        data: weekly.map(row => row.accuracy || 0),
-                        borderColor: theme.warning,
-                        backgroundColor: theme.accentSoft,
-                        tension: 0.35,
-                        fill: true,
-                    }],
-                },
-                options: {
-                    plugins: { legend: { labels: { color: theme.text } } },
-                    scales: {
-                        x: { ticks: { color: theme.textMuted }, grid: { color: theme.border } },
-                        y: { beginAtZero: true, max: 100, ticks: { color: theme.textMuted }, grid: { color: theme.border } },
-                    },
-                },
-            });
-        }
+        const themeObserver = new MutationObserver((mutations) => {
+            if (mutations.some(m => m.attributeName === 'data-bs-theme')) {
+                renderCharts();
+            }
+        });
+        themeObserver.observe(document.body, { attributes: true, attributeFilter: ['data-bs-theme'] });
+        themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] });
     })();
 </script>
 @endpush
