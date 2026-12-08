@@ -60,8 +60,8 @@
 
     <form method="GET" class="apple-glass apple-glass-card rank-filter-panel p-3 p-md-4 mb-4">
         <div class="row g-3 align-items-center">
-            <div class="col-md-4"><input name="q" value="{{ $search }}" class="form-control apple-glass-input" placeholder="Cari nama peserta..."></div>
-            <div class="col-md-2">
+            <div class="col-lg-3 col-md-6"><input name="q" value="{{ $search }}" class="form-control apple-glass-input" placeholder="Cari nama peserta..."></div>
+            <div class="col-lg-2 col-md-3">
                 <select name="paket" class="form-select apple-glass-input">
                     <option value="">Semua Paket</option>
                     @foreach(['A'=>'Paket A','B'=>'Paket B','C'=>'Paket C','D'=>'Paket D'] as $code => $label)
@@ -69,7 +69,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-2">
+            <div class="col-lg-2 col-md-3">
                 <select name="exam_mode_id" class="form-select apple-glass-input">
                     <option value="">Semua Mode</option>
                     @foreach($examModes as $mode)
@@ -77,7 +77,7 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-lg-3 col-md-6">
                 <select name="sub_category_id" class="form-select apple-glass-input">
                     <option value="">Semua Sub Kategori</option>
                     @foreach($subCategories as $subCategory)
@@ -85,9 +85,9 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-1 d-flex gap-2 justify-content-md-end rank-filter-actions">
-                <button type="submit" class="apple-glass-btn apple-btn-primary">Cari</button>
-                <a href="{{ route('ujian.dashboard') }}" class="apple-glass-btn apple-btn-outline text-decoration-none">Reset</a>
+            <div class="col-lg-2 col-md-6 d-flex gap-2 justify-content-lg-end rank-filter-actions">
+                <button type="submit" class="apple-glass-btn apple-btn-primary flex-fill justify-content-center">Cari</button>
+                <a href="{{ route('ujian.dashboard') }}" class="apple-glass-btn apple-btn-outline text-decoration-none flex-fill justify-content-center">Reset</a>
             </div>
         </div>
     </form>

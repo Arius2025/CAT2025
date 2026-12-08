@@ -2093,11 +2093,16 @@
             .desktop-topbar__menu-shell {
                 width: auto;
                 max-width: 100%;
+                padding: 4px 6px;
+            }
+            .desktop-topbar__menu {
+                justify-content: flex-start;
+                gap: 1px;
             }
             .desktop-topbar__menu-link {
-                padding: 0 9px;
+                padding: 0 7px;
                 gap: 5px;
-                font-size: 0.84rem;
+                font-size: 0.82rem;
                 min-height: 40px;
             }
             .desktop-topbar__user-name {
@@ -3291,10 +3296,27 @@ select.form-select,
     background-position: right 0.85rem center !important;
     background-size: 16px 12px !important;
     color: var(--text-primary) !important;
+    line-height: 1.4 !important;
     white-space: nowrap;
     text-overflow: ellipsis;
     appearance: none !important;
     -webkit-appearance: none !important;
+}
+
+select.form-select:not([multiple]):not([size]),
+.form-select.apple-glass-input:not([multiple]):not([size]),
+.form-select.admin-form-control:not([multiple]):not([size]) {
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 48px !important;
+    overflow: hidden !important;
+}
+
+select.form-select:not([multiple]):not([size])::picker-icon,
+.form-select.apple-glass-input:not([multiple]):not([size])::picker-icon,
+.form-select.admin-form-control:not([multiple]):not([size])::picker-icon {
+    display: none !important;
+    content: none !important;
 }
 
 .apple-glass-input:focus, .admin-form-control:focus {
@@ -3426,5 +3448,5 @@ textarea:disabled,
     </style>
     @livewireStyles
     @stack('styles')
-    <link rel="stylesheet" href="{{ ($themeEngineCss ?? asset('themes/engine.css')) }}?v=20261208-1">
+    <link rel="stylesheet" href="{{ ($themeEngineCss ?? asset('themes/engine.css')) }}?v=20261208-2">
     <link rel="stylesheet" id="activeThemeCss" href="{{ (($themeRegistry[$activeThemeSlug]['assets']['css'] ?? asset('themes/dark-pro/theme.css'))) . '?v=' . urlencode($themeRegistry[$activeThemeSlug]['version'] ?? '1.0') }}">

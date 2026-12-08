@@ -61,10 +61,25 @@ body[data-theme] select.form-select {
   padding-right: 2.35rem !important;
   color: var(--input-text) !important;
   border-color: var(--input-border) !important;
+  line-height: 1.4 !important;
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
   appearance: none !important;
   -webkit-appearance: none !important;
+}
+
+body[data-theme] .form-select:not([multiple]):not([size]),
+body[data-theme] select.form-select:not([multiple]):not([size]) {
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 48px !important;
+  overflow: hidden !important;
+}
+
+body[data-theme] .form-select:not([multiple]):not([size])::picker-icon,
+body[data-theme] select.form-select:not([multiple]):not([size])::picker-icon {
+  display: none !important;
+  content: none !important;
 }
 
 body[data-theme] .form-control::placeholder,

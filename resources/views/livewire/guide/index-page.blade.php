@@ -47,10 +47,16 @@
         .guide-card {
             padding: 1rem;
         }
-        .guide-table th,
+        .guide-table th {
+            padding: 0.45rem 0.2rem;
+            font-size: 0.62rem;
+            letter-spacing: 0.01em;
+            line-height: 1.25;
+            white-space: normal;
+        }
         .guide-table td {
-            padding: 0.5rem 0.35rem;
-            font-size: 0.74rem;
+            padding: 0.5rem 0.2rem;
+            font-size: 0.72rem;
             white-space: normal;
         }
     }
@@ -115,11 +121,11 @@
                         <thead>
                             <tr>
                                 <th>Subtes</th>
-                                <th>Jumlah Soal</th>
-                                <th>Ambang Batas</th>
-                                <th>Skor Benar</th>
+                                <th><span class="d-none d-sm-inline">Jumlah </span>Soal</th>
+                                <th><span class="d-none d-sm-inline">Ambang </span>Batas</th>
+                                <th>Benar</th>
                                 <th>Salah / Kosong</th>
-                                <th>Skor Maksimal</th>
+                                <th><span class="d-none d-sm-inline">Skor </span>Maks</th>
                             </tr>
                         </thead>
                         <tbody class="font-monospace tabular-nums">
