@@ -54,6 +54,11 @@ foreach ($bladeFiles as $fullPath) {
         if (preg_match('/\bbg-opacity-(15|20|30|35|40|45|60|65|70|80|85|90|95)\b/', $line, $m)) {
             $errors[] = "[BOOTSTRAP-OPACITY] Invalid class '{$m[0]}' in {$rel}:{$ln} (use .cat-badge-soft--* or bg-opacity-10/25).";
         }
+
+        // Rule B2: No internal developer debug notes in user-facing UI copy
+        if (preg_match('/tanpa\s+Livewire|filter\s+GET\s+biasa/i', $line)) {
+            $errors[] = "[COPY-HYGIENE] Internal developer note found in user-facing view {$rel}:{$ln}.";
+        }
     }
 
     // Rule C: Multi-button filter actions squeezed into col-md-1 / col-lg-1
@@ -116,6 +121,11 @@ if ($engineCss !== '') {
     }
     if (!str_contains($engineCss, '::picker-icon')) {
         $errors[] = "[SELECT-GUARD] Missing ::picker-icon rule in public/themes/engine.css.";
+    }
+    foreach (['.start-page-hero', '.coach-hero', '.rank-summary', '.leader-mode-stat', '.theme-preview-card'] as $selector) {
+        if (!str_contains($engineCss, $selector)) {
+            $errors[] = "[THEME-HARMONY] Missing global harmonization selector '{$selector}' in public/themes/engine.css.";
+        }
     }
 }
 

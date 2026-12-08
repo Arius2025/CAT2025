@@ -112,7 +112,7 @@
         <div class="start-page-grid">
             <div>
                 <h1 class="apple-title mb-2">Mulai Sesi Ujian</h1>
-                <div class="apple-subtitle">Halaman ini saya samakan arahnya dengan modal mulai ujian: modern, singkat, dan tetap mudah dipakai tanpa ketergantungan Livewire.</div>
+                <div class="apple-subtitle">Pilih mode seleksi, formasi, dan paket simulasi sesuai target CASN 2027 Anda.</div>
             </div>
             <div class="start-page-card">
                 <div class="apple-label">Saran</div>

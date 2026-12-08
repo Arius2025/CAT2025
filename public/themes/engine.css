@@ -137,13 +137,18 @@ body[data-theme] .text-muted {
    POST-STACK GLOBAL UNIFIED OVERRIDES (Ensures ALL views share 1 fluid look)
    ========================================================================== */
 body[data-theme] .cat-hero-surface,
+body[data-theme] .cat-hero-surface,
 body[data-theme] .page-hero,
 body[data-theme] .rank-hero,
 body[data-theme] .leader-hero,
 body[data-theme] .guide-banner,
-body[data-theme] .admin-page-hero {
+body[data-theme] .admin-page-hero,
+body[data-theme] .start-page-hero,
+body[data-theme] .coach-hero,
+body[data-theme] .analysis-hero,
+body[data-theme] .bookmark-hero {
   border-radius: 22px !important;
-  padding: clamp(1.25rem, 2.5vw, 2rem) !important;
+  padding: clamp(1.15rem, 2.5vw, 2rem) !important;
   transition: box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease !important;
 }
 
@@ -152,7 +157,11 @@ body[data-bs-theme="light"] .page-hero,
 body[data-bs-theme="light"] .rank-hero,
 body[data-bs-theme="light"] .leader-hero,
 body[data-bs-theme="light"] .guide-banner,
-body[data-bs-theme="light"] .admin-page-hero {
+body[data-bs-theme="light"] .admin-page-hero,
+body[data-bs-theme="light"] .start-page-hero,
+body[data-bs-theme="light"] .coach-hero,
+body[data-bs-theme="light"] .analysis-hero,
+body[data-bs-theme="light"] .bookmark-hero {
   background: linear-gradient(145deg, #FFFFFF 0%, #F4F8FF 58%, #EBF2FF 100%) !important;
   border: 1px solid #D5E2F6 !important;
   box-shadow: 0 10px 30px -6px rgba(15, 41, 66, 0.08), 0 2px 8px rgba(15, 41, 66, 0.03) !important;
@@ -164,27 +173,94 @@ body[data-bs-theme="dark"] .page-hero,
 body[data-bs-theme="dark"] .rank-hero,
 body[data-bs-theme="dark"] .leader-hero,
 body[data-bs-theme="dark"] .guide-banner,
-body[data-bs-theme="dark"] .admin-page-hero {
+body[data-bs-theme="dark"] .admin-page-hero,
+body[data-bs-theme="dark"] .start-page-hero,
+body[data-bs-theme="dark"] .coach-hero,
+body[data-bs-theme="dark"] .analysis-hero,
+body[data-bs-theme="dark"] .bookmark-hero {
   background: linear-gradient(145deg, #162238 0%, #0F172A 100%) !important;
   border: 1px solid rgba(148, 163, 184, 0.18) !important;
   box-shadow: 0 14px 36px rgba(2, 6, 23, 0.42) !important;
   color: #F8FAFC !important;
 }
 
-body[data-theme] .admin-hero-kicker {
+body[data-theme] .admin-hero-kicker,
+body[data-theme] .start-page-kicker {
   background: var(--cat-primary-soft, rgba(29, 78, 216, 0.10)) !important;
   border: 1px solid rgba(29, 78, 216, 0.22) !important;
   color: var(--cat-primary, #1D4ED8) !important;
 }
 
+body[data-bs-theme="dark"] .admin-hero-kicker,
+body[data-bs-theme="dark"] .start-page-kicker {
+  color: #93C5FD !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+}
+
 body[data-theme] .admin-card,
+body[data-theme] .admin-filter-card,
 body[data-theme] .user-access-card,
 body[data-theme] .apple-glass-card,
 body[data-theme] .cat-panel,
 body[data-theme] .sscasn-track-card,
-body[data-theme] .guide-card {
+body[data-theme] .guide-card,
+body[data-theme] .coach-card,
+body[data-theme] .coach-panel,
+body[data-theme] .start-page-card,
+body[data-theme] .bookmark-card {
   border-radius: 18px !important;
   border-color: var(--cat-border, #DCE5F2) !important;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Harmonized Sub-Surface Stat, Summary & Preview Tiles (Light & Dark Adaptive) */
+body[data-bs-theme="light"] .rank-summary,
+body[data-bs-theme="light"] .rank-mode-stat,
+body[data-bs-theme="light"] .leader-mode-stat,
+body[data-bs-theme="light"] .start-page-step,
+body[data-bs-theme="light"] .theme-preview-card,
+body[data-bs-theme="light"] .pref-card,
+body[data-bs-theme="light"] .page-stat-card,
+body[data-bs-theme="light"] .admin-stat-box,
+body[data-bs-theme="light"] .admin-kpi-card {
+  background: #F8FAFC !important;
+  border: 1px solid #DCE5F2 !important;
+  color: var(--text-primary) !important;
+}
+
+body[data-bs-theme="light"] .sub-badge-soft,
+body[data-bs-theme="light"] .rank-badge:not(.rank-1):not(.rank-2):not(.rank-3) {
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+  color: #1E293B !important;
+}
+
+body[data-bs-theme="dark"] .rank-summary,
+body[data-bs-theme="dark"] .rank-mode-stat,
+body[data-bs-theme="dark"] .leader-mode-stat,
+body[data-bs-theme="dark"] .start-page-step,
+body[data-bs-theme="dark"] .theme-preview-card,
+body[data-bs-theme="dark"] .pref-card,
+body[data-bs-theme="dark"] .page-stat-card,
+body[data-bs-theme="dark"] .admin-stat-box,
+body[data-bs-theme="dark"] .admin-kpi-card {
+  background: rgba(15, 23, 42, 0.54) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  color: #F8FAFC !important;
+}
+
+/* Harmonized Table Rhythm Across All Pages */
+body[data-theme] .table thead th {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+body[data-theme] .table tbody td {
+  vertical-align: middle;
 }
 
 body[data-theme] .apple-btn-primary,

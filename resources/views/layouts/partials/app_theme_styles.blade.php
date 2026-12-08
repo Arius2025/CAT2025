@@ -3639,7 +3639,7 @@ textarea:disabled,
     </style>
     @livewireStyles
     @stack('styles')
-    <link rel="stylesheet" href="{{ ($themeEngineCss ?? asset('themes/engine.css')) }}?v=20261208-2">
+    <link rel="stylesheet" href="{{ ($themeEngineCss ?? asset('themes/engine.css')) }}?v=20261208-3">
     <link rel="stylesheet" id="activeThemeCss" href="{{ (($themeRegistry[$activeThemeSlug]['assets']['css'] ?? asset('themes/dark-pro/theme.css'))) . '?v=' . urlencode($themeRegistry[$activeThemeSlug]['version'] ?? '1.0') }}">
     <script>
         (function () {

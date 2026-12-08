@@ -30,7 +30,7 @@
             <div>
                 <div class="apple-kicker">Ranking</div>
                 <h2 class="apple-title mb-2">Ranking Simulasi Ujian</h2>
-                <div class="apple-subtitle">Filter kembali ke mode biasa, jadi lebih stabil tanpa Livewire.</div>
+                <div class="apple-subtitle">Pantau peringkat dan capaian nilai simulasi seluruh peserta secara akurat berdasarkan mode dan paket ujian.</div>
             </div>
             <div class="d-flex flex-wrap gap-3 w-100 w-lg-auto">
                 <div class="rank-summary">

@@ -31,7 +31,7 @@
             <div>
                 <div class="apple-kicker">Klasemen</div>
                 <h1 class="apple-title mb-2">Papan Peringkat Tryout</h1>
-                <div class="apple-subtitle">Klasemen kembali ke filter GET biasa supaya stabil di semua perangkat.</div>
+                <div class="apple-subtitle">Bandingkan skor terbaik peserta berdasarkan paket tryout, mode seleksi, dan formasi target.</div>
             </div>
             <div class="d-flex flex-wrap gap-3">
                 <div class="apple-pill total">{{ $rankings->count() }} peserta</div>
