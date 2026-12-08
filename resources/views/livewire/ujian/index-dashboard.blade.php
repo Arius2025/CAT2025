@@ -902,7 +902,7 @@
                                     <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
                                         <span class="cat-mode-tag {{ $badgeClass }}">{{ $modeName }}</span>
                                         <span class="small font-monospace" style="color: var(--civic-muted); font-size: 0.76rem;">{{ $pkgLabel }}</span>
-                                        <span class="badge {{ $isLulus ? 'bg-success bg-opacity-10 text-success border border-success' : 'bg-warning bg-opacity-15 text-warning border border-warning' }}" style="font-size: 0.68rem;">
+                                        <span class="cat-badge-soft {{ $isLulus ? 'cat-badge-soft--success' : 'cat-badge-soft--warning' }}" style="font-size: 0.68rem;">
                                             {{ $badgeText }}
                                         </span>
                                     </div>

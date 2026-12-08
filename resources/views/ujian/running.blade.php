@@ -1411,9 +1411,9 @@
                         </div>
                         <div class="text-end">
                             @if($p->is_selesai)
-                                <span class="badge bg-danger bg-opacity-20 text-danger">Selesai</span>
+                                <span class="badge bg-danger bg-opacity-10 text-danger border border-danger">Selesai</span>
                             @else
-                                <span class="badge bg-primary bg-opacity-20 text-primary font-monospace"><i class="far fa-clock"></i> {{ floor($p->sisa_waktu / 60) }}m</span>
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary font-monospace"><i class="far fa-clock"></i> {{ floor($p->sisa_waktu / 60) }}m</span>
                             @endif
                         </div>
                     </div>

@@ -3282,6 +3282,79 @@ h1, h2, h3, h4, .apple-title, .exec-hero-title {
 }
 
 /* 3. Unified Fluid Cards & Panels */
+main.container > .container {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.cat-panel {
+    padding: clamp(1rem, 2.2vw, 1.5rem);
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.cat-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.cat-panel-title {
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.cat-panel-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.cat-mode-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.24rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+    line-height: 1.2;
+}
+.cat-mode-skd { background: rgba(29, 78, 216, 0.10); color: #1D4ED8; border-color: rgba(29, 78, 216, 0.24); }
+.cat-mode-skb { background: rgba(217, 119, 6, 0.12); color: #B45309; border-color: rgba(217, 119, 6, 0.28); }
+.cat-mode-pppk { background: rgba(5, 150, 105, 0.12); color: #047857; border-color: rgba(5, 150, 105, 0.26); }
+[data-bs-theme="dark"] .cat-mode-skd { background: rgba(96, 165, 250, 0.16); color: #93C5FD; border-color: rgba(96, 165, 250, 0.32); }
+[data-bs-theme="dark"] .cat-mode-skb { background: rgba(251, 191, 36, 0.16); color: #FCD34D; border-color: rgba(251, 191, 36, 0.32); }
+[data-bs-theme="dark"] .cat-mode-pppk { background: rgba(52, 211, 153, 0.16); color: #6EE7B7; border-color: rgba(52, 211, 153, 0.32); }
+
+.cat-badge-soft {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.25;
+    border: 1px solid transparent;
+}
+.cat-badge-soft--primary { background: rgba(29, 78, 216, 0.10); color: #1D4ED8; border-color: rgba(29, 78, 216, 0.24); }
+.cat-badge-soft--success { background: rgba(5, 150, 105, 0.11); color: #047857; border-color: rgba(5, 150, 105, 0.26); }
+.cat-badge-soft--warning { background: rgba(217, 119, 6, 0.12); color: #B45309; border-color: rgba(217, 119, 6, 0.30); }
+.cat-badge-soft--danger { background: rgba(220, 38, 38, 0.10); color: #B91C1C; border-color: rgba(220, 38, 38, 0.26); }
+.cat-badge-soft--muted { background: var(--cat-surface-2, #F8FAFC); color: var(--text-secondary); border-color: var(--cat-border-strong, #CBD5E1); }
+[data-bs-theme="dark"] .cat-badge-soft--primary { background: rgba(96, 165, 250, 0.16); color: #93C5FD; border-color: rgba(96, 165, 250, 0.30); }
+[data-bs-theme="dark"] .cat-badge-soft--success { background: rgba(52, 211, 153, 0.16); color: #6EE7B7; border-color: rgba(52, 211, 153, 0.30); }
+[data-bs-theme="dark"] .cat-badge-soft--warning { background: rgba(251, 191, 36, 0.16); color: #FCD34D; border-color: rgba(251, 191, 36, 0.30); }
+[data-bs-theme="dark"] .cat-badge-soft--danger { background: rgba(248, 113, 113, 0.16); color: #FCA5A5; border-color: rgba(248, 113, 113, 0.30); }
+
 .apple-glass-card,
 .human-card,
 .admin-card,

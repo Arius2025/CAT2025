@@ -16,11 +16,25 @@
     }
 
     .sscasn-stat-tile {
-        padding: 1rem 1.05rem;
+        padding: 0.95rem 1rem;
         border-radius: 16px;
         background: var(--cat-surface-2, #F8FAFC);
         border: 1px solid var(--cat-border, #DCE5F2);
         min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .sscasn-stat-num {
+        font-size: clamp(1.3rem, 3.6vw, 1.65rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+    }
+    .sscasn-stat-unit {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-muted);
     }
     [data-bs-theme="dark"] .sscasn-stat-tile {
         background: rgba(15, 23, 42, 0.55);
@@ -234,19 +248,28 @@
                 <div class="sscasn-stat-grid">
                     <div class="sscasn-stat-tile">
                         <div class="small fw-semibold" style="color: var(--text-muted);">Formasi Terdaftar</div>
-                        <div class="h3 fw-800 font-monospace tabular-nums mb-0 mt-1" style="color: var(--text-primary);">{{ $filterMeta['total_formasi'] }} Jabatan</div>
+                        <div class="d-flex align-items-baseline flex-wrap gap-1 mt-1">
+                            <span class="sscasn-stat-num tabular-nums" style="color: var(--text-primary);">{{ $filterMeta['total_formasi'] }}</span>
+                            <span class="sscasn-stat-unit">Jabatan</span>
+                        </div>
                     </div>
                     <div class="sscasn-stat-tile">
                         <div class="small fw-semibold" style="color: var(--text-muted);">Akumulasi Kuota</div>
-                        <div class="h3 fw-800 font-monospace tabular-nums mb-0 mt-1" style="color: var(--cat-primary, #1D4ED8);">{{ number_format($filterMeta['total_kuota']) }} Kursi</div>
+                        <div class="d-flex align-items-baseline flex-wrap gap-1 mt-1">
+                            <span class="sscasn-stat-num tabular-nums" style="color: var(--cat-primary, #1D4ED8);">{{ number_format($filterMeta['total_kuota']) }}</span>
+                            <span class="sscasn-stat-unit">Kursi</span>
+                        </div>
                     </div>
                     <div class="sscasn-stat-tile">
                         <div class="small fw-semibold" style="color: var(--text-muted);">Skor Tertinggi Anda</div>
-                        <div class="h3 fw-800 font-monospace tabular-nums mb-0 mt-1" style="color: var(--success, #059669);">{{ $bestScore }}</div>
+                        <div class="d-flex align-items-baseline flex-wrap gap-1 mt-1">
+                            <span class="sscasn-stat-num tabular-nums" style="color: var(--success, #059669);">{{ $bestScore }}</span>
+                            <span class="sscasn-stat-unit">Poin</span>
+                        </div>
                     </div>
                     <div class="sscasn-stat-tile">
                         <div class="small fw-semibold" style="color: var(--text-muted);">Target Aktif</div>
-                        <div class="fw-bold small mt-1 text-truncate" style="color: var(--text-primary);" title="{{ $activeTarget['jabatan'] ?? 'Belum Dipilih' }}">
+                        <div class="fw-bold mt-1" style="color: var(--text-primary); font-size: 0.84rem; line-height: 1.35; overflow-wrap: break-word;">
                             {{ $activeTarget['jabatan'] ?? 'Belum Dipilih' }}
                         </div>
                     </div>
@@ -415,7 +438,7 @@
                 <h2 class="h5 fw-800 mb-1" style="color: var(--text-primary);">Daftar Formasi Lengkap, Persyaratan, Lokasi &amp; Saran</h2>
                 <div class="small" style="color: var(--text-muted);">Gunakan filter di bawah layaknya portal SSCASN untuk mencocokkan jurusan, domisili/lokasi penempatan, serta tingkat keketatan.</div>
             </div>
-            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary rounded-pill px-3 py-2 font-monospace" id="sscasnVisibleCountBadge">
+            <span class="cat-badge-soft cat-badge-soft--primary font-monospace" style="padding: 0.4rem 0.85rem; font-size: 0.78rem;" id="sscasnVisibleCountBadge">
                 {{ $catalog->count() }} Formasi Ditampilkan
             </span>
         </div>
@@ -476,11 +499,11 @@
                          data-search="{{ $searchHaystack }}">
                     <div>
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                            <div class="d-flex flex-wrap gap-1">
+                            <div class="d-flex flex-wrap align-items-center gap-1">
                                 <span class="cat-mode-tag {{ $f['jalur'] === 'PPPK' ? 'cat-mode-pppk' : 'cat-mode-skd' }}">{{ $f['jalur'] }}</span>
-                                <span class="badge bg-secondary bg-opacity-10 text-secondary border" style="font-size: 0.7rem;">{{ $f['jenis_formasi'] }}</span>
+                                <span class="cat-badge-soft cat-badge-soft--muted">{{ $f['jenis_formasi'] }}</span>
                             </div>
-                            <span class="badge {{ $rasio <= 16 ? 'bg-success bg-opacity-10 text-success border border-success' : ($rasio >= 30 ? 'bg-danger bg-opacity-10 text-danger border border-danger' : 'bg-warning bg-opacity-15 text-warning border border-warning') }}" style="font-size: 0.71rem;">
+                            <span class="cat-badge-soft {{ $rasio <= 16 ? 'cat-badge-soft--success' : ($rasio >= 30 ? 'cat-badge-soft--danger' : 'cat-badge-soft--warning') }}">
                                 Rasio Est. 1:{{ $rasio }} ({{ $f['persaingan'] }})
                             </span>
                         </div>
@@ -493,11 +516,11 @@
                         <div class="sscasn-meta-pair mb-2">
                             <div class="sscasn-meta-mini">
                                 <div class="text-muted" style="font-size: 0.7rem;">Pendidikan</div>
-                                <div class="fw-semibold text-truncate" title="{{ $f['pendidikan'] }}">{{ $f['pendidikan'] }}</div>
+                                <div class="fw-semibold" style="line-height: 1.4; overflow-wrap: break-word;">{{ $f['pendidikan'] }}</div>
                             </div>
                             <div class="sscasn-meta-mini">
                                 <div class="text-muted" style="font-size: 0.7rem;">Lokasi Penempatan</div>
-                                <div class="fw-semibold text-truncate" title="{{ $f['lokasi'] }}">{{ $f['lokasi'] }}</div>
+                                <div class="fw-semibold" style="line-height: 1.4; overflow-wrap: break-word;">{{ $f['lokasi'] }}</div>
                             </div>
                             <div class="sscasn-meta-mini">
                                 <div class="text-muted" style="font-size: 0.7rem;">Kebutuhan &amp; IPK Min</div>
@@ -525,14 +548,14 @@
                     </div>
 
                     <div class="pt-2 border-top d-flex flex-wrap align-items-center justify-content-between gap-2" style="border-color: var(--cat-border) !important;">
-                        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" onclick="openFormasiDetailModal({{ $idx }})">
+                        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold flex-grow-1 flex-sm-grow-0" style="min-height: 40px;" onclick="openFormasiDetailModal({{ $idx }})">
                             <i class="fas fa-circle-info me-1"></i> Persyaratan &amp; Saran Lengkap
                         </button>
-                        <form action="{{ route('sscasn.target.select') }}" method="POST" class="m-0">
+                        <form action="{{ route('sscasn.target.select') }}" method="POST" class="m-0 flex-grow-1 flex-sm-grow-0">
                             @csrf
                             <input type="hidden" name="formasi_code" value="{{ $f['code'] }}">
                             <input type="hidden" name="redirect_to" value="formasi">
-                            <button type="submit" class="btn btn-sm {{ $isSelected ? 'btn-success' : 'btn-primary' }} rounded-pill px-3 fw-bold">
+                            <button type="submit" class="btn btn-sm {{ $isSelected ? 'btn-success' : 'btn-primary' }} rounded-pill px-3 fw-bold w-100" style="min-height: 40px;">
                                 {!! $isSelected ? '<i class="fas fa-check me-1"></i>Target Aktif' : '<i class="fas fa-crosshairs me-1"></i>Kunci Target' !!}
                             </button>
                         </form>

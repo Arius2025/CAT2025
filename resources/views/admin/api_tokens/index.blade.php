@@ -151,7 +151,7 @@
         <div class="admin-card mb-4" style="border: 2px solid #C59B27; background: rgba(197, 155, 39, 0.05);">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
                 <div>
-                    <span class="badge bg-warning bg-opacity-20 text-warning border border-warning px-3 py-1 rounded-pill mb-1 fw-bold">
+                    <span class="cat-badge-soft cat-badge-soft--warning px-3 py-1 mb-1 fw-bold">
                         TOKEN BERHASIL DIBUAT
                     </span>
                     <h2 class="h5 fw-bold mb-0" style="color: var(--text-primary);">{{ $newTokenName ?: 'API Token Baru' }}</h2>
